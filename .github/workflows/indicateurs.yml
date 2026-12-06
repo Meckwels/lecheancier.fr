@@ -1,0 +1,49 @@
+name: Vérification des indicateurs officiels
+
+on:
+  schedule:
+    # Le 2 (après les changements du 1er), le 11 (prix repère du gaz publié vers le 10) et le 20 de chaque mois
+    - cron: "43 6 2,11,20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  indicateurs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Lecture des sources officielles et mise à jour
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
+          PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
+        run: python scripts/maj_indicateurs.py
+
+      - name: Génération du site
+        run: python scripts/build.py
+
+      - name: Publication si changement
+        run: |
+          git config user.name "lecheancier-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data public
+          if git diff --cached --quiet; then
+            echo "Aucun indicateur n'a changé."
+          else
+            git commit -m "Indicateurs officiels mis à jour le $(TZ=Europe/Paris date +%d/%m/%Y)"
+            git pull --rebase
+            git push
+          fi
