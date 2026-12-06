@@ -3,8 +3,9 @@
 Pour chaque texte sans résumé : lit son contenu via l'API Légifrance.
 1. Si le texte contient une notice officielle (« Publics concernés / Objet /
    Entrée en vigueur », présente dans la plupart des décrets), on la reprend telle quelle.
-2. Sinon, un modèle d'IA gratuit (GitHub Models) rédige trois lignes.
-Variables : PISTE_CLIENT_ID, PISTE_CLIENT_SECRET, GITHUB_TOKEN (fourni par GitHub Actions).
+2. Sinon, et seulement si une clé ANTHROPIC_API_KEY est fournie, l'IA rédige trois lignes.
+   Sans clé, le texte reste sans résumé (le titre et le lien officiel suffisent).
+Variables : PISTE_CLIENT_ID, PISTE_CLIENT_SECRET.
 """
 import html
 import json
@@ -62,7 +63,7 @@ def notice_officielle(contenu: str) -> dict | None:
 
 def resumer(titre: str, contenu: str) -> dict | None:
     officielle = notice_officielle(contenu)
-    if officielle:
+    if officielle or not ia.disponible():
         return officielle
     sortie = ia.demander(CONSIGNE, f"Titre : {titre}\n\nTexte : {contenu or '(contenu indisponible, résume à partir du titre seulement)'}", 400)
     if not sortie:
@@ -85,7 +86,7 @@ def main() -> int:
     if not FICHIER.exists():
         return 0
     textes = json.loads(FICHIER.read_text("utf-8"))
-    a_faire = [t for t in textes if not t.get("resume")][:MAX_PAR_PASSAGE]
+    a_faire = [t for t in textes if not t.get("resume") and not t.get("resume_essaye")][:MAX_PAR_PASSAGE]
     if not a_faire:
         print("Tous les textes ont déjà un résumé.")
         return 0
@@ -94,10 +95,12 @@ def main() -> int:
     for t in a_faire:
         contenu = texte_brut(t["id"], tok)
         print(f"  {t['id']} : {len(contenu)} caractères lus")
-        res = resumer(t["titre"], contenu) if (contenu or ia.disponible()) else None
+        res = resumer(t["titre"], contenu)
         if res:
             t["resume"] = res
             faits += 1
+        else:
+            t["resume_essaye"] = True
     FICHIER.write_text(json.dumps(textes, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(f"{faits} résumés générés.")
     return 0

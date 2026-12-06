@@ -14,10 +14,9 @@ data/demarches.json      dates limites des démarches (édité à la main)
 data/jorf.json           textes du Journal officiel (automatique)
 data/carburants.json     prix moyens des carburants + historique (automatique)
 scripts/fetch_jorf.py    lit les derniers JO via l'API Légifrance (PISTE)
-scripts/resumer_jorf.py  résume les textes du JO (notice officielle, sinon IA gratuite GitHub Models)
-scripts/ia.py            appel IA gratuit via GitHub Models (GITHUB_TOKEN)
+scripts/resumer_jorf.py  reprend la notice officielle des décrets (Publics concernés / Objet / Entrée en vigueur)
 scripts/fetch_carburants.py  prix moyens depuis le flux officiel data.economie.gouv.fr
-scripts/maj_indicateurs.py  vérifie Smic, gaz, électricité, Livret A et timbre sur les sources officielles
+scripts/maj_indicateurs.py  lit le prix repère du gaz (CRE), le Smic et le Livret A (Journal officiel)
 scripts/build.py         génère tout le site dans public/ (pages, agenda .ics, sitemap)
 public/                  le site publié par Cloudflare Pages
 ```
@@ -27,7 +26,7 @@ Chaque matin (vers 6 h à Paris), le workflow `.github/workflows/update.yml` :
 2. régénère `public/index.html` ;
 3. pousse le résultat s'il a changé, et Cloudflare Pages redéploie automatiquement.
 
-Le workflow `.github/workflows/indicateurs.yml` tourne le 2, le 11 et le 20 de chaque mois : il lit la page du prix repère de la CRE, les fiches Service-Public du Smic et du Livret A et les textes récents du Journal officiel sur ces sujets, puis met à jour `data/indicateurs.json` (avec garde-fous : source citée, écart maximal de 40 %, date d'application plausible). L'IA utilisée est GitHub Models, gratuite et sans clé (permission `models: read`).
+Le workflow `.github/workflows/indicateurs.yml` tourne le 2, le 11 et le 20 de chaque mois : il lit la grille du prix repère de gaz sur le site de la CRE, et les décrets ou arrêtés du Smic et du Livret A au Journal officiel, puis met à jour `data/indicateurs.json` (garde-fous : écart maximal de 40 %, date d'application plausible). Aucune IA ni clé payante. Le Tarif Bleu d'électricité reste à mettre à jour à la main (deux fois par an).
 
 Le workflow quotidien se lance aussi à la main (onglet Actions → « Mise à jour quotidienne » → Run workflow) et à chaque modification du gabarit, des scripts ou du calendrier.
 

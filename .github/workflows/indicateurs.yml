@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: mise-a-jour
@@ -28,7 +27,6 @@ jobs:
 
       - name: Lecture des sources officielles et mise à jour
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python scripts/maj_indicateurs.py

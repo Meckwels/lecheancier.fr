@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: mise-a-jour
@@ -49,7 +48,6 @@ jobs:
         env:
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/resumer_jorf.py
 
       - name: Génération du site
