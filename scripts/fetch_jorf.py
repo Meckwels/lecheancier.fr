@@ -59,12 +59,17 @@ def jeton() -> str:
         TOKEN_URL,
         data={
             "grant_type": "client_credentials",
-            "client_id": os.environ["PISTE_CLIENT_ID"],
-            "client_secret": os.environ["PISTE_CLIENT_SECRET"],
+            "client_id": os.environ["PISTE_CLIENT_ID"].strip(),
+            "client_secret": os.environ["PISTE_CLIENT_SECRET"].strip(),
             "scope": "openid",
         },
         timeout=60,
     )
+    if r.status_code >= 400:
+        # La réponse d'erreur OAuth ne contient pas les identifiants, seulement le motif
+        print(f"Refus de PISTE (HTTP {r.status_code}) : {r.text[:300]}")
+        print(f"Longueurs reçues : id={len(os.environ['PISTE_CLIENT_ID'])} car., "
+              f"secret={len(os.environ['PISTE_CLIENT_SECRET'])} car.")
     r.raise_for_status()
     return r.json()["access_token"]
 
