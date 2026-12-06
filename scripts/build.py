@@ -396,7 +396,7 @@ def main() -> None:
 
     # --- page carburants ---
     if nat:
-        lignes = "".join(f'<tr><td>{CARB_NOMS[c]}</td><td class="n">{nombre(v["prix"], 3)} €</td><td class="n">{v["stations"]:,}</td></tr>'.replace(",", " ")
+        lignes = "".join(f'<tr><td>{CARB_NOMS[c]}</td><td class="n">{nombre(v["prix"], 3)} €</td><td class="n">{nombre(v["stations"], 0)}</td></tr>'
                          for c, v in nat.items())
         hist = carb.get("historique", [])
         evol = ""
