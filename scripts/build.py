@@ -339,8 +339,9 @@ def main() -> None:
     css_home = ('<style>.agenda{font-weight:700}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:18px}'
                 '.mini a{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}'
                 '.mini b{display:block;font:800 26px Archivo,sans-serif;color:var(--blue);white-space:nowrap}.mini span{font-size:14px;color:var(--mut)}'
-                '.dl{display:grid;gap:10px;margin-top:18px}.dl a{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--ink)}'
+                '.dl{display:grid;gap:10px;margin-top:18px}.dl a{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--ink)}'
                 '.dl time{font:800 16px Archivo,sans-serif;color:var(--red);white-space:nowrap;grid-row:span 2}.dl b{font-weight:700}.dl span{color:var(--mut);font-size:15px}'
+                '@media(max-width:600px){.dl a{grid-template-columns:minmax(0,1fr)}.dl time{grid-row:auto}}'
                 '.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin-top:18px}.prof a{padding:16px;border-radius:8px;background:var(--band);color:#fff;text-decoration:none;font:700 18px Archivo,sans-serif}'
                 '.prof a span{display:block;font:400 14px "Source Sans 3",sans-serif;color:#d6d6ff;margin-top:4px}</style>')
     if nat:
