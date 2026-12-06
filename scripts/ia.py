@@ -35,19 +35,27 @@ def demander(systeme: str, message: str, max_tokens: int = 800) -> str | None:
     jeton = os.environ.get("GITHUB_TOKEN")
     if not jeton:
         return None
-    r = requests.post(
-        GITHUB_URL,
-        headers={"Authorization": f"Bearer {jeton}", "Content-Type": "application/json",
-                 "Accept": "application/vnd.github+json"},
-        json={"model": MODELE_GITHUB, "max_tokens": max_tokens, "temperature": 0,
-              "messages": [{"role": "system", "content": systeme}, {"role": "user", "content": message}]},
-        timeout=180,
-    )
-    if r.status_code >= 400:
-        print(f"  IA (GitHub Models) HTTP {r.status_code} : {r.text[:200]}")
-        return None
-    try:
-        return r.json()["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, ValueError):
-        print(f"  IA (GitHub Models) réponse inattendue : {r.text[:300]}")
-        return None
+    messages = [{"role": "system", "content": systeme}, {"role": "user", "content": message}]
+    essais = [
+        (GITHUB_URL, MODELE_GITHUB, {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}),
+        ("https://models.inference.ai.azure.com/chat/completions", MODELE_GITHUB.split("/")[-1], {"Accept": "application/json"}),
+    ]
+    for url, modele, entetes in essais:
+        try:
+            r = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {jeton}", "Content-Type": "application/json", **entetes},
+                json={"model": modele, "max_tokens": max_tokens, "temperature": 0, "messages": messages},
+                timeout=180,
+            )
+        except requests.RequestException as e:
+            print(f"  IA ({url}) injoignable : {e}")
+            continue
+        if r.status_code >= 400:
+            print(f"  IA ({url}) HTTP {r.status_code} : {r.text[:200]}")
+            continue
+        try:
+            return r.json()["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, ValueError):
+            print(f"  IA ({url}) réponse inattendue (HTTP {r.status_code}, {r.headers.get('content-type')}) : {r.text[:200]}")
+    return None
