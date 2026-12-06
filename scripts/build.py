@@ -216,7 +216,8 @@ def carte_jo(t, resume=True) -> str:
         bloc = (f'<div class="res"><div><b>Ce qui change</b> {esc(r.get("quoi", ""))}</div>'
                 f'<div><b>Pour qui</b> {esc(r.get("qui", ""))}</div>'
                 f'<div><b>À partir de</b> {esc(r.get("quand", ""))}</div>'
-                f'<em>Résumé automatique, à vérifier dans le texte officiel.</em></div>')
+                + ('<em>Extrait de la notice officielle du texte.</em></div>' if r.get("origine") == "notice"
+                   else '<em>Résumé automatique, à vérifier dans le texte officiel.</em></div>'))
     return (f'<article class="card"><div class="d"><span>JO du {esc(date_fr(t.get("date", "")))}</span></div>'
             f'<h3><a href="{esc(t["lien"])}">{esc(t["titre"])}</a></h3>{bloc}</article>')
 

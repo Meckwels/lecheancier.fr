@@ -5,7 +5,7 @@
     de ces sujets (lus en entier via l'API Légifrance).
 Claude extrait les nouvelles valeurs ; le script applique des garde-fous
 avant d'écrire quoi que ce soit.
-Variables : ANTHROPIC_API_KEY (obligatoire), PISTE_CLIENT_ID/SECRET (pour le JO).
+Variables : GITHUB_TOKEN (fourni par GitHub Actions, IA gratuite GitHub Models), PISTE_CLIENT_ID/SECRET (pour le JO).
 """
 import datetime as dt
 import html
@@ -20,10 +20,10 @@ import requests
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fetch_jorf as jo  # noqa: E402
 from resumer_jorf import texte_brut  # noqa: E402
+import ia  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FICHIER = ROOT / "data" / "indicateurs.json"
-MODELE = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
 PAGES = {
     "gaz": "https://www.cre.fr/consommateurs/prix-reperes-et-references/prix-repere-de-vente-de-gaz-naturel-a-destination-des-clients-residentiels.html",
@@ -79,18 +79,9 @@ def demander(ind: dict, extraits: list) -> list:
     corps += f"\n\nDate du jour : {dt.date.today().isoformat()}\n"
     for titre, url, texte in extraits:
         corps += f"\n=== SOURCE : {titre}\nURL : {url}\n{texte}\n"
-    r = requests.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"].strip(), "anthropic-version": "2023-06-01",
-                 "content-type": "application/json"},
-        json={"model": MODELE, "max_tokens": 2000, "system": CONSIGNE,
-              "messages": [{"role": "user", "content": corps}]},
-        timeout=180,
-    )
-    if r.status_code >= 400:
-        print(f"Claude HTTP {r.status_code} : {r.text[:300]}")
+    sortie = ia.demander(CONSIGNE, corps, 2000)
+    if not sortie:
         return []
-    sortie = "".join(b.get("text", "") for b in r.json().get("content", []))
     m = re.search(r"\{.*\}", sortie, re.S)
     try:
         return json.loads(m.group(0)).get("changements", []) if m else []
@@ -122,8 +113,8 @@ def valide(cle: str, ch: dict, actuel: dict, urls: set) -> str | None:
 
 
 def main() -> int:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("Pas de clé ANTHROPIC_API_KEY : indicateurs non vérifiés.")
+    if not ia.disponible():
+        print("Aucun modèle d'IA disponible (GITHUB_TOKEN absent) : indicateurs non vérifiés.")
         return 0
     ind = json.loads(FICHIER.read_text("utf-8"))
     extraits = [(f"Page officielle ({cle})", url, texte_page(url)) for cle, url in PAGES.items()]

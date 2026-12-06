@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  models: read
 
 concurrency:
   group: mise-a-jour
@@ -27,7 +28,7 @@ jobs:
 
       - name: Lecture des sources officielles et mise à jour
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python scripts/maj_indicateurs.py
@@ -39,10 +40,10 @@ jobs:
         run: |
           git config user.name "lecheancier-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data public
-          if git diff --cached --quiet; then
+          if git diff --quiet -- data/indicateurs.json; then
             echo "Aucun indicateur n'a changé."
           else
+            git add data public
             git commit -m "Indicateurs officiels mis à jour le $(TZ=Europe/Paris date +%d/%m/%Y)"
             git pull --rebase
             git push
