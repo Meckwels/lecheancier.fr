@@ -30,19 +30,29 @@ MAX_TEXTES = 40
 
 # Mots-clés (sans accents, en minuscules) qui signalent un texte utile aux particuliers
 MOTS = [
-    "tarif", "prix", "smic", "salaire minimum", "electricite", "gaz", "energie",
-    "carburant", "livret", "epargne", "impot", "fiscal", "retraite", "pension",
-    "securite sociale", "assurance maladie", "remboursement", "allocation",
-    "prestation", "rsa", "prime d'activite", "loyer", "logement", "apl",
-    "cheque energie", "malus", "bonus ecologique", "permis", "revalorisation",
-    "consommateur", "timbre", "poste", "chomage", "conge", "franchise",
-    "loi de finances", "financement de la securite sociale",
+    "tarifs reglementes", "tarif reglemente", "prix de vente", "prix repere",
+    "smic", "salaire minimum", "electricite", "gaz naturel", "carburant",
+    "livret a", "epargne reglementee", "livret d'epargne", "impot sur le revenu",
+    "bareme", "retraite", "pension", "allocations familiales", "allocation de logement",
+    "rsa", "revenu de solidarite", "prime d'activite", "loyer", "aide personnalisee au logement",
+    "cheque energie", "malus", "bonus ecologique", "permis de conduire", "revalorisation",
+    "consommateur", "tarifs postaux", "service universel postal", "assurance chomage",
+    "conge", "franchise", "participation forfaitaire", "ticket moderateur",
+    "loi de finances", "financement de la securite sociale", "tabacs manufactures",
+    "complementaire sante", "contrat d'assurance", "credit a la consommation",
+    "taux d'usure", "taux de l'interet legal", "plafond de la securite sociale",
 ]
-# Textes trop techniques à écarter même s'ils contiennent un mot-clé
+# Textes trop techniques ou sans effet direct pour les particuliers
 EXCLURE = [
-    "portant nomination", "nomination", "cessation de fonctions", "delegation de signature",
-    "admission", "liste d'aptitude", "tableau d'avancement", "promotion", "concours",
-    "jury", "naturalisation", "decision n", "avis de vacance", "election",
+    "nomination", "cessation de fonctions", "delegation de signature", "admission",
+    "liste d'aptitude", "tableau d'avancement", "promotion", "concours", "jury",
+    "naturalisation", "avis de vacance", "election", "statut particulier",
+    "personnes autorisees a exercer", "specialites pharmaceutiques", "titre iii de la liste",
+    "inscription du", "inscription de la", "conditions d'inscription", "dotations regionales",
+    "agences regionales de sante", "convention collective", "appellation d'origine",
+    "cadre de placement", "restructuration des services", "programmes scientifiques",
+    "l. 162-22-7", "credits attribues", "autorisant l'approbation", "autorisant la ratification",
+    "organisation du ministere", "debits de tabac",
 ]
 
 
@@ -57,6 +67,8 @@ def utile(titre: str) -> bool:
         return False
     if not re.match(r"^(loi|decret|arrete|ordonnance|deliberation)", t):
         return False
+    if t.startswith("loi "):  # les lois sont rares : on les garde toutes (hors traités)
+        return True
     return any(m in t for m in MOTS)
 
 
@@ -186,7 +198,9 @@ def main() -> int:
     limite = (dt.date.today() - dt.timedelta(days=GARDER_JOURS)).isoformat()
     tous = {t["id"]: t for t in anciens}
     tous.update(trouves)
-    liste = [t for t in tous.values() if (t.get("date") or "9999") >= limite]
+    # On refiltre aussi les anciens textes, pour appliquer les règles à jour
+    liste = [t for t in tous.values()
+             if (t.get("date") or "9999") >= limite and utile(t["titre"])]
     liste.sort(key=lambda t: (t.get("date") or "", t["titre"]), reverse=True)
     liste = liste[:MAX_TEXTES]
 
