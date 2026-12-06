@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prix des carburants aujourd&#x27;hui · L'Échéancier</title>
+<meta name="description" content="Prix moyen du gazole (1,737 €/L) et des autres carburants en France, par région, mis à jour chaque jour.">
+<link rel="canonical" href="https://lecheancier.fr/prix/carburants/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Prix des carburants aujourd&#x27;hui"><meta property="og:description" content="Prix moyen du gazole (1,737 €/L) et des autres carburants en France, par région, mis à jour chaque jour."><meta property="og:type" content="website"><meta property="og:url" content="https://lecheancier.fr/prix/carburants/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#161616,#ececf4);--mut:light-dark(#5a5a6a,#a8a8c0);--blue:light-dark(#000091,#8585f6);--band:light-dark(#000091,#17176a);--pale:light-dark(#ececfe,#1b1c35);--red:light-dark(#e1000f,#ff6b6b);--green:light-dark(#18753c,#6fd08c);--line:light-dark(#dcdcea,#2c2d4a);--card:light-dark(#ffffff,#161731)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:36px 0 12px}
+h3{font-size:18px;font-weight:700}
+a{color:var(--blue)}
+.nav{background:var(--band);color:#fff;padding:12px max(5vw,16px)}
+.nav .in,.in{max-width:1100px;margin:0 auto}
+.nav .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.logo{font:800 19px Archivo,sans-serif;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto}
+.nav a.l{color:#fff;text-decoration:none;opacity:.88;font-weight:600;padding:8px 0}
+.nav a.l:hover{opacity:1;text-decoration:underline}
+.head{background:var(--band);color:#fff;padding:28px max(5vw,16px) 40px}
+.head p{color:#d6d6ff;max-width:64ch;margin:12px 0 0}
+.crumb{font-size:14px;color:#c4c4f5;margin-bottom:10px}.crumb a{color:#fff}
+main{padding:8px max(5vw,16px) 56px}
+.lead{color:var(--mut);max-width:66ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card .d{font:700 14px Archivo,sans-serif;color:var(--mut);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.up{color:var(--red);font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;border:1.5px solid var(--blue);color:var(--blue)}
+.st.acte{background:var(--blue);color:var(--bg)}.st.attente{border-style:dashed;border-color:var(--mut);color:var(--mut)}.st.estim{border-color:var(--red);color:var(--red)}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;color:var(--blue);white-space:nowrap}
+.big small{font-size:.4em;color:var(--mut);font-weight:700}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
+.bar{height:18px;background:var(--pale);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res{margin:8px 0 0;padding:10px 12px;background:var(--pale);border-radius:6px;font-size:15px}
+.res b{display:inline-block;min-width:6.5em}
+.res em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;padding:12px 18px;border-radius:6px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700}
+.btn.sec{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips a{padding:8px 14px;border:1.5px solid var(--blue);border-radius:20px;text-decoration:none;font-weight:600}
+.src{font-size:14px;color:var(--mut);margin-top:14px}
+.pub{max-width:1100px;margin:0 auto;padding:12px 0;text-align:center}.pub:empty{display:none}
+.fig{width:100%;height:auto;display:block;margin-top:10px}
+.fig text{font:13px "Source Sans 3",sans-serif;fill:var(--mut)}
+footer{background:var(--band);color:#d6d6ff;font-size:15px;padding:26px max(5vw,16px)}
+footer a{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) max-content}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<nav class="nav"><div class="in">
+  <a class="logo" href="/"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><rect x="1" y="5" width="26" height="24" rx="4" fill="#fff"/><path d="M1 9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v3H1z" fill="#ff6b6b"/><rect x="7" y="1" width="3.4" height="7.5" rx="1.7" fill="#fff" stroke="#000091" stroke-width="1.2"/><rect x="17.6" y="1" width="3.4" height="7.5" rx="1.7" fill="#fff" stroke="#000091" stroke-width="1.2"/><text x="13" y="26" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#000091">1</text><text x="18.5" y="20" font-family="Archivo,sans-serif" font-weight="700" font-size="6.5" fill="#000091">er</text></svg>L'Échéancier</a>
+  <a class="l" href="/#calendrier">Calendrier</a>
+  <a class="l" href="/prix/carburants/">Carburants</a>
+  <a class="l" href="/prix/gaz/">Gaz</a>
+  <a class="l" href="/prix/electricite/">Électricité</a>
+  <a class="l" href="/#demarches">Dates limites</a>
+  <a class="l" href="/journal-officiel/">Journal officiel</a>
+</div></nav>
+<header class="head"><div class="in"><div class="crumb"><a href="/">Accueil</a> › Prix › Carburants</div><h1>Prix des carburants aujourd'hui</h1><p>Gazole, SP95, E10, SP98, E85, GPL : le prix moyen du litre en France et par région, mis à jour chaque jour depuis le relevé officiel des stations.</p></div></header>
+<main><div class="in">
+<h2>Prix moyen du litre aujourd'hui</h2><div class="scroll"><table><thead><tr><th>Carburant</th><th class="n">Prix moyen</th><th class="n">Stations</th></tr></thead><tbody><tr><td>Gazole</td><td class="n">1 737 €</td><td class="n">9 800</td></tr><tr><td>SP95</td><td class="n">1 838 €</td><td class="n">5 000</td></tr><tr><td>SP95-E10</td><td class="n">1 798 €</td><td class="n">8 000</td></tr><tr><td>SP98</td><td class="n">1 902 €</td><td class="n">8 500</td></tr><tr><td>E85</td><td class="n">0 851 €</td><td class="n">3 000</td></tr><tr><td>GPL</td><td class="n">0 998 €</td><td class="n">1 500</td></tr></tbody></table></div><p class="lead">Sur une semaine : Gazole +2,1 centimes, SP95 +1,4 centime, SP95-E10 +1,4 centime.</p><h2>Évolution</h2><svg class="fig" viewBox="0 0 820 280" role="img" aria-label="Évolution du prix moyen des carburants"><line x1="52" x2="750" y1="250.0" y2="250.0" stroke="var(--line)"/><text x="46" y="254.0" text-anchor="end">1,69</text><line x1="52" x2="750" y1="191.5" y2="191.5" stroke="var(--line)"/><text x="46" y="195.5" text-anchor="end">1,73</text><line x1="52" x2="750" y1="133.0" y2="133.0" stroke="var(--line)"/><text x="46" y="137.0" text-anchor="end">1,77</text><line x1="52" x2="750" y1="74.5" y2="74.5" stroke="var(--line)"/><text x="46" y="78.5" text-anchor="end">1,82</text><line x1="52" x2="750" y1="16.0" y2="16.0" stroke="var(--line)"/><text x="46" y="20.0" text-anchor="end">1,86</text><polyline fill="none" stroke="var(--blue)" stroke-width="2.5" points="52.0,222.1 129.6,218.0 207.1,213.8 284.7,209.6 362.2,205.4 439.8,201.3 517.3,197.1 594.9,192.9 672.4,188.7 750.0,184.5"/><text x="756.0" y="188.5" style="fill:var(--blue);font-weight:700">Gazole</text><polyline fill="none" stroke="var(--red)" stroke-width="2.5" points="52.0,68.9 129.6,66.1 207.1,63.4 284.7,60.6 362.2,57.8 439.8,55.0 517.3,52.2 594.9,49.4 672.4,46.6 750.0,43.9"/><text x="756.0" y="47.9" style="fill:var(--red);font-weight:700">SP95</text><polyline fill="none" stroke="var(--green)" stroke-width="2.5" points="52.0,124.6 129.6,121.9 207.1,119.1 284.7,116.3 362.2,113.5 439.8,110.7 517.3,107.9 594.9,105.1 672.4,102.4 750.0,99.6"/><text x="756.0" y="103.6" style="fill:var(--green);font-weight:700">SP95-E10</text><text x="52" y="272">27 novembre 2026</text><text x="750" y="272" text-anchor="end">6 décembre 2026</text></svg><h2>Par région</h2><div class="scroll"><table><thead><tr><th>Région</th><th class="n">Gazole</th><th class="n">SP95</th></tr></thead><tbody><tr><td>Bretagne</td><td class="n">1,720</td><td class="n">1,830</td></tr><tr><td>Île-de-France</td><td class="n">1,760</td><td class="n">1,860</td></tr></tbody></table></div><p class="src">Source : <a href="https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree">Prix des carburants en France, flux officiel (ministère de l'Économie)</a>. Moyenne des prix mis à jour depuis moins de 8 jours. Relevé du 6 décembre 2026.</p>
+<aside class="pub" id="pub-page" aria-label="Publicité"></aside>
+</div></main>
+<footer><div class="in">
+  <p style="margin:0"><b style="color:#fff;font-family:Archivo,sans-serif">L'Échéancier</b> · site d'information édité par ABD Partners. Il ne remplace pas <a href="https://www.service-public.gouv.fr/">service-public.gouv.fr</a>.</p>
+  <p style="margin:0">Mis à jour le 6 décembre 2026 · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p>
+</div></footer>
+</body></html>

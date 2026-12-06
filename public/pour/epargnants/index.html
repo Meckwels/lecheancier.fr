@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce qui change pour les épargnants · L'Échéancier</title>
+<meta name="description" content="Livret A, LDDS, LEP : ce qui change pour votre épargne.">
+<link rel="canonical" href="https://lecheancier.fr/pour/epargnants/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Ce qui change pour les épargnants"><meta property="og:description" content="Livret A, LDDS, LEP : ce qui change pour votre épargne."><meta property="og:type" content="website"><meta property="og:url" content="https://lecheancier.fr/pour/epargnants/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#161616,#ececf4);--mut:light-dark(#5a5a6a,#a8a8c0);--blue:light-dark(#000091,#8585f6);--band:light-dark(#000091,#17176a);--pale:light-dark(#ececfe,#1b1c35);--red:light-dark(#e1000f,#ff6b6b);--green:light-dark(#18753c,#6fd08c);--line:light-dark(#dcdcea,#2c2d4a);--card:light-dark(#ffffff,#161731)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:36px 0 12px}
+h3{font-size:18px;font-weight:700}
+a{color:var(--blue)}
+.nav{background:var(--band);color:#fff;padding:12px max(5vw,16px)}
+.nav .in,.in{max-width:1100px;margin:0 auto}
+.nav .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.logo{font:800 19px Archivo,sans-serif;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto}
+.nav a.l{color:#fff;text-decoration:none;opacity:.88;font-weight:600;padding:8px 0}
+.nav a.l:hover{opacity:1;text-decoration:underline}
+.head{background:var(--band);color:#fff;padding:28px max(5vw,16px) 40px}
+.head p{color:#d6d6ff;max-width:64ch;margin:12px 0 0}
+.crumb{font-size:14px;color:#c4c4f5;margin-bottom:10px}.crumb a{color:#fff}
+main{padding:8px max(5vw,16px) 56px}
+.lead{color:var(--mut);max-width:66ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card .d{font:700 14px Archivo,sans-serif;color:var(--mut);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.up{color:var(--red);font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;border:1.5px solid var(--blue);color:var(--blue)}
+.st.acte{background:var(--blue);color:var(--bg)}.st.attente{border-style:dashed;border-color:var(--mut);color:var(--mut)}.st.estim{border-color:var(--red);color:var(--red)}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;color:var(--blue);white-space:nowrap}
+.big small{font-size:.4em;color:var(--mut);font-weight:700}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
+.bar{height:18px;background:var(--pale);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res{margin:8px 0 0;padding:10px 12px;background:var(--pale);border-radius:6px;font-size:15px}
+.res b{display:inline-block;min-width:6.5em}
+.res em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;padding:12px 18px;border-radius:6px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700}
+.btn.sec{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips a{padding:8px 14px;border:1.5px solid var(--blue);border-radius:20px;text-decoration:none;font-weight:600}
+.src{font-size:14px;color:var(--mut);margin-top:14px}
+.pub{max-width:1100px;margin:0 auto;padding:12px 0;text-align:center}.pub:empty{display:none}
+.fig{width:100%;height:auto;display:block;margin-top:10px}
+.fig text{font:13px "Source Sans 3",sans-serif;fill:var(--mut)}
+footer{background:var(--band);color:#d6d6ff;font-size:15px;padding:26px max(5vw,16px)}
+footer a{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) max-content}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<nav class="nav"><div class="in">
+  <a class="logo" href="/"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><rect x="1" y="5" width="26" height="24" rx="4" fill="#fff"/><path d="M1 9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v3H1z" fill="#ff6b6b"/><rect x="7" y="1" width="3.4" height="7.5" rx="1.7" fill="#fff" stroke="#000091" stroke-width="1.2"/><rect x="17.6" y="1" width="3.4" height="7.5" rx="1.7" fill="#fff" stroke="#000091" stroke-width="1.2"/><text x="13" y="26" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#000091">1</text><text x="18.5" y="20" font-family="Archivo,sans-serif" font-weight="700" font-size="6.5" fill="#000091">er</text></svg>L'Échéancier</a>
+  <a class="l" href="/#calendrier">Calendrier</a>
+  <a class="l" href="/prix/carburants/">Carburants</a>
+  <a class="l" href="/prix/gaz/">Gaz</a>
+  <a class="l" href="/prix/electricite/">Électricité</a>
+  <a class="l" href="/#demarches">Dates limites</a>
+  <a class="l" href="/journal-officiel/">Journal officiel</a>
+</div></nav>
+<header class="head"><div class="in"><div class="crumb"><a href="/">Accueil</a> › <a href="/#pour-qui">Pour qui ?</a> › Épargnants</div><h1>Ce qui change pour les épargnants</h1><p>Livret A, LDDS, LEP : ce qui change pour votre épargne.</p></div></header>
+<main><div class="in">
+<h2>Les changements qui vous concernent</h2><div class="cards"><article class="card"><div class="d"><span>1er décembre 2026</span><span class="st acte">Acté</span></div><h3>Gaz : prix repère <span class="up">+5,8 %</span></h3><p>206,26 € le MWh en moyenne. Le kWh de chauffage passe de 0,1576 € à 0,1690 €. Les offres à prix fixe ne bougent pas.</p></article><article class="card"><div class="d"><span>7 décembre 2026</span><span class="st attente">En attente</span></div><h3>Budget de la Sécu à l'Assemblée</h3><p>Nouvelle lecture après l'échec de la commission mixte paritaire du 26 novembre.</p></article><article class="card"><div class="d"><span>9 décembre 2026</span><span class="st estim">Estimation</span></div><h3>Gaz : prix repère de janvier</h3><p>Publication par la CRE. Le gaz acheté sur le marché pour janvier est estimé en hausse d'environ 7 %.</p></article><article class="card"><div class="d"><span>31 décembre 2026</span><span class="st acte">Acté</span></div><h3>Chèque énergie 2026</h3><p>Dernier jour pour le réclamer si vous y avez droit (48 à 277 €).</p></article><article class="card"><div class="d"><span>1er janvier 2027</span><span class="st acte">Acté</span></div><h3>Timbre : <span class="up">1,67 €</span> la lettre verte</h3><p>Contre 1,52 €. La lettre recommandée passe de 6,11 € à 6,47 €.</p></article><article class="card"><div class="d"><span>1er janvier 2027</span><span class="st acte">Acté</span></div><h3>Dentiste moins remboursé</h3><p>La Sécu prendra en charge 40 à 50 % des soins dentaires courants, contre 60 %. Même fourchette pour les transports sanitaires.</p></article><article class="card"><div class="d"><span>1er février 2027</span><span class="st estim">Estimation</span></div><h3>Électricité : Tarif Bleu</h3><p>Environ +3 % en Base et heures creuses, +6,6 % en Tempo selon Selectra. Une baisse d'accise est prévue en même temps.</p></article><article class="card"><div class="d"><span>1er février 2027</span><span class="st acte">Acté</span></div><h3>Fin de l'option Base (18 à 36 kVA)</h3><p>Les abonnés concernés qui n'ont pas changé d'option passent automatiquement en heures pleines / heures creuses.</p></article><article class="card"><div class="d"><span>1er février 2027</span><span class="st estim">Estimation</span></div><h3>Livret A et LDDS</h3><p>De 1,7 % à 2,5-2,7 % selon les projections. Taux calculé le 15 janvier.</p></article><article class="card"><div class="d"><span>1er février 2027</span><span class="st annonce">Annoncé</span></div><h3>Plafond du Livret A relevé</h3><p>De 22 950 € à 25 000 ou 30 000 €, montant fixé en janvier.</p></article></div><h2>Vos dates limites</h2><div class="cards"><article class="card"><div class="d"><span>Avant le 31 décembre 2026</span></div><h3>Réclamer son chèque énergie 2026</h3><p>De 48 à 277 € pour les foyers éligibles qui ne l&#x27;ont pas encore reçu.</p><p><a href="https://chequeenergie.gouv.fr/">chequeenergie.gouv.fr →</a></p></article><article class="card"><div class="d"><span>Avant le 31 janvier 2027</span></div><h3>Changer d&#x27;option avant la fin de l&#x27;option Base (18 à 36 kVA)</h3><p>Sinon, bascule automatique en heures pleines / heures creuses le 1er février.</p><p><a href="https://www.cre.fr/">CRE →</a></p></article><article class="card"><div class="d"><span>Avant le 31 janvier 2027</span></div><h3>Verser sur son Livret A avant la révision du taux</h3><p>Les intérêts sont calculés par quinzaine : un versement avant le 1er février compte dès le 1er.</p><p><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2365">Service-Public.fr →</a></p></article></div><h2>À suivre aussi</h2><div class="chips"><a href="/epargne/livret-a/">Taux du Livret A</a></div><h2>Autres profils</h2><div class="chips"><a href="/pour/salaries/">Salariés</a><a href="/pour/retraites/">Retraités</a><a href="/pour/automobilistes/">Automobilistes</a><a href="/pour/familles/">Familles</a><a href="/pour/logement/">Locataires et propriétaires</a></div>
+<aside class="pub" id="pub-page" aria-label="Publicité"></aside>
+</div></main>
+<footer><div class="in">
+  <p style="margin:0"><b style="color:#fff;font-family:Archivo,sans-serif">L'Échéancier</b> · site d'information édité par ABD Partners. Il ne remplace pas <a href="https://www.service-public.gouv.fr/">service-public.gouv.fr</a>.</p>
+  <p style="margin:0">Mis à jour le 6 décembre 2026 · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p>
+</div></footer>
+</body></html>

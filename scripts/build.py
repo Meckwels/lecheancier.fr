@@ -1,58 +1,515 @@
-"""Génère public/index.html à partir du gabarit et des données JSON."""
+"""Génère tout le site dans public/ à partir des données de data/.
+
+Pages produites :
+  /                          accueil (gabarit templates/index.html)
+  /echeances/AAAA-MM/        ce qui change chaque mois
+  /prix/carburants/          prix moyens des carburants (quotidien)
+  /prix/gaz/ /prix/electricite/ /epargne/livret-a/ /salaire/smic/   indicateurs
+  /pour/<profil>/            échéances triées par profil
+  /journal-officiel/         textes du JO repérés, avec résumé
+  /agenda/ + /calendrier.ics abonnement agenda
+  /sitemap.xml
+"""
 import datetime as dt
 import html
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+PUB = ROOT / "public"
+SITE = "https://lecheancier.fr"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
+MOIS_NUM = {m.capitalize(): i + 1 for i, m in enumerate(MOIS)}
+PARIS = dt.timezone(dt.timedelta(hours=1))
+AUJ = dt.datetime.now(PARIS).date()
+
+PROFILS = {
+    "salaries": ("Salariés", "Smic, cotisations, impôt, congés : ce qui change pour les salariés."),
+    "retraites": ("Retraités", "Pensions, cumul emploi-retraite, impôt : ce qui change pour les retraités."),
+    "automobilistes": ("Automobilistes", "Carburants, malus, recharge électrique : ce qui change pour les automobilistes."),
+    "familles": ("Familles", "Aides de la Caf, chèque énergie, santé : ce qui change pour les familles."),
+    "epargnants": ("Épargnants", "Livret A, LDDS, LEP : ce qui change pour votre épargne."),
+    "logement": ("Locataires et propriétaires", "Énergie, taxes et loyers : ce qui change pour votre logement."),
+}
+CARB_NOMS = {"gazole": "Gazole", "sp95": "SP95", "e10": "SP95-E10", "sp98": "SP98", "e85": "E85", "gplc": "GPL"}
+INDIC_PAGES = {
+    "gaz": ("/prix/gaz/", "Prix du gaz", "energie"),
+    "electricite": ("/prix/electricite/", "Prix de l'électricité", "energie"),
+    "livret_a": ("/epargne/livret-a/", "Taux du Livret A", "epargne"),
+    "smic": ("/salaire/smic/", "Montant du Smic", "travail"),
+}
 
 
-def date_fr(iso: str) -> str:
+# ---------- utilitaires ----------
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def sans_html(s: str) -> str:
+    return re.sub(r"<[^>]+>", "", s)
+
+
+def jour(iso: str) -> dt.date | None:
     try:
-        d = dt.date.fromisoformat(iso)
+        return dt.date.fromisoformat(iso[:10])
     except (TypeError, ValueError):
+        return None
+
+
+def date_fr(iso: str, annee=True) -> str:
+    d = jour(iso)
+    if not d:
         return ""
-    jour = "1er" if d.day == 1 else str(d.day)
-    return f"{jour} {MOIS[d.month - 1]} {d.year}"
+    j = "1er" if d.day == 1 else str(d.day)
+    return f"{j} {MOIS[d.month - 1]}" + (f" {d.year}" if annee else "")
 
 
-def bloc_jorf(textes: list) -> str:
-    if not textes:
-        return '<p class="jo-vide">Aucun texte repéré pour le moment.</p>'
-    items = []
-    for t in textes:
-        items.append(
-            '<li><span class="d">JO du {d}</span><a href="{l}">{t}</a></li>'.format(
-                d=html.escape(date_fr(t.get("date", ""))),
-                l=html.escape(t["lien"], quote=True),
-                t=html.escape(t["titre"]),
-            )
-        )
-    return '<ul class="jo">' + "".join(items) + "</ul>"
+def nombre(v, dec=2) -> str:
+    return f"{v:,.{dec}f}".replace(",", " ").replace(".", ",")
 
 
-def charger(nom: str, defaut):
+def charger(nom, defaut):
     p = ROOT / "data" / nom
     return json.loads(p.read_text("utf-8")) if p.exists() else defaut
 
 
+def ecrire(chemin: str, contenu: str):
+    f = PUB / chemin.strip("/") / "index.html" if not chemin.endswith((".ics", ".xml", ".html")) else PUB / chemin.strip("/")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(contenu, "utf-8")
+
+
+# ---------- habillage commun des pages secondaires ----------
+LOGO = ('<svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><rect x="1" y="5" width="26" height="24" rx="4" fill="#fff"/>'
+        '<path d="M1 9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v3H1z" fill="#ff6b6b"/><rect x="7" y="1" width="3.4" height="7.5" rx="1.7" fill="#fff" stroke="#000091" stroke-width="1.2"/>'
+        '<rect x="17.6" y="1" width="3.4" height="7.5" rx="1.7" fill="#fff" stroke="#000091" stroke-width="1.2"/>'
+        '<text x="13" y="26" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#000091">1</text>'
+        '<text x="18.5" y="20" font-family="Archivo,sans-serif" font-weight="700" font-size="6.5" fill="#000091">er</text></svg>')
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#161616,#ececf4);--mut:light-dark(#5a5a6a,#a8a8c0);--blue:light-dark(#000091,#8585f6);--band:light-dark(#000091,#17176a);--pale:light-dark(#ececfe,#1b1c35);--red:light-dark(#e1000f,#ff6b6b);--green:light-dark(#18753c,#6fd08c);--line:light-dark(#dcdcea,#2c2d4a);--card:light-dark(#ffffff,#161731)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:36px 0 12px}
+h3{font-size:18px;font-weight:700}
+a{color:var(--blue)}
+.nav{background:var(--band);color:#fff;padding:12px max(5vw,16px)}
+.nav .in,.in{max-width:1100px;margin:0 auto}
+.nav .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.logo{font:800 19px Archivo,sans-serif;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto}
+.nav a.l{color:#fff;text-decoration:none;opacity:.88;font-weight:600;padding:8px 0}
+.nav a.l:hover{opacity:1;text-decoration:underline}
+.head{background:var(--band);color:#fff;padding:28px max(5vw,16px) 40px}
+.head p{color:#d6d6ff;max-width:64ch;margin:12px 0 0}
+.crumb{font-size:14px;color:#c4c4f5;margin-bottom:10px}.crumb a{color:#fff}
+main{padding:8px max(5vw,16px) 56px}
+.lead{color:var(--mut);max-width:66ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card .d{font:700 14px Archivo,sans-serif;color:var(--mut);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.up{color:var(--red);font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;border:1.5px solid var(--blue);color:var(--blue)}
+.st.acte{background:var(--blue);color:var(--bg)}.st.attente{border-style:dashed;border-color:var(--mut);color:var(--mut)}.st.estim{border-color:var(--red);color:var(--red)}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;color:var(--blue);white-space:nowrap}
+.big small{font-size:.4em;color:var(--mut);font-weight:700}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
+.bar{height:18px;background:var(--pale);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res{margin:8px 0 0;padding:10px 12px;background:var(--pale);border-radius:6px;font-size:15px}
+.res b{display:inline-block;min-width:6.5em}
+.res em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;padding:12px 18px;border-radius:6px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700}
+.btn.sec{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips a{padding:8px 14px;border:1.5px solid var(--blue);border-radius:20px;text-decoration:none;font-weight:600}
+.src{font-size:14px;color:var(--mut);margin-top:14px}
+.pub{max-width:1100px;margin:0 auto;padding:12px 0;text-align:center}.pub:empty{display:none}
+.fig{width:100%;height:auto;display:block;margin-top:10px}
+.fig text{font:13px "Source Sans 3",sans-serif;fill:var(--mut)}
+footer{background:var(--band);color:#d6d6ff;font-size:15px;padding:26px max(5vw,16px)}
+footer a{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) max-content}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+"""
+
+NAV = f"""<nav class="nav"><div class="in">
+  <a class="logo" href="/">{LOGO}L'Échéancier</a>
+  <a class="l" href="/#calendrier">Calendrier</a>
+  <a class="l" href="/prix/carburants/">Carburants</a>
+  <a class="l" href="/prix/gaz/">Gaz</a>
+  <a class="l" href="/prix/electricite/">Électricité</a>
+  <a class="l" href="/#demarches">Dates limites</a>
+  <a class="l" href="/journal-officiel/">Journal officiel</a>
+</div></nav>"""
+
+
+def pied(maj: str) -> str:
+    return f"""<footer><div class="in">
+  <p style="margin:0"><b style="color:#fff;font-family:Archivo,sans-serif">L'Échéancier</b> · site d'information édité par ABD Partners. Il ne remplace pas <a href="https://www.service-public.gouv.fr/">service-public.gouv.fr</a>.</p>
+  <p style="margin:0">Mis à jour le {maj} · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p>
+</div></footer>"""
+
+
+def page(chemin, titre, description, entete, corps, maj, fil=None) -> str:
+    fil_html = ""
+    if fil:
+        fil_html = '<div class="crumb"><a href="/">Accueil</a> › ' + " › ".join(
+            f'<a href="{esc(u)}">{esc(t)}</a>' if u else esc(t) for t, u in fil) + "</div>"
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titre)} · L'Échéancier</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{SITE}{esc(chemin)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{esc(titre)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{esc(chemin)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head><body>
+{NAV}
+<header class="head"><div class="in">{fil_html}{entete}</div></header>
+<main><div class="in">
+{corps}
+<aside class="pub" id="pub-page" aria-label="Publicité"></aside>
+</div></main>
+{pied(maj)}
+</body></html>
+"""
+
+
+STATUTS = {"acte": "Acté", "annonce": "Annoncé", "attente": "En attente", "estim": "Estimation"}
+
+
+def carte_evenement(e) -> str:
+    st = e.get("statut", "acte")
+    return (f'<article class="card"><div class="d"><span>{esc(date_fr(e["iso"]))}</span>'
+            f'<span class="st {esc(st)}">{STATUTS.get(st, st)}</span></div>'
+            f'<h3>{e["titre"]}</h3><p>{e["texte"]}</p></article>')
+
+
+def carte_demarche(d) -> str:
+    return (f'<article class="card"><div class="d"><span>Avant le {esc(date_fr(d["iso"]))}</span></div>'
+            f'<h3>{esc(d["titre"])}</h3><p>{esc(d["texte"])}</p>'
+            f'<p><a href="{esc(d["url"])}">{esc(d["source"])} →</a></p></article>')
+
+
+def carte_jo(t, resume=True) -> str:
+    r = t.get("resume")
+    bloc = ""
+    if resume and r:
+        bloc = (f'<div class="res"><div><b>Ce qui change</b> {esc(r.get("quoi", ""))}</div>'
+                f'<div><b>Pour qui</b> {esc(r.get("qui", ""))}</div>'
+                f'<div><b>À partir de</b> {esc(r.get("quand", ""))}</div>'
+                f'<em>Résumé automatique, à vérifier dans le texte officiel.</em></div>')
+    return (f'<article class="card"><div class="d"><span>JO du {esc(date_fr(t.get("date", "")))}</span></div>'
+            f'<h3><a href="{esc(t["lien"])}">{esc(t["titre"])}</a></h3>{bloc}</article>')
+
+
+def grille(items) -> str:
+    return '<div class="cards">' + "".join(items) + "</div>" if items else '<p class="lead">Rien de prévu pour le moment.</p>'
+
+
+# ---------- graphiques ----------
+def barres(hist, fmt) -> str:
+    if not hist:
+        return ""
+    mx = max(v for _, v in hist) or 1
+    lignes = "".join(
+        f'<div class="row"><span>{esc(date_fr(d))}</span><div class="bar"><i style="width:{v / mx * 100:.1f}%"></i></div><b>{esc(fmt(v))}</b></div>'
+        for d, v in hist)
+    return f'<div class="rows">{lignes}</div>'
+
+
+def courbe_carburants(hist) -> str:
+    series = [("gazole", "var(--blue)"), ("sp95", "var(--red)"), ("e10", "var(--green)")]
+    pts = [h for h in hist if any(h.get(c) for c, _ in series)]
+    if len(pts) < 2:
+        return '<p class="lead">La courbe apparaîtra après quelques jours de relevés.</p>'
+    W, H, L, R, T, B = 820, 280, 52, 70, 16, 30
+    vals = [h[c] for h in pts for c, _ in series if h.get(c)]
+    lo, hi = min(vals) - 0.02, max(vals) + 0.02
+    x = lambda i: L + (W - L - R) * i / (len(pts) - 1)
+    y = lambda v: T + (H - T - B) * (1 - (v - lo) / (hi - lo))
+    g = []
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4
+        g.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var(--line)"/>'
+                 f'<text x="{L - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{nombre(v, 2)}</text>')
+    for c, col in series:
+        p = [(x(i), y(h[c])) for i, h in enumerate(pts) if h.get(c)]
+        if len(p) < 2:
+            continue
+        g.append(f'<polyline fill="none" stroke="{col}" stroke-width="2.5" points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in p)}"/>')
+        g.append(f'<text x="{p[-1][0] + 6:.1f}" y="{p[-1][1] + 4:.1f}" style="fill:{col};font-weight:700">{CARB_NOMS[c]}</text>')
+    g.append(f'<text x="{L}" y="{H - 8}">{esc(date_fr(pts[0]["date"]))}</text>')
+    g.append(f'<text x="{W - R}" y="{H - 8}" text-anchor="end">{esc(date_fr(pts[-1]["date"]))}</text>')
+    return f'<svg class="fig" viewBox="0 0 {W} {H}" role="img" aria-label="Évolution du prix moyen des carburants">{"".join(g)}</svg>'
+
+
+# ---------- calendrier .ics ----------
+def ics_texte(s: str) -> str:
+    return sans_html(s).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def plier(ligne: str) -> str:
+    out, b = [], ligne.encode("utf-8")
+    while len(b) > 74:
+        coupe = 74
+        while (b[coupe] & 0xC0) == 0x80:
+            coupe -= 1
+        out.append(b[:coupe].decode("utf-8"))
+        b = b" " + b[coupe:]
+    out.append(b.decode("utf-8"))
+    return "\r\n".join(out)
+
+
+def calendrier_ics(evenements, demarches) -> str:
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lignes = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//lecheancier.fr//FR", "CALSCALE:GREGORIAN",
+              "METHOD:PUBLISH", "X-WR-CALNAME:L'Échéancier", "X-WR-TIMEZONE:Europe/Paris",
+              "X-PUBLISHED-TTL:PT12H", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"]
+    items = [(e["iso"], sans_html(e["titre"]), e["texte"], f"{SITE}/echeances/{e['iso'][:7]}/") for e in evenements]
+    items += [(d["iso"], "Date limite : " + d["titre"], d["texte"], d["url"]) for d in demarches]
+    for iso, titre, texte, url in items:
+        d = jour(iso)
+        if not d:
+            continue
+        uid = re.sub(r"[^a-z0-9]+", "-", (iso + titre).lower())[:60]
+        lignes += ["BEGIN:VEVENT", f"UID:{uid}@lecheancier.fr", f"DTSTAMP:{stamp}",
+                   f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + dt.timedelta(days=1):%Y%m%d}",
+                   f"SUMMARY:{ics_texte(titre)}", f"DESCRIPTION:{ics_texte(texte)}\\n{ics_texte(url)}",
+                   f"URL:{url}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+    lignes.append("END:VCALENDAR")
+    return "\r\n".join(plier(l) for l in lignes) + "\r\n"
+
+
+# ---------- construction ----------
 def main() -> None:
     gabarit = (ROOT / "templates" / "index.html").read_text("utf-8")
     calendrier = charger("calendrier.json", [])
     jorf = charger("jorf.json", [])
-    aujourd_hui = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
+    ind = charger("indicateurs.json", {})
+    carb = charger("carburants.json", {})
+    demarches = sorted(charger("demarches.json", []), key=lambda d: d["iso"])
+    maj = date_fr(AUJ.isoformat())
+    pages = ["/"]
 
-    page = (
-        gabarit.replace("__CALENDRIER__", json.dumps(calendrier, ensure_ascii=False).replace("</", "<\\/"))
-        .replace("__JORF__", bloc_jorf(jorf))
-        .replace("__MAJ__", date_fr(aujourd_hui.isoformat()))
-    )
-    sortie = ROOT / "public" / "index.html"
-    sortie.parent.mkdir(exist_ok=True)
-    sortie.write_text(page, "utf-8")
-    print(f"public/index.html généré ({len(calendrier)} mois, {len(jorf)} textes du JO).")
+    evenements = [e for m in calendrier for e in m["evenements"]]
+    mois_slugs = []
+    for m in calendrier:
+        slug = f'{m["annee"]}-{MOIS_NUM[m["mois"]]:02d}'
+        m["lien"] = f"/echeances/{slug}/"
+        mois_slugs.append((slug, m))
+    a_venir = [d for d in demarches if jour(d["iso"]) and jour(d["iso"]) >= AUJ]
+
+    # --- accueil : indicateurs du bandeau ---
+    def kpi(val, txt, badge, plat=False):
+        return (f'    <div class="kpi"><b>{esc(val)}</b><span>{esc(txt)}</span> '
+                f'<em{" class=flat" if plat else ""}>{esc(badge)}</em></div>')
+    kpis = []
+    if "smic" in ind:
+        s = ind["smic"]; kpis.append(kpi(f'{nombre(s["valeur"])} €', f'le Smic horaire brut depuis le {date_fr(s["depuis"], False)}', s.get("variation") or "stable", not s.get("variation")))
+    if "gaz" in ind:
+        s = ind["gaz"]; kpis.append(kpi(f'{nombre(s["valeur"], 4)} €', f'le kWh de gaz (chauffage), prix repère de {MOIS[jour(s["depuis"]).month - 1]}', s.get("variation") or "stable", not s.get("variation")))
+    nat = carb.get("national", {})
+    if nat.get("gazole"):
+        kpis.append(kpi(f'{nombre(nat["gazole"]["prix"], 3)} €', "le litre de gazole, moyenne nationale du jour", "mis à jour chaque jour", True))
+    elif "timbre" in ind:
+        s = ind["timbre"]; kpis.append(kpi(f'{nombre(s["valeur"])} €', "la lettre verte au 1er janvier, contre 1,52 €", s.get("variation", ""), False))
+    if "livret_a" in ind:
+        s = ind["livret_a"]; kpis.append(kpi(f'{nombre(s["valeur"], 1)} %', "le Livret A, révisé le 1er février", "hausse attendue", True))
+
+    # --- accueil : sections ajoutées ---
+    css_home = ('<style>.agenda{font-weight:700}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:18px}'
+                '.mini a{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}'
+                '.mini b{display:block;font:800 26px Archivo,sans-serif;color:var(--blue);white-space:nowrap}.mini span{font-size:14px;color:var(--mut)}'
+                '.dl{display:grid;gap:10px;margin-top:18px}.dl a{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--ink)}'
+                '.dl time{font:800 16px Archivo,sans-serif;color:var(--red);white-space:nowrap;grid-row:span 2}.dl b{font-weight:700}.dl span{color:var(--mut);font-size:15px}'
+                '.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin-top:18px}.prof a{padding:16px;border-radius:8px;background:var(--band);color:#fff;text-decoration:none;font:700 18px Archivo,sans-serif}'
+                '.prof a span{display:block;font:400 14px "Source Sans 3",sans-serif;color:#d6d6ff;margin-top:4px}</style>')
+    if nat:
+        cases = "".join(f'<a href="/prix/carburants/"><b>{nombre(v["prix"], 3)} €</b><span>{CARB_NOMS[c]} · le litre</span></a>' for c, v in nat.items())
+        sec_carb = (f'<section class="band alt" id="carburants"><div class="in"><h2>Carburants : les prix moyens du jour</h2>'
+                    f'<p class="lead">Moyenne de toutes les stations de France, d\'après le relevé officiel des prix. Détail par région sur la page carburants.</p>'
+                    f'<div class="mini">{cases}</div></div></section>')
+    else:
+        sec_carb = ""
+    dl = "".join(f'<a href="{esc(d["url"])}"><time>{esc(date_fr(d["iso"], False))}</time><b>{esc(d["titre"])}</b><span>{esc(d["texte"])}</span></a>' for d in a_venir[:6])
+    sec_dem = (f'<section class="band" id="demarches"><div class="in"><h2>Les dates limites à ne pas rater</h2>'
+               f'<p class="lead">Les démarches à faire avant une date précise. Chaque ligne renvoie au site officiel concerné.</p>'
+               f'<div class="dl">{dl or "<p>Aucune date limite proche.</p>"}</div></div></section>')
+    prof = "".join(f'<a href="/pour/{k}/">{esc(v[0])}<span>{esc(v[1].split(":")[0])}</span></a>' for k, v in PROFILS.items())
+    sec_prof = (f'<section class="band alt" id="pour-qui"><div class="in"><h2>Ce qui change pour vous</h2>'
+                f'<p class="lead">Les mêmes informations, triées selon votre situation.</p><div class="prof">{prof}</div></div></section>')
+
+    jo_html = '<ul class="jo">' + "".join(
+        f'<li><span class="d">JO du {esc(date_fr(t.get("date", "")))}</span><a href="{esc(t["lien"])}">{esc(t["titre"])}</a>'
+        + (f'<span style="display:block;margin-top:6px;color:var(--mut);font-size:15px">{esc(t["resume"].get("quoi", ""))}</span>' if t.get("resume") else "")
+        + "</li>" for t in jorf[:9]) + "</ul>" if jorf else '<p class="jo-vide">Aucun texte repéré pour le moment.</p>'
+
+    accueil = (gabarit
+               .replace("__KPIS__", "\n".join(kpis))
+               .replace("__CARBURANTS__", css_home + sec_carb)
+               .replace("__DEMARCHES__", sec_dem)
+               .replace("__PROFILS__", sec_prof)
+               .replace("__CALENDRIER__", json.dumps(calendrier, ensure_ascii=False).replace("</", "<\\/"))
+               .replace("__JORF__", jo_html)
+               .replace("__MAJ__", maj))
+    (PUB / "index.html").write_text(accueil, "utf-8")
+
+    # --- pages par mois ---
+    for i, (slug, m) in enumerate(mois_slugs):
+        nom = f'{m["mois"].lower()} {m["annee"]}'
+        dem_m = [d for d in demarches if d["iso"].startswith(slug)]
+        jo_m = [t for t in jorf if t.get("date", "").startswith(slug)]
+        corps = f'<h2>Les changements de {esc(nom)}</h2>' + grille([carte_evenement(e) for e in sorted(m["evenements"], key=lambda e: e["iso"])])
+        if dem_m:
+            corps += f'<h2>Dates limites en {esc(m["mois"].lower())}</h2>' + grille([carte_demarche(d) for d in dem_m])
+        if jo_m:
+            corps += f'<h2>Au Journal officiel en {esc(m["mois"].lower())}</h2>' + grille([carte_jo(t) for t in jo_m])
+        prec = f'<a href="/echeances/{mois_slugs[i - 1][0]}/">← {esc(mois_slugs[i - 1][1]["mois"])}</a>' if i else "<span></span>"
+        suiv = f'<a href="/echeances/{mois_slugs[i + 1][0]}/">{esc(mois_slugs[i + 1][1]["mois"])} →</a>' if i + 1 < len(mois_slugs) else ""
+        corps += f'<div class="pager">{prec}{suiv}</div><p class="btns"><a class="btn sec" href="/agenda/">Ajouter à mon agenda</a></p>'
+        n = len(m["evenements"])
+        entete = (f'<h1>Ce qui change en {esc(nom)}</h1><p>{n} changement{"s" if n > 1 else ""} '
+                  f'pour les particuliers : énergie, argent, santé, transports. Avec le statut de chaque mesure.</p>')
+        ecrire(m["lien"], page(m["lien"], f"Ce qui change en {nom}",
+                               f"Tout ce qui change en {nom} : " + ", ".join(sans_html(e['titre']) for e in m['evenements'][:4]) + ".",
+                               entete, corps, maj, [("Échéances", "/#calendrier"), (nom.capitalize(), None)]))
+        pages.append(m["lien"])
+
+    # --- page carburants ---
+    if nat:
+        lignes = "".join(f'<tr><td>{CARB_NOMS[c]}</td><td class="n">{nombre(v["prix"], 3)} €</td><td class="n">{v["stations"]:,}</td></tr>'.replace(",", " ")
+                         for c, v in nat.items())
+        hist = carb.get("historique", [])
+        evol = ""
+        if len(hist) >= 2:
+            h0 = next((h for h in hist if jour(h["date"]) and jour(h["date"]) >= AUJ - dt.timedelta(days=7)), hist[0])
+            h1 = hist[-1]
+            parts = []
+            for c in ("gazole", "sp95", "e10"):
+                if h0.get(c) and h1.get(c):
+                    dlt = (h1[c] - h0[c]) * 100
+                    parts.append(f'{CARB_NOMS[c]} {"+" if dlt >= 0 else "−"}{nombre(abs(dlt), 1)} centime{"s" if abs(dlt) >= 2 else ""}')
+            if parts:
+                evol = f'<p class="lead">Sur une semaine : {esc(", ".join(parts))}.</p>'
+        regs = carb.get("regions", {})
+        reg_html = ""
+        if regs:
+            cols = [c for c in CARB_NOMS if any(c in r for r in regs.values())]
+            reg_html = ('<h2>Par région</h2><div class="scroll"><table><thead><tr><th>Région</th>'
+                        + "".join(f'<th class="n">{CARB_NOMS[c]}</th>' for c in cols) + "</tr></thead><tbody>"
+                        + "".join(f'<tr><td>{esc(r)}</td>' + "".join(f'<td class="n">{nombre(v[c], 3) if v.get(c) else "–"}</td>' for c in cols) + "</tr>"
+                                  for r, v in regs.items()) + "</tbody></table></div>")
+        corps = (f'<h2>Prix moyen du litre aujourd\'hui</h2><div class="scroll"><table><thead><tr><th>Carburant</th><th class="n">Prix moyen</th><th class="n">Stations</th></tr></thead><tbody>{lignes}</tbody></table></div>'
+                 f'{evol}<h2>Évolution</h2>{courbe_carburants(hist)}{reg_html}'
+                 f'<p class="src">Source : <a href="https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree">Prix des carburants en France, flux officiel (ministère de l\'Économie)</a>. '
+                 f'Moyenne des prix mis à jour depuis moins de 8 jours. Relevé du {esc(date_fr(carb.get("maj", "")))}.</p>')
+        g = nat.get("gazole", {}).get("prix")
+        entete = (f'<h1>Prix des carburants aujourd\'hui</h1><p>Gazole, SP95, E10, SP98, E85, GPL : le prix moyen du litre en France et par région, '
+                  f'mis à jour chaque jour depuis le relevé officiel des stations.</p>')
+        ecrire("/prix/carburants/", page("/prix/carburants/", "Prix des carburants aujourd'hui",
+                                         f"Prix moyen du gazole ({nombre(g, 3)} €/L) et des autres carburants en France, par région, mis à jour chaque jour." if g else "Prix moyen des carburants en France, mis à jour chaque jour.",
+                                         entete, corps, maj, [("Prix", None), ("Carburants", None)]))
+        pages.append("/prix/carburants/")
+
+    # --- pages indicateurs ---
+    for cle, (chemin, titre, theme) in INDIC_PAGES.items():
+        s = ind.get(cle)
+        if not s:
+            continue
+        dec = 4 if s["valeur"] < 1 else (1 if s["unite"] == "%" else 2)
+        fmt = (lambda v, d=dec, u=s["unite"]: f"{nombre(v, d)} {u}")
+        lies = [carte_evenement(e) for e in evenements if theme in e.get("themes", []) and (cle != "electricite" or "lectricit" in e["titre"] + e["texte"] or "Tarif Bleu" in e["titre"]) and (cle != "gaz" or "az" in e["titre"])]
+        corps = (f'<div class="big">{esc(nombre(s["valeur"], dec))} <small>{esc(s["unite"])}</small></div>'
+                 f'<p class="lead">En vigueur depuis le {esc(date_fr(s["depuis"]))}{" (" + esc(s["variation"]) + ")" if s.get("variation") else ""}. {esc(s.get("detail", ""))}</p>')
+        if s.get("prochain"):
+            corps += f'<h2>Prochaine évolution</h2><p class="lead">{esc(s["prochain"])}</p>'
+        if s.get("historique"):
+            corps += f'<h2>Historique</h2>{barres(s["historique"], fmt)}'
+        if lies:
+            corps += f'<h2>Les changements à venir</h2>{grille(lies)}'
+        corps += f'<p class="src">Source : <a href="{esc(s["url"])}">{esc(s["source"])}</a>.</p>'
+        entete = f'<h1>{esc(titre)} en {esc(MOIS[AUJ.month - 1])} {AUJ.year}</h1><p>{esc(s["titre"])} : le montant actuel, son historique et les prochaines évolutions annoncées.</p>'
+        ecrire(chemin, page(chemin, f"{titre} en {MOIS[AUJ.month - 1]} {AUJ.year}",
+                            f'{s["titre"]} : {nombre(s["valeur"], dec)} {s["unite"]} depuis le {date_fr(s["depuis"])}. Historique et prochaine évolution.',
+                            entete, corps, maj, [(titre, None)]))
+        pages.append(chemin)
+
+    # --- pages par profil ---
+    liens_indic = {"salaries": ["smic"], "retraites": [], "automobilistes": [], "familles": ["gaz", "electricite"],
+                   "epargnants": ["livret_a"], "logement": ["gaz", "electricite"]}
+    for slug, (nom, desc) in PROFILS.items():
+        ev = [e for e in evenements if slug in e.get("profils", []) or "tous" in e.get("profils", [])]
+        ev = [e for e in ev if jour(e["iso"]) and jour(e["iso"]) >= AUJ - dt.timedelta(days=31)]
+        dm = [d for d in a_venir if slug in d.get("profils", []) or "tous" in d.get("profils", [])]
+        corps = f'<h2>Les changements qui vous concernent</h2>{grille([carte_evenement(e) for e in sorted(ev, key=lambda e: e["iso"])])}'
+        if dm:
+            corps += f'<h2>Vos dates limites</h2>{grille([carte_demarche(d) for d in dm])}'
+        chips = [f'<a href="{INDIC_PAGES[k][0]}">{esc(INDIC_PAGES[k][1])}</a>' for k in liens_indic[slug] if k in ind]
+        if slug == "automobilistes" and nat:
+            chips.insert(0, '<a href="/prix/carburants/">Prix des carburants</a>')
+        if chips:
+            corps += f'<h2>À suivre aussi</h2><div class="chips">{"".join(chips)}</div>'
+        corps += '<h2>Autres profils</h2><div class="chips">' + "".join(
+            f'<a href="/pour/{k}/">{esc(v[0])}</a>' for k, v in PROFILS.items() if k != slug) + "</div>"
+        chemin = f"/pour/{slug}/"
+        ecrire(chemin, page(chemin, f"Ce qui change pour les {nom.lower()}", desc,
+                            f'<h1>Ce qui change pour les {esc(nom.lower())}</h1><p>{esc(desc)}</p>', corps, maj,
+                            [("Pour qui ?", "/#pour-qui"), (nom, None)]))
+        pages.append(chemin)
+
+    # --- page Journal officiel ---
+    corps = grille([carte_jo(t) for t in jorf]) + (
+        '<p class="src">Textes publiés au Journal officiel ces dernières semaines et qui touchent au quotidien, '
+        'repérés automatiquement chaque matin via l\'API Légifrance. Les résumés sont générés automatiquement : '
+        'seul le texte officiel fait foi.</p>')
+    ecrire("/journal-officiel/", page("/journal-officiel/", "Ce qui vient de paraître au Journal officiel",
+                                      "Les derniers textes du Journal officiel utiles aux particuliers, résumés en langage clair.",
+                                      '<h1>Au Journal officiel</h1><p>Les derniers décrets, arrêtés et lois qui changent quelque chose pour les particuliers, résumés en trois lignes.</p>',
+                                      corps, maj, [("Journal officiel", None)]))
+    pages.append("/journal-officiel/")
+
+    # --- agenda ---
+    (PUB / "calendrier.ics").write_text(calendrier_ics(evenements, demarches), "utf-8", newline="")
+    webcal = "webcal://lecheancier.fr/calendrier.ics"
+    corps = (f'<div class="btns"><a class="btn" href="https://calendar.google.com/calendar/r?cid={esc(webcal)}">Google Agenda</a>'
+             f'<a class="btn" href="{esc(webcal)}">Apple Calendrier / Outlook</a>'
+             f'<a class="btn sec" href="/calendrier.ics">Télécharger le fichier .ics</a></div>'
+             f'<h2>Comment ça marche</h2><p class="lead">Vous vous abonnez une fois : chaque nouvelle échéance ajoutée au site '
+             f'(hausse de tarif, date limite, nouvelle loi) apparaît ensuite toute seule dans votre agenda, en journée entière, sans notification intrusive.</p>'
+             f'<p class="lead">Sur Outlook : Ajouter un calendrier › À partir d\'Internet, puis collez <code>{SITE}/calendrier.ics</code>.</p>'
+             f'<h2>Prochaines échéances</h2>' + grille([carte_evenement(e) for e in sorted(evenements, key=lambda e: e["iso"]) if jour(e["iso"]) >= AUJ][:6]))
+    ecrire("/agenda/", page("/agenda/", "Ajouter les échéances à mon agenda",
+                            "Abonnez-vous au calendrier de L'Échéancier : hausses de tarifs, dates limites et nouvelles lois dans votre agenda.",
+                            '<h1>Toutes les échéances dans votre agenda</h1><p>Un abonnement gratuit, mis à jour automatiquement, compatible Google Agenda, Apple Calendrier et Outlook.</p>',
+                            corps, maj, [("Agenda", None)]))
+    pages.append("/agenda/")
+
+    # --- sitemap ---
+    urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{AUJ.isoformat()}</lastmod><changefreq>daily</changefreq></url>\n" for p in pages)
+    urls += f"  <url><loc>{SITE}/mentions-legales.html</loc></url>\n  <url><loc>{SITE}/confidentialite.html</loc></url>\n"
+    (PUB / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', "utf-8")
+
+    print(f"Site généré : {len(pages)} pages, {len(evenements)} échéances, {len(jorf)} textes du JO, "
+          f"carburants {'oui' if nat else 'non'}.")
 
 
 if __name__ == "__main__":

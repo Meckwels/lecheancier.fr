@@ -1,0 +1,268 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//lecheancier.fr//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:L'Échéancier
+X-WR-TIMEZONE:Europe/Paris
+X-PUBLISHED-TTL:PT12H
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:2026-12-01smic-1-6-@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Smic : +1\,6 %
+DESCRIPTION:Le Smic horaire brut passe de 12\,31 € à 12\,51 €\, soit 
+ environ 1 897 € brut par mois.\nhttps://lecheancier.fr/echeances/2026-1
+ 2/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01gaz-prix-rep-re-5-8-@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Gaz : prix repère +5\,8 %
+DESCRIPTION:206\,26 € le MWh en moyenne. Le kWh de chauffage passe de 0\
+ ,1576 € à 0\,1690 €. Les offres à prix fixe ne bougent pas.\nhttps:
+ //lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-07budget-de-la-s-cu-l-assembl-e@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Budget de la Sécu à l'Assemblée
+DESCRIPTION:Nouvelle lecture après l'échec de la commission mixte parita
+ ire du 26 novembre.\nhttps://lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-09gaz-prix-rep-re-de-janvier@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Gaz : prix repère de janvier
+DESCRIPTION:Publication par la CRE. Le gaz acheté sur le marché pour jan
+ vier est estimé en hausse d'environ 7 %.\nhttps://lecheancier.fr/echeanc
+ es/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31ch-que-nergie-2026@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Chèque énergie 2026
+DESCRIPTION:Dernier jour pour le réclamer si vous y avez droit (48 à 277
+  €).\nhttps://lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01timbre-1-67-la-lettre-verte@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Timbre : 1\,67 € la lettre verte
+DESCRIPTION:Contre 1\,52 €. La lettre recommandée passe de 6\,11 € à
+  6\,47 €.\nhttps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01dentiste-moins-rembours-@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Dentiste moins remboursé
+DESCRIPTION:La Sécu prendra en charge 40 à 50 % des soins dentaires cour
+ ants\, contre 60 %. Même fourchette pour les transports sanitaires.\nhtt
+ ps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01cumul-emploi-retraite@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Cumul emploi-retraite
+DESCRIPTION:Pour une première retraite à partir de cette date : au-delà
+  de 7 000 € de revenus par an\, la pension baisse de la moitié du dép
+ assement.\nhttps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01malus-auto-plus-s-v-re@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Malus auto plus sévère
+DESCRIPTION:Le seuil du malus CO2 descend à 103 g/km. Le malus au poids n
+ e change pas.\nhttps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01recharge-lectrique@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Recharge électrique
+DESCRIPTION:Paiement par carte bancaire sur les bornes rapides des grands 
+ axes (règlement européen AFIR).\nhttps://lecheancier.fr/echeances/2027-
+ 01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01plafond-de-la-s-curit-sociale@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Plafond de la Sécurité sociale
+DESCRIPTION:Annoncé à 4 075 € par mois.\nhttps://lecheancier.fr/echean
+ ces/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01retraites-de-base-et-bar-me-de-l-imp-t@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Retraites de base et barème de l'impôt
+DESCRIPTION:Hausse des pensions et indexation du barème (+2\,1 % prévu) 
+ suspendues au vote des budgets.\nhttps://lecheancier.fr/echeances/2027-01
+ /
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01-lectricit-tarif-bleu@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Électricité : Tarif Bleu
+DESCRIPTION:Environ +3 % en Base et heures creuses\, +6\,6 % en Tempo selo
+ n Selectra. Une baisse d'accise est prévue en même temps.\nhttps://lech
+ eancier.fr/echeances/2027-02/
+URL:https://lecheancier.fr/echeances/2027-02/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01fin-de-l-option-base-18-36-kva-@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Fin de l'option Base (18 à 36 kVA)
+DESCRIPTION:Les abonnés concernés qui n'ont pas changé d'option passent
+  automatiquement en heures pleines / heures creuses.\nhttps://lecheancier
+ .fr/echeances/2027-02/
+URL:https://lecheancier.fr/echeances/2027-02/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01livret-a-et-ldds@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Livret A et LDDS
+DESCRIPTION:De 1\,7 % à 2\,5-2\,7 % selon les projections. Taux calculé 
+ le 15 janvier.\nhttps://lecheancier.fr/echeances/2027-02/
+URL:https://lecheancier.fr/echeances/2027-02/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01plafond-du-livret-a-relev-@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Plafond du Livret A relevé
+DESCRIPTION:De 22 950 € à 25 000 ou 30 000 €\, montant fixé en janvi
+ er.\nhttps://lecheancier.fr/echeances/2027-02/
+URL:https://lecheancier.fr/echeances/2027-02/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-01aides-de-la-caf@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Aides de la Caf
+DESCRIPTION:RSA\, allocations familiales et prime d'activité sont revalor
+ isés chaque année à cette date\, pas en janvier.\nhttps://lecheancier.
+ fr/echeances/2027-04/
+URL:https://lecheancier.fr/echeances/2027-04/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
+ er.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires
+DESCRIPTION:Date limite de paiement pour les avis concernés.\nhttps://www
+ .impots.gouv.fr/
+URL:https://www.impots.gouv.fr/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28date-limite-pr-l-vement-du-solde-d-imp-t-sur-le-re@lecheanci
+ er.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Date limite : Prélèvement du solde d'impôt sur le revenu
+DESCRIPTION:Quatrième prélèvement pour les foyers qui devaient plus de 
+ 300 € de solde.\nhttps://www.impots.gouv.fr/
+URL:https://www.impots.gouv.fr/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31date-limite-r-clamer-son-ch-que-nergie-2026@lecheancier.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Date limite : Réclamer son chèque énergie 2026
+DESCRIPTION:De 48 à 277 € pour les foyers éligibles qui ne l'ont pas e
+ ncore reçu.\nhttps://chequeenergie.gouv.fr/
+URL:https://chequeenergie.gouv.fr/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-31date-limite-changer-d-option-avant-la-fin-de-l-opt@lecheanci
+ er.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Date limite : Changer d'option avant la fin de l'option Base (18 
+ à 36 kVA)
+DESCRIPTION:Sinon\, bascule automatique en heures pleines / heures creuses
+  le 1er février.\nhttps://www.cre.fr/
+URL:https://www.cre.fr/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-31date-limite-verser-sur-son-livret-a-avant-la-r-vis@lecheanci
+ er.fr
+DTSTAMP:20261206T095913Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Date limite : Verser sur son Livret A avant la révision du taux
+DESCRIPTION:Les intérêts sont calculés par quinzaine : un versement ava
+ nt le 1er février compte dès le 1er.\nhttps://www.service-public.gouv.f
+ r/particuliers/vosdroits/F2365
+URL:https://www.service-public.gouv.fr/particuliers/vosdroits/F2365
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

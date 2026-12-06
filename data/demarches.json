@@ -1,0 +1,54 @@
+[
+  {
+    "iso": "2026-12-15",
+    "titre": "Taxe d'habitation sur les résidences secondaires",
+    "texte": "Date limite de paiement pour les avis concernés.",
+    "profils": [
+      "proprietaires"
+    ],
+    "url": "https://www.impots.gouv.fr/",
+    "source": "impots.gouv.fr"
+  },
+  {
+    "iso": "2026-12-28",
+    "titre": "Prélèvement du solde d'impôt sur le revenu",
+    "texte": "Quatrième prélèvement pour les foyers qui devaient plus de 300 € de solde.",
+    "profils": [
+      "salaries",
+      "retraites"
+    ],
+    "url": "https://www.impots.gouv.fr/",
+    "source": "impots.gouv.fr"
+  },
+  {
+    "iso": "2026-12-31",
+    "titre": "Réclamer son chèque énergie 2026",
+    "texte": "De 48 à 277 € pour les foyers éligibles qui ne l'ont pas encore reçu.",
+    "profils": [
+      "tous",
+      "familles"
+    ],
+    "url": "https://chequeenergie.gouv.fr/",
+    "source": "chequeenergie.gouv.fr"
+  },
+  {
+    "iso": "2027-01-31",
+    "titre": "Changer d'option avant la fin de l'option Base (18 à 36 kVA)",
+    "texte": "Sinon, bascule automatique en heures pleines / heures creuses le 1er février.",
+    "profils": [
+      "tous"
+    ],
+    "url": "https://www.cre.fr/",
+    "source": "CRE"
+  },
+  {
+    "iso": "2027-01-31",
+    "titre": "Verser sur son Livret A avant la révision du taux",
+    "texte": "Les intérêts sont calculés par quinzaine : un versement avant le 1er février compte dès le 1er.",
+    "profils": [
+      "epargnants"
+    ],
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2365",
+    "source": "Service-Public.fr"
+  }
+]

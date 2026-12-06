@@ -8,10 +8,15 @@ En ligne sur https://lecheancier.fr (hébergé sur Cloudflare Pages).
 
 ```
 templates/index.html     gabarit de la page (design, sections, graphiques)
-data/calendrier.json     calendrier des changements, édité à la main
-data/jorf.json           textes du Journal officiel, rempli automatiquement
+data/calendrier.json     calendrier des changements (édité à la main)
+data/indicateurs.json    Smic, gaz, électricité, Livret A, timbre (édité à la main ou par la tâche mensuelle)
+data/demarches.json      dates limites des démarches (édité à la main)
+data/jorf.json           textes du Journal officiel (automatique)
+data/carburants.json     prix moyens des carburants + historique (automatique)
 scripts/fetch_jorf.py    lit les derniers JO via l'API Légifrance (PISTE)
-scripts/build.py         génère public/index.html
+scripts/resumer_jorf.py  résume les textes du JO avec Claude (si ANTHROPIC_API_KEY)
+scripts/fetch_carburants.py  prix moyens depuis le flux officiel data.economie.gouv.fr
+scripts/build.py         génère tout le site dans public/ (pages, agenda .ics, sitemap)
 public/                  le site publié par Cloudflare Pages
 ```
 
@@ -27,6 +32,7 @@ Le workflow se lance aussi à la main (onglet Actions → « Mise à jour quotid
 Dans Settings → Secrets and variables → Actions :
 - `PISTE_CLIENT_ID`
 - `PISTE_CLIENT_SECRET`
+- `ANTHROPIC_API_KEY` (facultatif : résumés des textes du JO)
 
 Sans eux, le site se génère quand même, sans la section Journal officiel.
 

@@ -1,0 +1,131 @@
+{
+  "_note": "Indicateurs officiels. Mis à jour par la tâche mensuelle ou à la main. statut: acte | estim.",
+  "smic": {
+    "titre": "Smic horaire brut",
+    "valeur": 12.51,
+    "unite": "€",
+    "depuis": "2026-12-01",
+    "variation": "+1,6 %",
+    "detail": "Environ 1 897 € brut par mois pour 35 heures.",
+    "source": "Service-Public.fr",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
+    "historique": [
+      [
+        "2026-01-01",
+        12.02
+      ],
+      [
+        "2026-06-01",
+        12.31
+      ],
+      [
+        "2026-12-01",
+        12.51
+      ]
+    ],
+    "prochain": "Revalorisation légale le 1er janvier 2027 si le calcul de mi-décembre dépasse 12,51 €."
+  },
+  "gaz": {
+    "titre": "Prix repère du gaz (chauffage)",
+    "valeur": 0.16897,
+    "unite": "€/kWh TTC",
+    "depuis": "2026-12-01",
+    "variation": "+7,2 %",
+    "detail": "Zone GRDF, abonnement 360,79 € par an. Prix repère moyen tous profils : 206,26 €/MWh.",
+    "source": "Commission de régulation de l'énergie",
+    "url": "https://www.cre.fr/",
+    "historique": [
+      [
+        "2025-12-01",
+        0.10282
+      ],
+      [
+        "2026-08-01",
+        0.1253
+      ],
+      [
+        "2026-09-01",
+        0.1347
+      ],
+      [
+        "2026-10-01",
+        0.1456
+      ],
+      [
+        "2026-11-01",
+        0.1576
+      ],
+      [
+        "2026-12-01",
+        0.16897
+      ]
+    ],
+    "prochain": "Prix repère de janvier publié par la CRE vers le 9 décembre."
+  },
+  "electricite": {
+    "titre": "Tarif Bleu d'EDF, option Base",
+    "valeur": 0.2001,
+    "unite": "€/kWh TTC",
+    "depuis": "2026-08-01",
+    "variation": "",
+    "detail": "Tarif réglementé de vente d'électricité, puissance 6 kVA.",
+    "source": "Commission de régulation de l'énergie",
+    "url": "https://www.cre.fr/",
+    "historique": [],
+    "prochain": "Prochain mouvement le 1er février 2027, proposé par la CRE vers la mi-janvier."
+  },
+  "livret_a": {
+    "titre": "Taux du Livret A et du LDDS",
+    "valeur": 1.7,
+    "unite": "%",
+    "depuis": "2026-08-01",
+    "variation": "",
+    "detail": "Plafond du Livret A : 22 950 €. LEP : 2,5 %.",
+    "source": "Service-Public.fr",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2365",
+    "historique": [
+      [
+        "2023-02-01",
+        3.0
+      ],
+      [
+        "2025-02-01",
+        2.4
+      ],
+      [
+        "2025-08-01",
+        1.7
+      ],
+      [
+        "2026-02-01",
+        1.5
+      ],
+      [
+        "2026-08-01",
+        1.7
+      ]
+    ],
+    "prochain": "Révision le 1er février 2027, calculée par la Banque de France le 15 janvier."
+  },
+  "timbre": {
+    "titre": "Lettre verte (20 g)",
+    "valeur": 1.67,
+    "unite": "€",
+    "depuis": "2027-01-01",
+    "variation": "+10 %",
+    "detail": "Contre 1,52 € en 2026. Lettre recommandée : 6,47 €.",
+    "source": "Service-Public.fr",
+    "url": "https://www.service-public.gouv.fr/",
+    "historique": [
+      [
+        "2026-01-01",
+        1.52
+      ],
+      [
+        "2027-01-01",
+        1.67
+      ]
+    ],
+    "prochain": ""
+  }
+}

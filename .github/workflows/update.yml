@@ -9,6 +9,8 @@ on:
     paths:
       - "templates/**"
       - "data/calendrier.json"
+      - "data/indicateurs.json"
+      - "data/demarches.json"
       - "scripts/**"
 
 permissions:
@@ -36,6 +38,18 @@ jobs:
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python scripts/fetch_jorf.py
+
+      - name: Prix des carburants (flux officiel)
+        continue-on-error: true
+        run: python scripts/fetch_carburants.py
+
+      - name: Résumés des textes du JO
+        continue-on-error: true
+        env:
+          PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
+          PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/resumer_jorf.py
 
       - name: Génération du site
         run: python scripts/build.py

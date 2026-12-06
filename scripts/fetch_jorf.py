@@ -197,7 +197,8 @@ def main() -> int:
 
     limite = (dt.date.today() - dt.timedelta(days=GARDER_JOURS)).isoformat()
     tous = {t["id"]: t for t in anciens}
-    tous.update(trouves)
+    for tid, t in trouves.items():  # garde le résumé déjà généré
+        tous[tid] = {**tous.get(tid, {}), **t}
     # On refiltre aussi les anciens textes, pour appliquer les règles à jour
     liste = [t for t in tous.values()
              if (t.get("date") or "9999") >= limite and utile(t["titre"])]
