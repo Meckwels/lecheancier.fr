@@ -14,8 +14,14 @@ import unicodedata
 
 import requests
 
-TOKEN_URL = "https://oauth.piste.gouv.fr/api/oauth/token"
-API = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app"
+# Production d'abord ; si PISTE ne reconnaît pas les identifiants, on tente le bac à sable
+ENVIRONNEMENTS = [
+    ("production", "https://oauth.piste.gouv.fr/api/oauth/token",
+     "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app"),
+    ("sandbox", "https://sandbox-oauth.piste.gouv.fr/api/oauth/token",
+     "https://sandbox-api.piste.gouv.fr/dila/legifrance/lf-engine-app"),
+]
+API = ENVIRONNEMENTS[0][2]
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "jorf.json"
 NB_JO = 7          # nombre de derniers JO examinés à chaque passage
@@ -55,8 +61,23 @@ def utile(titre: str) -> bool:
 
 
 def jeton() -> str:
+    global API
+    derniere = None
+    for nom, token_url, api_url in ENVIRONNEMENTS:
+        try:
+            tok = demander_jeton(token_url)
+        except requests.HTTPError as e:
+            derniere = e
+            continue
+        API = api_url
+        print(f"Environnement PISTE utilisé : {nom}")
+        return tok
+    raise derniere
+
+
+def demander_jeton(token_url: str) -> str:
     r = requests.post(
-        TOKEN_URL,
+        token_url,
         data={
             "grant_type": "client_credentials",
             "client_id": os.environ["PISTE_CLIENT_ID"].strip(),
@@ -67,7 +88,7 @@ def jeton() -> str:
     )
     if r.status_code >= 400:
         # La réponse d'erreur OAuth ne contient pas les identifiants, seulement le motif
-        print(f"Refus de PISTE (HTTP {r.status_code}) : {r.text[:300]}")
+        print(f"Refus de PISTE sur {token_url} (HTTP {r.status_code}) : {r.text[:120]}")
         print(f"Longueurs reçues : id={len(os.environ['PISTE_CLIENT_ID'])} car., "
               f"secret={len(os.environ['PISTE_CLIENT_SECRET'])} car.")
     r.raise_for_status()
