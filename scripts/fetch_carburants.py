@@ -31,7 +31,7 @@ def requete(params: dict) -> list:
 def moyenne(carb: str, group_by: str | None):
     params = {
         "select": f"avg({carb}_prix) as prix, count({carb}_prix) as n",
-        "where": f"{carb}_prix is not null and {carb}_maj >= now(days=-8)",
+        "where": f"{carb}_prix > 0.5 and {carb}_prix < 4 and {carb}_maj >= now(days=-8)",
         "limit": 100,
     }
     if group_by:
@@ -40,7 +40,7 @@ def moyenne(carb: str, group_by: str | None):
         return requete(params)
     except requests.HTTPError:
         # Repli sans filtre de fraîcheur si la syntaxe de date est refusée
-        params["where"] = f"{carb}_prix is not null"
+        params["where"] = f"{carb}_prix > 0.5 and {carb}_prix < 4"
         return requete(params)
 
 
