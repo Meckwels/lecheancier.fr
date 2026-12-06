@@ -66,13 +66,15 @@ def resumer(titre: str, contenu: str) -> dict | None:
         return officielle
     sortie = ia.demander(CONSIGNE, f"Titre : {titre}\n\nTexte : {contenu or '(contenu indisponible, résume à partir du titre seulement)'}", 400)
     if not sortie:
+        print(f"  Pas de réponse de l'IA pour : {titre[:80]}")
         return None
     m = re.search(r"\{.*\}", sortie, re.S)
-    if not m:
-        return None
     try:
-        res = json.loads(m.group(0))
+        res = json.loads(m.group(0)) if m else None
     except json.JSONDecodeError:
+        res = None
+    if not res:
+        print(f"  Réponse IA illisible : {sortie[:200]!r}")
         return None
     out = {k: str(res.get(k, "Non précisé"))[:220] for k in ("quoi", "qui", "quand")}
     out["origine"] = "ia"
@@ -91,6 +93,7 @@ def main() -> int:
     faits = 0
     for t in a_faire:
         contenu = texte_brut(t["id"], tok)
+        print(f"  {t['id']} : {len(contenu)} caractères lus")
         res = resumer(t["titre"], contenu) if (contenu or ia.disponible()) else None
         if res:
             t["resume"] = res

@@ -49,4 +49,5 @@ def demander(systeme: str, message: str, max_tokens: int = 800) -> str | None:
     try:
         return r.json()["choices"][0]["message"]["content"]
     except (KeyError, IndexError, ValueError):
+        print(f"  IA (GitHub Models) réponse inattendue : {r.text[:300]}")
         return None
