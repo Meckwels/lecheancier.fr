@@ -1,9 +1,9 @@
 {
-  "maj": "2026-12-06T10:12+00:00",
+  "maj": "2026-12-06T10:15+00:00",
   "national": {
     "gazole": {
       "prix": 2.036,
-      "stations": 8196
+      "stations": 8192
     },
     "sp95": {
       "prix": 1.973,
@@ -11,19 +11,19 @@
     },
     "e10": {
       "prix": 1.914,
-      "stations": 6449
+      "stations": 6448
     },
     "sp98": {
       "prix": 2.013,
-      "stations": 6252
+      "stations": 6246
     },
     "e85": {
       "prix": 0.887,
-      "stations": 2621
+      "stations": 2622
     },
     "gplc": {
       "prix": 1.086,
-      "stations": 817
+      "stations": 818
     }
   },
   "regions": {
