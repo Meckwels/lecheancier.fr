@@ -1,0 +1,53 @@
+name: Mise à jour quotidienne
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 6 h 17 à Paris en hiver, 7 h 17 en été
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "templates/**"
+      - "data/calendrier.json"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Journal officiel (API Légifrance)
+        continue-on-error: true
+        env:
+          PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
+          PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
+        run: python scripts/fetch_jorf.py
+
+      - name: Génération du site
+        run: python scripts/build.py
+
+      - name: Publication si changement
+        run: |
+          git config user.name "lecheancier-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public data
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+          else
+            git commit -m "Mise à jour automatique du $(TZ=Europe/Paris date +%d/%m/%Y)"
+            git push
+          fi
