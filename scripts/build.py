@@ -177,7 +177,7 @@ def page(chemin, titre, description, entete, corps, maj, fil=None) -> str:
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{SITE}{esc(chemin)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="{esc(titre)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{esc(chemin)}">
+<meta property="og:title" content="{esc(titre)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{esc(chemin)}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
