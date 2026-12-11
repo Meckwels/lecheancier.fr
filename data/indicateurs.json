@@ -27,11 +27,11 @@
   },
   "gaz": {
     "titre": "Prix repère du gaz (chauffage)",
-    "valeur": 0.16896,
+    "valeur": 0.17708,
     "unite": "€/kWh TTC",
-    "depuis": "2026-12-01",
-    "variation": "+7,2 %",
-    "detail": "Zone GRDF, abonnement 360,79 € par an. Prix repère moyen tous profils : 206,26 €/MWh.",
+    "depuis": "2027-01-01",
+    "variation": "+4,8 %",
+    "detail": "Zone GRDF, abonnement 360,79 € par an (profil chauffage).",
     "source": "Commission de régulation de l'énergie",
     "url": "https://www.cre.fr/consommateurs/prix-reperes-et-references/prix-repere-de-vente-de-gaz-naturel-a-destination-des-clients-residentiels.html",
     "historique": [
@@ -58,9 +58,13 @@
       [
         "2026-12-01",
         0.16896
+      ],
+      [
+        "2027-01-01",
+        0.17708
       ]
     ],
-    "prochain": "Prix repère de janvier publié par la CRE vers le 9 décembre."
+    "prochain": ""
   },
   "electricite": {
     "titre": "Tarif Bleu d'EDF, option Base",
