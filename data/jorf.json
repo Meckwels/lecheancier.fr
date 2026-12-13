@@ -1,5 +1,36 @@
 [
   {
+    "id": "JORFTEXT000055241367",
+    "titre": "Décret n° 2026-1163 du 12 décembre 2026 portant attribution d'une aide exceptionnelle de fin d'année spécifique à Mayotte destinée aux bénéficiaires du revenu de solidarité active et aux bénéficiaires de l'allocation de solidarité spécifique et de la prime forfaitaire pour reprise d'activité",
+    "date": "2026-12-13",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241367",
+    "resume": {
+      "quoi": "le texte définit les conditions et les modalités de versement d'une aide exceptionnelle de fin d'année qui est reconduite en 2026 pour les bénéficiaires du revenu de solidarité active (RSA), ainsi que pour les bénéfic…",
+      "qui": "bénéficiaires du revenu de solidarité active, de l'allocation de solidarité spécifique et de la prime forfaitaire pour reprise d'activité à Mayotte",
+      "quand": "le texte entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055241327",
+    "titre": "Décret n° 2026-1162 du 12 décembre 2026 portant attribution d'une aide exceptionnelle de fin d'année aux bénéficiaires du revenu de solidarité active et aux bénéficiaires de l'allocation de solidarité spécifique, de la prime forfaitaire pour reprise d'activité et de l'allocation équivalent retraite",
+    "date": "2026-12-13",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241327",
+    "resume": {
+      "quoi": "le texte définit les conditions et les modalités de versement d'une aide exceptionnelle de fin d'année qui est reconduite en 2026 pour les bénéficiaires du revenu de solidarité active (RSA), ainsi que pour les bénéfic…",
+      "qui": "bénéficiaires du revenu de solidarité active, de l'allocation de solidarité spécifique, de la prime forfaitaire pour reprise d'activité et de l'allocation équivalent retraite",
+      "quand": "le texte entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055241401",
+    "titre": "Arrêté du 1er décembre 2026 fixant la liste des centres, instituts et organismes spécialisés agréés dont les stages ou sessions ouvrent droit aux congés de formation économique, sociale environnementale et syndicale",
+    "date": "2026-12-13",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241401",
+    "resume_essaye": true
+  },
+  {
     "id": "JORFTEXT000055240167",
     "titre": "LOI n° 2026-1158 du 11 décembre 2026 visant à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance (1)",
     "date": "2026-12-12",
