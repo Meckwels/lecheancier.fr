@@ -159,6 +159,27 @@ NAV = f"""<style id="abd-net-css">.abd-net{{background:#00006b;border-bottom:1px
 </div></nav>"""
 
 
+OUTILS_EXT = {
+    "smic": [("Convertir un salaire brut en net", "https://choixentreprises.fr/salaire-brut-net", "ChoixEntreprises"),
+             ("Coût d'une embauche", "https://choixentreprises.fr/embauche", "ChoixEntreprises"),
+             ("Calculer des congés payés", "https://compteurdejours.fr/calcul-conges-payes/", "CompteurDeJours")],
+    "salaries": [("Calculer des congés payés", "https://compteurdejours.fr/calcul-conges-payes/", "CompteurDeJours"),
+                 ("Jours ouvrés entre deux dates", "https://compteurdejours.fr/jours-ouvres/", "CompteurDeJours"),
+                 ("Convertir un salaire brut en net", "https://choixentreprises.fr/salaire-brut-net", "ChoixEntreprises")],
+    "demarches": [("Compter les jours avant une date limite", "https://compteurdejours.fr/combien-de-jours-avant-une-date/", "CompteurDeJours"),
+                  ("Calculer un délai légal", "https://compteurdejours.fr/calcul-delai-legal/", "CompteurDeJours")],
+}
+
+
+def outils_ext(cle: str) -> str:
+    liens = OUTILS_EXT.get(cle)
+    if not liens:
+        return ""
+    return ('<h2>Pour calculer</h2><div class="chips">' + "".join(
+        f'<a href="{u}" rel="noopener">{esc(t)} <small style="opacity:.7;font-weight:500">· {esc(site)} ↗</small></a>'
+        for t, u, site in liens) + "</div>")
+
+
 def pied(maj: str) -> str:
     return f"""<footer><div class="in">
   <p style="margin:0"><b style="color:#fff;font-family:Archivo,sans-serif">L'Échéancier</b> · site d'information édité par ABD Partners. Il ne remplace pas <a href="https://www.service-public.gouv.fr/">service-public.gouv.fr</a>.</p>
@@ -357,7 +378,10 @@ def main() -> None:
     dl = "".join(f'<a href="{esc(d["url"])}"><time>{esc(date_fr(d["iso"], False))}</time><b>{esc(d["titre"])}</b><span>{esc(d["texte"])}</span></a>' for d in a_venir[:6])
     sec_dem = (f'<section class="band" id="demarches"><div class="in"><h2>Les dates limites à ne pas rater</h2>'
                f'<p class="lead">Les démarches à faire avant une date précise. Chaque ligne renvoie au site officiel concerné.</p>'
-               f'<div class="dl">{dl or "<p>Aucune date limite proche.</p>"}</div></div></section>')
+               f'<div class="dl">{dl or "<p>Aucune date limite proche.</p>"}</div>'
+               f'<p class="lead" style="margin-top:18px">Combien de jours vous reste-t-il ? Comptez-les sur '
+               f'<a href="https://compteurdejours.fr/combien-de-jours-avant-une-date/" rel="noopener">CompteurDeJours.fr</a>, '
+               f'notre calculateur de dates et de délais.</p></div></section>')
     prof = "".join(f'<a href="/pour/{k}/">{esc(v[0])}<span>{esc(v[1].split(":")[0])}</span></a>' for k, v in PROFILS.items())
     sec_prof = (f'<section class="band alt" id="pour-qui"><div class="in"><h2>Ce qui change pour vous</h2>'
                 f'<p class="lead">Les mêmes informations, triées selon votre situation.</p><div class="prof">{prof}</div></div></section>')
@@ -452,6 +476,7 @@ def main() -> None:
             corps += f'<h2>Les changements à venir</h2>{grille(lies)}'
         corps += f'<p class="src">Source : <a href="{esc(s["url"])}">{esc(s["source"])}</a>.</p>'
         entete = f'<h1>{esc(titre)} en {esc(MOIS[AUJ.month - 1])} {AUJ.year}</h1><p>{esc(s["titre"])} : le montant actuel, son historique et les prochaines évolutions annoncées.</p>'
+        corps += outils_ext(cle)
         ecrire(chemin, page(chemin, f"{titre} en {MOIS[AUJ.month - 1]} {AUJ.year}",
                             f'{s["titre"]} : {nombre(s["valeur"], dec)} {s["unite"]} depuis le {date_fr(s["depuis"])}. Historique et prochaine évolution.',
                             entete, corps, maj, [(titre, None)]))
@@ -472,6 +497,7 @@ def main() -> None:
             chips.insert(0, '<a href="/prix/carburants/">Prix des carburants</a>')
         if chips:
             corps += f'<h2>À suivre aussi</h2><div class="chips">{"".join(chips)}</div>'
+        corps += outils_ext(slug)
         corps += '<h2>Autres profils</h2><div class="chips">' + "".join(
             f'<a href="/pour/{k}/">{esc(v[0])}</a>' for k, v in PROFILS.items() if k != slug) + "</div>"
         chemin = f"/pour/{slug}/"
