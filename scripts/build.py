@@ -147,7 +147,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 
-NAV = f"""<nav class="nav"><div class="in">
+NAV = f"""<style id="abd-net-css">.abd-net{{background:#00006b;border-bottom:1px solid #1b1ba8;padding:0 max(5vw,16px);font:400 12.5px/1 inherit;position:relative;z-index:10001}}.abd-net-in{{max-width:1100px;margin:auto;height:30px;display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}}.abd-net-in::-webkit-scrollbar{{display:none}}.abd-net-label{{font-weight:600;color:#d6d6ff;opacity:.85}}.abd-net a{{color:#d6d6ff!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:6px;padding:6px 0}}.abd-net a:hover{{color:#ffffff!important;text-decoration:underline!important}}.abd-net a[aria-current]{{color:#ffffff!important;font-weight:700}}.abd-net a[aria-current]::before{{content:"";width:6px;height:6px;border-radius:50%;background:#f87171}}@media(max-width:600px){{.abd-net-label{{display:none}}.abd-net-in{{gap:14px;font-size:11.5px}}}}@media print{{.abd-net{{display:none}}}}</style><nav class="abd-net" aria-label="Nos sites"><div class="abd-net-in"><span class="abd-net-label">Nos sites</span><a href="https://compteurdejours.fr/" rel="noopener">CompteurDeJours</a><a href="https://choixentreprises.fr/" rel="noopener">ChoixEntreprises</a><a href="https://lecheancier.fr/" aria-current="page">L'Échéancier</a></div></nav>
+<nav class="nav"><div class="in">
   <a class="logo" href="/">{LOGO}L'Échéancier</a>
   <a class="l" href="/#calendrier">Calendrier</a>
   <a class="l" href="/prix/carburants/">Carburants</a>
