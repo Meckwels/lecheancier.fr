@@ -1,5 +1,24 @@
 [
   {
+    "id": "JORFTEXT000055260205",
+    "titre": "Arrêté du 9 décembre 2026 modifiant l'arrêté du 9 juin 2020 relatif aux prescriptions techniques de conception et de fonctionnement pour le raccordement aux réseaux d'électricité",
+    "date": "2026-12-16",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260205",
+    "resume": {
+      "quoi": "l'arrêté modifie les prescriptions techniques de conception et de fonctionnement applicables aux installations de production d'énergie renouvelable équipées d'un dispositif additionnel de stockage de l'énergie électrique",
+      "qui": "gestionnaire du réseau public de transport, gestionnaires du réseau public de distribution et exploitants des installations de production d'énergies renouvelables et de stockage d'électricité",
+      "quand": "le texte entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055260196",
+    "titre": "Arrêté du 8 décembre 2026 modifiant l'arrêté du 22 mai 2026 autorisant la société GASCOGNE ENERGIES à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+    "date": "2026-12-16",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260196",
+    "resume_essaye": true
+  },
+  {
     "id": "JORFTEXT000055241367",
     "titre": "Décret n° 2026-1163 du 12 décembre 2026 portant attribution d'une aide exceptionnelle de fin d'année spécifique à Mayotte destinée aux bénéficiaires du revenu de solidarité active et aux bénéficiaires de l'allocation de solidarité spécifique et de la prime forfaitaire pour reprise d'activité",
     "date": "2026-12-13",
