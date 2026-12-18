@@ -167,7 +167,9 @@ OUTILS_EXT = {
                  ("Jours ouvrés entre deux dates", "https://compteurdejours.fr/jours-ouvres/", "CompteurDeJours"),
                  ("Convertir un salaire brut en net", "https://choixentreprises.fr/salaire-brut-net", "ChoixEntreprises")],
     "demarches": [("Compter les jours avant une date limite", "https://compteurdejours.fr/combien-de-jours-avant-une-date/", "CompteurDeJours"),
-                  ("Calculer un délai légal", "https://compteurdejours.fr/calcul-delai-legal/", "CompteurDeJours")],
+                  ("Calculer un délai légal", "https://compteurdejours.fr/calcul-delai-legal/", "CompteurDeJours")],    "logement": [("Préparer l'AG de copropriété", "https://www.izycopro.com/outils/retroplanning-ag/", "IZYCOPRO"),
+                 ("Majorité d'un vote en AG", "https://www.izycopro.com/outils/majorites-ag/", "IZYCOPRO"),
+                 ("Répartir une dépense par tantièmes", "https://www.izycopro.com/outils/repartition-tantiemes/", "IZYCOPRO")],
 }
 
 
