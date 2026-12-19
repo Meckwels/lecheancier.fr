@@ -32,7 +32,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FICHIER = ROOT / "data" / "annonces.json"
 JORF = ROOT / "data" / "jorf.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; lecheancier.fr; site d'information)"}
-RSS_SP = "https://www.service-public.gouv.fr/abonnements/rss/actu-actu-particuliers.rss"
+RSS_SP = ["https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss",
+          "https://www.service-public.fr/abonnements/rss/actu-actualites-particuliers.rss"]
 MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre",
         "octobre", "novembre", "decembre"]
 THEMES = ["travail", "energie", "retraite", "impots", "sante", "transport", "epargne", "aides",
@@ -94,12 +95,16 @@ def lire(url: str) -> str | None:
 
 
 def pages_service_public() -> list[tuple[str, str]]:
-    try:
-        r = requests.get(RSS_SP, headers=UA, timeout=60)
-        r.raise_for_status()
-        racine = ET.fromstring(r.content)
-    except Exception as e:  # flux indisponible
-        print(f"  Flux service-public.gouv.fr illisible : {e}")
+    racine = None
+    for url in RSS_SP:
+        try:
+            r = requests.get(url, headers=UA, timeout=60)
+            r.raise_for_status()
+            racine = ET.fromstring(r.content)
+            break
+        except Exception as e:  # flux indisponible
+            print(f"  Flux {url} illisible : {e}")
+    if racine is None:
         return []
     pages = []
     for it in racine.iter("item"):

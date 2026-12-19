@@ -23,7 +23,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FICHIER = ROOT / "data" / "indicateurs.json"
 UA = {"User-Agent": "lecheancier.fr (site d'information)"}
 CRE_ORG = "5b85546b634f41167d62ce37"
-INSEE_HORS_TABAC = "001763852"  # IPC, ensemble des ménages, France, ensemble hors tabac
+# IPC mensuel, ensemble des ménages, France, ensemble hors tabac. L'identifiant change avec la base
+# de l'indice (base 2025 depuis janvier 2026) : il est retrouvé automatiquement sur le site de l'Insee.
+INSEE_PLAN = "https://www.insee.fr/fr/plan-du-site/famille-bdm/129209311"
+INSEE_SERIES_CONNUES = ["001763852"]  # base 2015 (arrêtée), dernier recours
 INSEE_URLS = ["https://api.insee.fr/series/BDM/data/SERIES_BDM/{id}",
               "https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/{id}"]
 ESTR_URL = "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata&startPeriod={debut}"
@@ -176,6 +179,22 @@ def serie_insee(idbank: str) -> dict:
     return {}
 
 
+def idbanks_hors_tabac(ind: dict) -> list:
+    """Identifiants candidats : celui déjà trouvé, puis ceux lus sur le plan du site Insee (base la plus récente)."""
+    ids = [ind.get("livret_a", {}).get("_insee_idbank")] if ind.get("livret_a", {}).get("_insee_idbank") else []
+    try:
+        r = requests.get(INSEE_PLAN, headers=UA, timeout=90)
+        r.raise_for_status()
+        for m in re.finditer(r'serie/(\d{9})[^>]*>\s*Indice des prix à la consommation - Base (\d{4}) - Ensemble des ménages - France - '
+                             r'Ensemble hors tabac\s*<', r.text, re.I):
+            ids.append((int(m.group(2)), m.group(1)))
+    except requests.RequestException as e:
+        print(f"  Insee : plan du site illisible ({e.__class__.__name__})")
+    trouves = [i for _, i in sorted((x for x in ids if isinstance(x, tuple)), reverse=True)]
+    print(f"  Insee : séries hors tabac trouvées sur le plan du site : {trouves}")
+    return list(dict.fromkeys([x for x in ids if isinstance(x, str)] + trouves + INSEE_SERIES_CONNUES))
+
+
 def estr_mensuel(debut: str) -> dict:
     r = requests.get(ESTR_URL.format(debut=debut), headers=UA, timeout=60)
     r.raise_for_status()
@@ -202,11 +221,20 @@ def appliquer_livret(ind: dict, auj: dt.date) -> bool:
         s.pop("estimation", None)
         return avant != "null"
     try:
-        ipc = serie_insee(INSEE_HORS_TABAC)
         estr = estr_mensuel(f"{mois[0]}-01")
     except Exception as e:
-        print(f"  Livret A : données illisibles ({e})")
+        print(f"  Livret A : €STR illisible ({e})")
         return False
+    ipc = {}
+    for idb in idbanks_hors_tabac(ind):
+        try:
+            ipc = serie_insee(idb)
+        except Exception as e:
+            print(f"  Insee {idb} : illisible ({e.__class__.__name__})")
+            ipc = {}
+        if any(m in ipc for m in mois):  # série vivante qui couvre le semestre
+            s["_insee_idbank"] = idb
+            break
     infl = []
     for m in mois:
         a, mm = int(m[:4]), m[5:]

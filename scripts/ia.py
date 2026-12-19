@@ -38,10 +38,13 @@ def _github(systeme: str, message: str, max_tokens: int) -> str | None:
                 print(f"  IA ({modele}) HTTP {r.status_code} : {r.text[:200]}")
                 break
             try:
-                return r.json()["choices"][0]["message"]["content"]
-            except (KeyError, IndexError, ValueError):
-                print(f"  IA ({modele}) : réponse inattendue")
-                break
+                contenu = r.json()["choices"][0]["message"]["content"]
+            except (KeyError, IndexError, ValueError, TypeError):
+                contenu = None
+            if contenu:
+                return contenu
+            print(f"  IA ({modele}) : réponse inattendue : {r.text[:300]}")
+            break
     return None
 
 
