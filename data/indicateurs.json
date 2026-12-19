@@ -138,7 +138,21 @@
         1.7
       ]
     ],
-    "prochain": "Révision le 1er février 2027, calculée par la Banque de France le 15 janvier."
+    "prochain": "Révision le 1er février 2027, calculée par la Banque de France le 15 janvier.",
+    "_insee_idbank": "011814056",
+    "estimation": {
+      "taux": 2.5,
+      "pour": "2027-02-01",
+      "inflation": 2.75,
+      "estr": 2.33,
+      "mois_inflation": 5,
+      "mois_estr": 6,
+      "periode": [
+        "2026-07",
+        "2026-12"
+      ],
+      "calcule_le": "2026-12-19"
+    }
   },
   "timbre": {
     "titre": "Lettre verte (20 g)",
