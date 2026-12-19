@@ -29,9 +29,51 @@
       "empreinte": "8d36a0de9ff80633",
       "vu_le": "2026-12-19",
       "titre": "Pensions alimentaires : la réglementation sur le remboursement des impayés évolue"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111": {
+      "empreinte": "9bebe317ab11a4e4",
+      "vu_le": "2026-12-19",
+      "titre": "Ce qui change en janvier 2027"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A18805?xtor=RSS-111": {
+      "empreinte": "bc520e154409f41f",
+      "vu_le": "2026-12-19",
+      "titre": "Le thermostat devient obligatoire pour les nouvelles constructions à partir de 2027"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A14502?xtor=RSS-111": {
+      "empreinte": "8e774b0b736ecf59",
+      "vu_le": "2026-12-19",
+      "titre": "Prime de Noël 2026 : quel montant et quelle date de versement ?"
     }
   },
-  "jo_vus": [],
+  "jo_vus": [
+    "JORFTEXT000055295782",
+    "JORFTEXT000055296380",
+    "JORFTEXT000055279250",
+    "JORFTEXT000055279332",
+    "JORFTEXT000055279789",
+    "JORFTEXT000055272703",
+    "JORFTEXT000055260205",
+    "JORFTEXT000055260196",
+    "JORFTEXT000055241367",
+    "JORFTEXT000055241327",
+    "JORFTEXT000055241401",
+    "JORFTEXT000055240167",
+    "JORFTEXT000055240400",
+    "JORFTEXT000055233466",
+    "JORFTEXT000055222730",
+    "JORFTEXT000055222475",
+    "JORFTEXT000055222414",
+    "JORFTEXT000055222430",
+    "JORFTEXT000055202117",
+    "JORFTEXT000055195536",
+    "JORFTEXT000055194343",
+    "JORFTEXT000055194799",
+    "JORFTEXT000055181774",
+    "JORFTEXT000055182113",
+    "JORFTEXT000055167888",
+    "JORFTEXT000055160117"
+  ],
   "evenements": [
     {
       "iso": "2026-12-08",
@@ -49,6 +91,40 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "5ba95e2e63b6"
+    },
+    {
+      "iso": "2026-12-10",
+      "titre": "Recouvrement des pensions alimentaires",
+      "texte": "Le décret allonge l'échéancier de règlement des sommes dues au titre des pensions alimentaires impayées en tenant compte des capacités de paiement du débiteur",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222730",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "9cbae9d1fb0d"
+    },
+    {
+      "iso": "2026-12-11",
+      "titre": "Autorisation d'achat d'électricité pour revente",
+      "texte": "La société elmy est autorisée à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055233466",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "df55b440f39b"
     },
     {
       "iso": "2026-12-11",
@@ -85,6 +161,23 @@
       "id": "d7f2f62b3932"
     },
     {
+      "iso": "2026-12-14",
+      "titre": "Aide exceptionnelle de fin d'année pour les bénéficiaires du RSA à Mayotte",
+      "texte": "Les bénéficiaires du revenu de solidarité active, de l'allocation de solidarité spécifique et de la prime forfaitaire pour reprise d'activité à Mayotte perçoivent une aide exceptionnelle de fin d'année",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241367",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "cc8b1c348820"
+    },
+    {
       "iso": "2026-12-15",
       "titre": "Taxe d'habitation sur les résidences secondaires",
       "texte": "Date limite de paiement pour les avis concernés.",
@@ -100,6 +193,25 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "681c0fb6b050"
+    },
+    {
+      "iso": "2026-12-15",
+      "titre": "Versement prime de Noël",
+      "texte": "La prime de Noël est versée à partir du 15 décembre aux bénéficiaires de minima sociaux",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous",
+        "familles",
+        "retraites"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A14502?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "7820692c5872"
     },
     {
       "iso": "2026-12-17",
@@ -175,6 +287,74 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Abaissement seuils cadmium engrais",
+      "texte": "Abaissement des seuils autorisés de cadmium dans les engrais",
+      "statut": "annonce",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "c7b7554c4d90"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Carte mobilité inclusion",
+      "texte": "Remplacement de la carte d'invalidité par la carte mobilité inclusion",
+      "statut": "annonce",
+      "themes": [
+        "sante"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "e9bc140b7da5"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Chèques énergie 2027",
+      "texte": "Les chèques énergie 2027 sont envoyés à partir de janvier",
+      "statut": "annonce",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "0f6be2e39c5f"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Contribution fonds garantie victimes terrorisme",
+      "texte": "Augmentation de la contribution au fonds de garantie des victimes de terrorisme",
+      "statut": "annonce",
+      "themes": [
+        "impots"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "02c57db28152"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Cumul emploi-retraite",
       "texte": "Pour une première retraite à partir de cette date : au-delà de 7 000 € de revenus par an, la pension baisse de la moitié du dépassement.",
       "statut": "acte",
@@ -209,6 +389,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Extension expérimentation territoires zéro chômeur",
+      "texte": "Les personnes privées durablement d'emploi bénéficient d'une solution de retour à l'emploi",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055167888",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "7e688ec3056e"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Malus auto plus sévère",
       "texte": "Le seuil du malus CO2 descend à 103 g/km. Le malus au poids ne change pas.",
       "statut": "acte",
@@ -223,6 +420,76 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "28f7abea6df3"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouveau calcul DPE",
+      "texte": "Changement du calcul du DPE",
+      "statut": "annonce",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "c8d476d1983b"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouveaux prix de vente des tabacs",
+      "texte": "Les consommateurs de tabac sont concernés par les nouveaux prix de vente au détail des tabacs manufacturés en France",
+      "statut": "acte",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055182113",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "2c8013c499f5"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouveaux tarifs transports Île-de-France",
+      "texte": "Changement des tarifs des transports en Île-de-France",
+      "statut": "annonce",
+      "themes": [
+        "transport"
+      ],
+      "profils": [
+        "automobilistes",
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "f82e374a0e5c"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Plafond annuel Sécurité sociale",
+      "texte": "Nouveau plafond annuel de la Sécurité sociale",
+      "statut": "annonce",
+      "themes": [
+        "impots"
+      ],
+      "profils": [
+        "salaries",
+        "retraites"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "5d0d4be44228"
     },
     {
       "iso": "2027-01-01",
@@ -243,6 +510,92 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Revenu de solidarité active et prime d'activité",
+      "texte": "Les allocataires du revenu de solidarité active et de la prime d'activité voient les modalités de prise en compte de la part patronale finançant les garanties complémentaires de prévoyance modifiées",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "salaries",
+        "familles"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055194799",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "ff5b839581d0"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "SMIC à Mayotte : 10,03 €",
+      "texte": "Le salaire minimum de croissance à Mayotte passe à 10,03 euros brut horaire",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279332",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "232e381f63e2"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Salaire minimum des journalistes",
+      "texte": "Les journalistes professionnels auteurs d'images fixes rémunérés à la pige voient leur salaire minimum augmenter",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "salaries"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055202117",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "d026965d9a36"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Suspension de la mise sur le marché des denrées contenant l'E 171",
+      "texte": "Les denrées alimentaires contenant l'additif E 171 (dioxyde de titane - TiO2) sont suspendues",
+      "statut": "acte",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279789",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "b7f74881b15e"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Thermostat obligatoire dans les nouvelles constructions",
+      "texte": "Les bâtiments neufs doivent être équipés d'un thermostat pour réguler la température",
+      "statut": "acte",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18805?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "b3b4d9e023dd"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Timbre : <span class=\"up\">1,67 €</span> la lettre verte",
       "texte": "Contre 1,52 €. La lettre recommandée passe de 6,11 € à 6,47 €.",
       "statut": "acte",
@@ -257,6 +610,25 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "87b57da3b515"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Versement prime de Noël pour décembre",
+      "texte": "La prime de Noël est versée en janvier pour les personnes qui ont perçu une aide en décembre",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous",
+        "familles",
+        "retraites"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A14502?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "71e3e22f9fb8"
     },
     {
       "iso": "2027-01-18",
