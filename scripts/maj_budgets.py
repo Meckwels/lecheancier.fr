@@ -205,8 +205,9 @@ def appliquer_an(texte: dict, dossier: dict) -> None:
     # Commission mixte paritaire
     cmp_d = dates(lambda a: rac(a).startswith("CMP"))
     nlec = [a for a in actes if rac(a).startswith(("ANNLEC", "SNNLEC", "ANLDEF"))]
+    cmp_dec_d = dates(lambda a: rac(a).startswith("CMP") and a["code"].endswith("-DEC"))
     if cmp_d and nlec:
-        avancer(texte, "cmp", "ko", cmp_d[0], "Pas d'accord, nouvelle lecture")
+        avancer(texte, "cmp", "ko", (cmp_dec_d or cmp_d)[-1], "Pas d'accord, nouvelle lecture")
     elif cmp_d:
         dec = [a for a in actes if rac(a).startswith("CMP") and "DEC" in a["code"]]
         if dec:
@@ -215,10 +216,15 @@ def appliquer_an(texte: dict, dossier: dict) -> None:
             avancer(texte, "cmp", "en_cours", cmp_d[0], "Réunion des députés et sénateurs")
 
     # Adoption définitive
-    ldef = dates(lambda a: rac(a) == "ANLDEF" and "DEC" in a["code"])
+    ldef = dates(lambda a: rac(a) == "ANLDEF" and "DEBATS" in a["code"] and "DEC" in a["code"])
+    # Avec le 49.3, le texte est adopté quand toutes les motions de censure sont rejetées
+    votes = [a for a in actes if rac(a) == "ANLDEF" and a["code"].endswith("MOTION-VOTE") and a["date"]]
+    if not ldef and votes and all("rejet" in norm(a["statut"]) for a in votes):
+        ldef = sorted(a["date"] for a in votes)
     cmp_dec = dates(lambda a: rac(a).startswith("CMP") and "DEBATS" in a["code"] and "DEC" in a["code"])
     if ldef:
-        avancer(texte, "adoption", "fait", ldef[-1], "Lecture définitive à l'Assemblée")
+        avancer(texte, "adoption", "fait", ldef[-1],
+                "Lecture définitive à l'Assemblée" + (" (49.3)" if votes else ""))
     elif any(rac(a) == "ANLDEF" for a in actes if a["date"]):
         avancer(texte, "adoption", "en_cours", dates(lambda a: rac(a) == "ANLDEF")[0], "Lecture définitive à l'Assemblée")
     elif cmp_dec and not nlec and len(cmp_dec) >= 2:
