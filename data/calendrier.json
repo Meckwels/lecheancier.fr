@@ -30,20 +30,6 @@
         ]
       },
       {
-        "date": "7 déc.",
-        "statut": "attente",
-        "titre": "Budget de la Sécu à l'Assemblée",
-        "texte": "Nouvelle lecture après l'échec de la commission mixte paritaire du 26 novembre.",
-        "iso": "2026-12-07",
-        "themes": [
-          "budget"
-        ],
-        "profils": [
-          "retraites",
-          "tous"
-        ]
-      },
-      {
         "date": "Vers le 9 déc.",
         "statut": "estim",
         "titre": "Gaz : prix repère de janvier",
@@ -159,7 +145,7 @@
         "date": "1er janv.",
         "statut": "attente",
         "titre": "Retraites de base et barème de l'impôt",
-        "texte": "Hausse des pensions et indexation du barème (+2,1 % prévu) suspendues au vote des budgets.",
+        "texte": "Hausse des pensions et indexation du barème (+2,1 % prévu) : suspendues au vote des budgets.",
         "iso": "2027-01-01",
         "themes": [
           "retraite",
@@ -168,6 +154,11 @@
         "profils": [
           "retraites",
           "salaries"
+        ],
+        "texte_base": "Hausse des pensions et indexation du barème (+2,1 % prévu) :",
+        "budget": [
+          "plfss",
+          "plf"
         ]
       }
     ]

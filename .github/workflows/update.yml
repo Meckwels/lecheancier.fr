@@ -11,6 +11,7 @@ on:
       - "data/calendrier.json"
       - "data/indicateurs.json"
       - "data/demarches.json"
+      - "data/budgets.json"
       - "scripts/**"
 
 permissions:
@@ -38,6 +39,10 @@ jobs:
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python scripts/fetch_jorf.py
+
+      - name: Suivi des budgets (Assemblée nationale + Journal officiel)
+        continue-on-error: true
+        run: python scripts/maj_budgets.py
 
       - name: Prix des carburants (flux officiel)
         continue-on-error: true

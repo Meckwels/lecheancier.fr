@@ -325,10 +325,145 @@ def calendrier_ics(evenements, demarches) -> str:
     return "\r\n".join(plier(l) for l in lignes) + "\r\n"
 
 
+
+# ---------- budgets de l'État et de la Sécu (data/budgets.json, suivi automatique) ----------
+ETAPES_BUDGET = [("depot", "Dépôt"), ("lectures", "Assemblée et Sénat"), ("cmp", "Commission mixte paritaire"),
+                 ("adoption", "Adoption définitive"), ("conseil", "Conseil constitutionnel"), ("promulgation", "Promulgation")]
+
+
+def etat_budget(t) -> str:
+    e = t["etapes"]
+    if e["promulgation"]["etat"] == "fait":
+        return "promulgue"
+    if e["adoption"]["etat"] == "fait":
+        return "adopte"
+    return "discussion"
+
+
+def phrase_budget(t) -> str:
+    e, et = t["etapes"], etat_budget(t)
+    if et == "promulgue":
+        d = e["promulgation"].get("date")
+        return f"publié au Journal officiel{' le ' + date_fr(d) if d else ''}"
+    if et == "adopte":
+        d = e["adoption"].get("date")
+        return f"voté définitivement{' le ' + date_fr(d, False) if d else ''}, en attente du Conseil constitutionnel"
+    return "encore en discussion au Parlement"
+
+
+def section_budgets(b) -> str:
+    if not b.get("textes"):
+        return ""
+    an, textes = b["annee"], b["textes"]
+    etats = {etat_budget(t) for t in textes}
+    if etats == {"promulgue"}:
+        h2 = f"Les deux budgets {an} sont publiés au Journal officiel"
+        lead = "Les mesures qui en dépendaient, comme la revalorisation des retraites de base et l'indexation du barème de l'impôt, peuvent s'appliquer."
+    elif etats == {"adopte"}:
+        h2 = f"Les deux budgets {an} sont votés"
+        lead = ("Le Parlement a adopté les deux textes. Le Conseil constitutionnel doit encore les examiner avant leur publication "
+                "au Journal officiel. La revalorisation des retraites de base et l'indexation du barème de l'impôt en dépendent.")
+    elif etats == {"discussion"}:
+        h2 = f"Les deux budgets {an} ne sont pas encore votés"
+        lead = "Plusieurs changements de janvier en dépendent : la revalorisation des retraites de base, de l'Aspa et l'indexation du barème de l'impôt. Voici où en est chaque texte."
+    else:
+        h2 = f"Budgets {an} : " + ", ".join(f"{t['nom_court']} {'publié' if etat_budget(t) == 'promulgue' else 'voté' if etat_budget(t) == 'adopte' else 'en discussion'}" for t in textes)
+        lead = " ".join(f"{t['nom'][0].upper() + t['nom'][1:]} : {phrase_budget(t)}." for t in textes)
+    blocs = []
+    for t in textes:
+        lis = []
+        for cle, lib in ETAPES_BUDGET:
+            e = t["etapes"].get(cle, {"etat": "a_venir"})
+            cls = {"fait": "", "ko": "ko", "en_cours": "todo cours"}.get(e["etat"], "todo")
+            info = " · ".join(x for x in (date_fr(e["date"], False) if e.get("date") else "", e.get("detail", "")) if x)
+            if e.get("lien"):
+                info = f'<a href="{esc(e["lien"])}" rel="noopener">{esc(info)}</a>'
+            else:
+                info = esc(info)
+            lis.append(f'<li{f" class=\"{cls}\"" if cls else ""}><b>{esc(lib)}</b><span>{info}</span></li>')
+        blocs.append(f'  <div class="law">\n    <h3>{esc(t["nom"])} ({esc(t["sigle"])} {an})</h3>\n'
+                     f'    <ol class="steps" style="--n:{len(lis)}">\n      ' + "\n      ".join(lis) + "\n    </ol>\n  </div>")
+    maj = (f'<p class="maj">Suivi automatique d\'après les données de l\'Assemblée nationale et le Journal officiel'
+           + (f', dernier changement le {date_fr(b["change_le"])}' if b.get("change_le") else "") + ".</p>")
+    return (f'<section class="band alt" id="lois"><div class="in">\n  <h2>{esc(h2)}</h2>\n  <p class="lead">{esc(lead)}</p>\n'
+            + "\n".join(blocs) + f"\n  {maj}\n</div></section>")
+
+
+def textes_budget_accueil(b) -> tuple[str, str]:
+    """Phrases de l'accueil qui dépendent du budget de l'État (barème de l'impôt)."""
+    plf = next((t for t in b.get("textes", []) if t["cle"] == "plf"), None)
+    an = b.get("annee", "")
+    et = etat_budget(plf) if plf else "discussion"
+    if et == "promulgue":
+        argent = "le barème de l'impôt est fixé par la loi de finances publiée au Journal officiel."
+        impot = f"d'indexation des tranches du barème prévue par la loi de finances {an}, pour les revenus de {int(an) - 1 if an else ''} déclarés au printemps. La loi est {phrase_budget(plf)}."
+    elif et == "adopte":
+        argent = "le barème de l'impôt est voté, en attente du Conseil constitutionnel."
+        impot = f"d'indexation des tranches du barème prévue par la loi de finances {an}, pour les revenus de {int(an) - 1 if an else ''} déclarés au printemps. Le texte a été {phrase_budget(plf)}."
+    else:
+        argent = "le barème de l'impôt attend toujours le vote du budget."
+        impot = f"d'indexation des tranches du barème prévue par le projet de loi de finances {an}, pour les revenus de {int(an) - 1 if an else ''} déclarés au printemps. Le texte n'est pas encore adopté."
+    return argent, impot
+
+
+def evenements_budget(b, calendrier) -> None:
+    """Ajoute au calendrier les étapes datées des budgets et met à jour les échéances qui en dépendent."""
+    textes = {t["cle"]: t for t in b.get("textes", [])}
+    if not textes:
+        return
+    mois = {f'{m["annee"]}-{MOIS_NUM[m["mois"]]:02d}': m for m in calendrier}
+    for m in calendrier:  # repart de zéro à chaque génération
+        m["evenements"] = [e for e in m["evenements"] if not e.get("auto_budget")]
+    libelles = {"adoption": ("adoption définitive", "acte"), "conseil": ("décision du Conseil constitutionnel", "acte"),
+                "promulgation": ("publication au Journal officiel", "acte")}
+    groupes = {}
+    for t in textes.values():
+        for cle, (lib, st) in libelles.items():
+            e = t["etapes"].get(cle, {})
+            if e.get("etat") == "fait" and e.get("date"):
+                groupes.setdefault((e["date"], cle), []).append(t)
+    for (iso, cle), ts in sorted(groupes.items()):
+        lib, st = libelles[cle]
+        qui = "Budgets de l'État et de la Sécu" if len(ts) > 1 else ts[0]["nom"]
+        det = " ".join(f"{t['nom']} : {t['etapes'][cle].get('detail', '')}." for t in ts) if cle != "adoption" else \
+            ("Le Parlement a adopté les deux textes" if len(ts) > 1 else "Le Parlement a adopté le texte") + ". Reste l'examen par le Conseil constitutionnel puis la publication au Journal officiel."
+        ev = {"date": date_fr(iso, False).replace("janvier", "janv.").replace("décembre", "déc."), "statut": st,
+              "titre": f"{qui} : {lib}", "texte": det, "iso": iso, "themes": ["budget"], "profils": ["tous"], "auto_budget": True}
+        if iso[:7] in mois:
+            mois[iso[:7]]["evenements"].append(ev)
+    # Promulgation attendue avant le 1er janvier quand les textes sont votés
+    attendus = [t for t in textes.values() if etat_budget(t) == "adopte"]
+    fin = f'{int(b["annee"]) - 1}-12-31'
+    if attendus and fin[:7] in mois and AUJ.isoformat() <= fin:
+        qui = "Budgets de l'État et de la Sécu" if len(attendus) > 1 else attendus[0]["nom"]
+        mois[fin[:7]]["evenements"].append({
+            "date": "Fin déc.", "statut": "attente", "titre": f"{qui} : publication attendue",
+            "texte": "Décision du Conseil constitutionnel puis publication au Journal officiel, normalement avant le 1er janvier.",
+            "iso": fin, "themes": ["budget"], "profils": ["tous"], "auto_budget": True})
+    # Échéances qui dépendent des budgets (champ "budget" dans calendrier.json)
+    for m in calendrier:
+        for e in m["evenements"]:
+            deps = [textes[c] for c in e.get("budget", []) if c in textes]
+            if not deps:
+                continue
+            base = e.get("texte_base", e["texte"])
+            etats = {etat_budget(t) for t in deps}
+            if etats == {"promulgue"}:
+                e["statut"], suite = "acte", "prévues par les lois de budget publiées au Journal officiel."
+            elif etats <= {"adopte", "promulgue"}:
+                e["statut"], suite = "annonce", "votées définitivement, en attente du Conseil constitutionnel et de la publication au JO."
+            else:
+                e["statut"], suite = "attente", "suspendues au vote des budgets."
+            e["texte"] = f"{base} {suite}"
+    for m in calendrier:
+        m["evenements"].sort(key=lambda e: e["iso"])
+
 # ---------- construction ----------
 def main() -> None:
     gabarit = (ROOT / "templates" / "index.html").read_text("utf-8")
     calendrier = charger("calendrier.json", [])
+    budgets = charger("budgets.json", {})
+    evenements_budget(budgets, calendrier)
     jorf = charger("jorf.json", [])
     ind = charger("indicateurs.json", {})
     carb = charger("carburants.json", {})
@@ -400,6 +535,9 @@ def main() -> None:
                .replace("__PROFILS__", sec_prof)
                .replace("__CALENDRIER__", json.dumps(calendrier, ensure_ascii=False).replace("</", "<\\/"))
                .replace("__JORF__", jo_html)
+               .replace("__BUDGETS__", section_budgets(budgets))
+               .replace("__BUDGET_ARGENT__", esc(textes_budget_accueil(budgets)[0]))
+               .replace("__BUDGET_IMPOT__", esc(textes_budget_accueil(budgets)[1]))
                .replace("__MAJ__", maj))
     (PUB / "index.html").write_text(accueil, "utf-8")
 

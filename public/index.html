@@ -73,7 +73,7 @@ a{color:var(--blue)}
   <div>
     <h1>Ce qui change pour vous, et à quelle date</h1>
     <p class="lead">Lois, décrets, tarifs de l'énergie, épargne : les changements de l'hiver 2026-2027 rangés par date, avec leur statut. Ce qui est voté est séparé de ce qui n'est encore qu'une estimation.</p>
-    <p class="upd">Mis à jour le 18 décembre 2026 · <span id="cd"></span></p>
+    <p class="upd">Mis à jour le 19 décembre 2026 · <span id="cd"></span></p>
   </div>
   <div class="kpis">
     <div class="kpi"><b>12,51 €</b><span>le Smic horaire brut depuis le 1er décembre</span> <em>+1,6 %</em></div>
@@ -174,7 +174,7 @@ svg text{font:14px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke
 </style>
 <section class="band" id="argent"><div class="in">
   <h2>Salaire, épargne, impôts : où en est-on ?</h2>
-  <p class="lead">Le Smic a été augmenté un mois en avance, le Livret A devrait remonter en février, et le barème de l'impôt attend toujours le vote du budget.</p>
+  <p class="lead">Le Smic a été augmenté un mois en avance, le Livret A devrait remonter en février, et le barème de l&#x27;impôt est voté, en attente du Conseil constitutionnel.</p>
   <div class="three">
     <div class="panel">
       <h3>Smic</h3>
@@ -191,20 +191,23 @@ svg text{font:14px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke
     <div class="panel">
       <h3>Impôt sur le revenu</h3>
       <div class="big">+2,1 %</div>
-      <p>d'indexation des tranches du barème prévue par le projet de loi de finances 2027, pour les revenus de 2026 déclarés au printemps. Le texte n'est pas encore adopté.</p>
+      <p>d&#x27;indexation des tranches du barème prévue par la loi de finances 2027, pour les revenus de 2026 déclarés au printemps. Le texte a été voté définitivement le 18 décembre, en attente du Conseil constitutionnel.</p>
       <p class="src">Le taux de prélèvement à la source ne change pas en janvier.</p>
     </div>
   </div>
 </div></section>
 
 <style>
-.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0}
 .steps li{position:relative;padding:34px 14px 0 0;font-size:15.5px}
 .steps li::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--blue)}
 .steps li::after{content:"";position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
 .steps li.todo::before{background:repeating-linear-gradient(90deg,var(--mut) 0 8px,transparent 8px 14px)}
 .steps li.todo::after{background:var(--bg);border-color:var(--mut)}
 .steps li.ko::after{background:var(--red)}
+.steps li.cours::after{background:var(--bg);border-color:var(--blue)}
+.steps a{color:var(--blue)}
+.law .maj{font-size:14px;color:var(--mut);margin-top:22px}
 .steps b{display:block;font-family:Archivo,sans-serif}
 .steps span{color:var(--mut)}
 .law{margin-top:34px}
@@ -219,28 +222,31 @@ svg text{font:14px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke
 <aside class="pub" id="pub-2" aria-label="Publicité"></aside>
 
 <section class="band alt" id="lois"><div class="in">
-  <h2>Les deux budgets 2027 ne sont toujours pas votés</h2>
-  <p class="lead">Plusieurs changements de janvier en dépendent : la revalorisation des retraites de base, de l'Aspa et l'indexation du barème de l'impôt. Voici où en est chaque texte.</p>
+  <h2>Les deux budgets 2027 sont votés</h2>
+  <p class="lead">Le Parlement a adopté les deux textes. Le Conseil constitutionnel doit encore les examiner avant leur publication au Journal officiel. La revalorisation des retraites de base et l&#x27;indexation du barème de l&#x27;impôt en dépendent.</p>
   <div class="law">
     <h3>Budget de la Sécurité sociale (PLFSS 2027)</h3>
-    <ol class="steps">
-      <li><b>Dépôt</b><span>Présenté à l'automne</span></li>
-      <li><b>Assemblée puis Sénat</b><span>Le Sénat supprime le seuil de 1 260 € pour les retraites</span></li>
-      <li class="ko"><b>26 novembre</b><span>La commission mixte paritaire ne trouve pas d'accord</span></li>
-      <li class="todo"><b>7 décembre</b><span>Nouvelle lecture à l'Assemblée</span></li>
-      <li class="todo"><b>Promulgation</b><span>Avant le 1er janvier si tout va bien</span></li>
+    <ol class="steps" style="--n:6">
+      <li><b>Dépôt</b><span>Présenté à l&#x27;automne</span></li>
+      <li><b>Assemblée et Sénat</b><span>Le Sénat supprime le seuil de 1 260 € pour les retraites</span></li>
+      <li class="ko"><b>Commission mixte paritaire</b><span>26 novembre · Pas d&#x27;accord, nouvelle lecture</span></li>
+      <li><b>Adoption définitive</b><span>18 décembre · Lecture définitive à l&#x27;Assemblée (49.3)</span></li>
+      <li class="todo"><b>Conseil constitutionnel</b><span>Décision attendue d&#x27;ici fin décembre</span></li>
+      <li class="todo"><b>Promulgation</b><span>Publication au Journal officiel</span></li>
     </ol>
   </div>
   <div class="law">
-    <h3>Budget de l'État (PLF 2027)</h3>
-    <ol class="steps">
-      <li><b>1er octobre</b><span>Projet présenté</span></li>
-      <li><b>Assemblée</b><span>Examen en première lecture</span></li>
-      <li class="todo"><b>Sénat</b><span>Examen en cours</span></li>
-      <li class="todo"><b>Vote final</b><span>Indexation du barème, malus auto…</span></li>
-      <li class="todo"><b>Promulgation</b><span>En 2026, la loi n'a été promulguée que le 19 février</span></li>
+    <h3>Budget de l&#x27;État (PLF 2027)</h3>
+    <ol class="steps" style="--n:6">
+      <li><b>Dépôt</b><span>1er octobre · Projet présenté</span></li>
+      <li><b>Assemblée et Sénat</b><span>Assemblée puis Sénat</span></li>
+      <li class="ko"><b>Commission mixte paritaire</b><span>Pas d&#x27;accord, nouvelle lecture</span></li>
+      <li><b>Adoption définitive</b><span>18 décembre · Lecture définitive à l&#x27;Assemblée (49.3)</span></li>
+      <li class="todo"><b>Conseil constitutionnel</b><span>Décision attendue d&#x27;ici fin décembre</span></li>
+      <li class="todo"><b>Promulgation</b><span>Publication au Journal officiel</span></li>
     </ol>
   </div>
+  <p class="maj">Suivi automatique d'après les données de l'Assemblée nationale et le Journal officiel, dernier changement le 19 décembre 2026.</p>
 </div></section>
 
 <style>
@@ -290,14 +296,14 @@ svg text{font:14px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke
 
 <footer class="band foot"><div class="in">
   <p style="margin:0"><b style="color:#fff;font-family:Archivo,sans-serif">L'Échéancier</b> · site d'information édité par ABD Partners. Il ne remplace pas <a href="https://www.service-public.gouv.fr/">service-public.gouv.fr</a>.</p>
-  <p style="margin:0">Mis à jour le 18 décembre 2026 · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p>
+  <p style="margin:0">Mis à jour le 19 décembre 2026 · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p>
   <div class="abd-sisters" style="flex-basis:100%;width:100%;margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13px"><span style="opacity:.85;font-weight:600">Nos autres sites :</span><a class="abd-sister-btn" href="https://compteurdejours.fr/" rel="noopener" style="display:inline-flex;flex-direction:column;gap:1px;padding:8px 13px;border:1px solid currentColor;border-radius:10px;color:inherit;text-decoration:none;line-height:1.25;min-width:0"><b style="font-weight:700;font-size:13.5px">CompteurDeJours.fr →</b><span style="font-size:12px;opacity:.8">Jours ouvrés, congés et délais</span></a><a class="abd-sister-btn" href="https://choixentreprises.fr/" rel="noopener" style="display:inline-flex;flex-direction:column;gap:1px;padding:8px 13px;border:1px solid currentColor;border-radius:10px;color:inherit;text-decoration:none;line-height:1.25;min-width:0"><b style="font-weight:700;font-size:13.5px">ChoixEntreprises.fr →</b><span style="font-size:12px;opacity:.8">Statut, salaire et création d'entreprise</span></a><a class="abd-sister-btn" href="https://www.esnpilot.fr/" rel="noopener" style="display:inline-flex;flex-direction:column;gap:1px;padding:8px 13px;border:1px solid currentColor;border-radius:10px;color:inherit;text-decoration:none;line-height:1.25;min-width:0"><b style="font-weight:700;font-size:13.5px">ESNPilot →</b><span style="font-size:12px;opacity:.8">Pilotage financier pour ESN</span></a><span class="abd-by" style="margin-left:auto;font-size:12.5px;opacity:.8">Un service <a href="https://abdpartners.fr/outils" rel="noopener" style="color:inherit;text-decoration:underline">ABD PARTNERS</a></span></div>
 </div></footer>
 
 <script>
 {
 const S={acte:'<span class="st acte">Acté</span>',annonce:'<span class="st">Annoncé</span>',attente:'<span class="st attente">En attente</span>',estim:'<span class="st estim">Estimation</span>'};
-const months=[{"mois": "Décembre", "annee": "2026", "evenements": [{"date": "1er déc.", "statut": "acte", "titre": "Smic : +1,6 %", "texte": "Le Smic horaire brut passe de 12,31 € à 12,51 €, soit environ 1 897 € brut par mois.", "iso": "2026-12-01", "themes": ["travail"], "profils": ["salaries"]}, {"date": "1er déc.", "statut": "acte", "titre": "Gaz : prix repère <span class=\"up\">+5,8 %<\/span>", "texte": "206,26 € le MWh en moyenne. Le kWh de chauffage passe de 0,1576 € à 0,1690 €. Les offres à prix fixe ne bougent pas.", "iso": "2026-12-01", "themes": ["energie"], "profils": ["tous"]}, {"date": "7 déc.", "statut": "attente", "titre": "Budget de la Sécu à l'Assemblée", "texte": "Nouvelle lecture après l'échec de la commission mixte paritaire du 26 novembre.", "iso": "2026-12-07", "themes": ["budget"], "profils": ["retraites", "tous"]}, {"date": "Vers le 9 déc.", "statut": "estim", "titre": "Gaz : prix repère de janvier", "texte": "Publication par la CRE. Le gaz acheté sur le marché pour janvier est estimé en hausse d'environ 7 %.", "iso": "2026-12-09", "themes": ["energie"], "profils": ["tous"]}, {"date": "31 déc.", "statut": "acte", "titre": "Chèque énergie 2026", "texte": "Dernier jour pour le réclamer si vous y avez droit (48 à 277 €).", "iso": "2026-12-31", "themes": ["energie", "aides"], "profils": ["tous", "familles"]}], "lien": "/echeances/2026-12/"}, {"mois": "Janvier", "annee": "2027", "evenements": [{"date": "1er janv.", "statut": "acte", "titre": "Timbre : <span class=\"up\">1,67 €<\/span> la lettre verte", "texte": "Contre 1,52 €. La lettre recommandée passe de 6,11 € à 6,47 €.", "iso": "2027-01-01", "themes": ["consommation"], "profils": ["tous"]}, {"date": "1er janv.", "statut": "acte", "titre": "Dentiste moins remboursé", "texte": "La Sécu prendra en charge 40 à 50 % des soins dentaires courants, contre 60 %. Même fourchette pour les transports sanitaires.", "iso": "2027-01-01", "themes": ["sante"], "profils": ["tous"]}, {"date": "1er janv.", "statut": "acte", "titre": "Cumul emploi-retraite", "texte": "Pour une première retraite à partir de cette date : au-delà de 7 000 € de revenus par an, la pension baisse de la moitié du dépassement.", "iso": "2027-01-01", "themes": ["retraite"], "profils": ["retraites"]}, {"date": "1er janv.", "statut": "acte", "titre": "Malus auto plus sévère", "texte": "Le seuil du malus CO2 descend à 103 g/km. Le malus au poids ne change pas.", "iso": "2027-01-01", "themes": ["transport"], "profils": ["automobilistes"]}, {"date": "1er janv.", "statut": "acte", "titre": "Recharge électrique", "texte": "Paiement par carte bancaire sur les bornes rapides des grands axes (règlement européen AFIR).", "iso": "2027-01-01", "themes": ["transport"], "profils": ["automobilistes"]}, {"date": "1er janv.", "statut": "annonce", "titre": "Plafond de la Sécurité sociale", "texte": "Annoncé à 4 075 € par mois.", "iso": "2027-01-01", "themes": ["travail"], "profils": ["salaries"]}, {"date": "1er janv.", "statut": "attente", "titre": "Retraites de base et barème de l'impôt", "texte": "Hausse des pensions et indexation du barème (+2,1 % prévu) suspendues au vote des budgets.", "iso": "2027-01-01", "themes": ["retraite", "impots"], "profils": ["retraites", "salaries"]}], "lien": "/echeances/2027-01/"}, {"mois": "Février", "annee": "2027", "evenements": [{"date": "1er févr.", "statut": "estim", "titre": "Électricité : Tarif Bleu", "texte": "Environ +3 % en Base et heures creuses, +6,6 % en Tempo selon Selectra. Une baisse d'accise est prévue en même temps.", "iso": "2027-02-01", "themes": ["energie"], "profils": ["tous"]}, {"date": "1er févr.", "statut": "acte", "titre": "Fin de l'option Base (18 à 36 kVA)", "texte": "Les abonnés concernés qui n'ont pas changé d'option passent automatiquement en heures pleines / heures creuses.", "iso": "2027-02-01", "themes": ["energie"], "profils": ["tous"]}, {"date": "1er févr.", "statut": "estim", "titre": "Livret A et LDDS", "texte": "De 1,7 % à 2,5-2,7 % selon les projections. Taux calculé le 15 janvier.", "iso": "2027-02-01", "themes": ["epargne"], "profils": ["epargnants"]}, {"date": "1er févr.", "statut": "annonce", "titre": "Plafond du Livret A relevé", "texte": "De 22 950 € à 25 000 ou 30 000 €, montant fixé en janvier.", "iso": "2027-02-01", "themes": ["epargne"], "profils": ["epargnants"]}], "lien": "/echeances/2027-02/"}, {"mois": "Avril", "annee": "2027", "evenements": [{"date": "1er avril", "statut": "annonce", "titre": "Aides de la Caf", "texte": "RSA, allocations familiales et prime d'activité sont revalorisés chaque année à cette date, pas en janvier.", "iso": "2027-04-01", "themes": ["aides"], "profils": ["familles"]}], "lien": "/echeances/2027-04/"}].map(x=>({m:x.mois,y:x.annee,lien:x.lien,ev:x.evenements.map(e=>[e.date,e.statut,e.titre,e.texte])}));
+const months=[{"mois": "Décembre", "annee": "2026", "evenements": [{"date": "1er déc.", "statut": "acte", "titre": "Smic : +1,6 %", "texte": "Le Smic horaire brut passe de 12,31 € à 12,51 €, soit environ 1 897 € brut par mois.", "iso": "2026-12-01", "themes": ["travail"], "profils": ["salaries"]}, {"date": "1er déc.", "statut": "acte", "titre": "Gaz : prix repère <span class=\"up\">+5,8 %<\/span>", "texte": "206,26 € le MWh en moyenne. Le kWh de chauffage passe de 0,1576 € à 0,1690 €. Les offres à prix fixe ne bougent pas.", "iso": "2026-12-01", "themes": ["energie"], "profils": ["tous"]}, {"date": "Vers le 9 déc.", "statut": "estim", "titre": "Gaz : prix repère de janvier", "texte": "Publication par la CRE. Le gaz acheté sur le marché pour janvier est estimé en hausse d'environ 7 %.", "iso": "2026-12-09", "themes": ["energie"], "profils": ["tous"]}, {"date": "18 déc.", "statut": "acte", "titre": "Budgets de l'État et de la Sécu : adoption définitive", "texte": "Le Parlement a adopté les deux textes. Reste l'examen par le Conseil constitutionnel puis la publication au Journal officiel.", "iso": "2026-12-18", "themes": ["budget"], "profils": ["tous"], "auto_budget": true}, {"date": "31 déc.", "statut": "acte", "titre": "Chèque énergie 2026", "texte": "Dernier jour pour le réclamer si vous y avez droit (48 à 277 €).", "iso": "2026-12-31", "themes": ["energie", "aides"], "profils": ["tous", "familles"]}, {"date": "Fin déc.", "statut": "attente", "titre": "Budgets de l'État et de la Sécu : publication attendue", "texte": "Décision du Conseil constitutionnel puis publication au Journal officiel, normalement avant le 1er janvier.", "iso": "2026-12-31", "themes": ["budget"], "profils": ["tous"], "auto_budget": true}], "lien": "/echeances/2026-12/"}, {"mois": "Janvier", "annee": "2027", "evenements": [{"date": "1er janv.", "statut": "acte", "titre": "Timbre : <span class=\"up\">1,67 €<\/span> la lettre verte", "texte": "Contre 1,52 €. La lettre recommandée passe de 6,11 € à 6,47 €.", "iso": "2027-01-01", "themes": ["consommation"], "profils": ["tous"]}, {"date": "1er janv.", "statut": "acte", "titre": "Dentiste moins remboursé", "texte": "La Sécu prendra en charge 40 à 50 % des soins dentaires courants, contre 60 %. Même fourchette pour les transports sanitaires.", "iso": "2027-01-01", "themes": ["sante"], "profils": ["tous"]}, {"date": "1er janv.", "statut": "acte", "titre": "Cumul emploi-retraite", "texte": "Pour une première retraite à partir de cette date : au-delà de 7 000 € de revenus par an, la pension baisse de la moitié du dépassement.", "iso": "2027-01-01", "themes": ["retraite"], "profils": ["retraites"]}, {"date": "1er janv.", "statut": "acte", "titre": "Malus auto plus sévère", "texte": "Le seuil du malus CO2 descend à 103 g/km. Le malus au poids ne change pas.", "iso": "2027-01-01", "themes": ["transport"], "profils": ["automobilistes"]}, {"date": "1er janv.", "statut": "acte", "titre": "Recharge électrique", "texte": "Paiement par carte bancaire sur les bornes rapides des grands axes (règlement européen AFIR).", "iso": "2027-01-01", "themes": ["transport"], "profils": ["automobilistes"]}, {"date": "1er janv.", "statut": "annonce", "titre": "Plafond de la Sécurité sociale", "texte": "Annoncé à 4 075 € par mois.", "iso": "2027-01-01", "themes": ["travail"], "profils": ["salaries"]}, {"date": "1er janv.", "statut": "annonce", "titre": "Retraites de base et barème de l'impôt", "texte": "Hausse des pensions et indexation du barème (+2,1 % prévu) : votées définitivement, en attente du Conseil constitutionnel et de la publication au JO.", "iso": "2027-01-01", "themes": ["retraite", "impots"], "profils": ["retraites", "salaries"], "texte_base": "Hausse des pensions et indexation du barème (+2,1 % prévu) :", "budget": ["plfss", "plf"]}], "lien": "/echeances/2027-01/"}, {"mois": "Février", "annee": "2027", "evenements": [{"date": "1er févr.", "statut": "estim", "titre": "Électricité : Tarif Bleu", "texte": "Environ +3 % en Base et heures creuses, +6,6 % en Tempo selon Selectra. Une baisse d'accise est prévue en même temps.", "iso": "2027-02-01", "themes": ["energie"], "profils": ["tous"]}, {"date": "1er févr.", "statut": "acte", "titre": "Fin de l'option Base (18 à 36 kVA)", "texte": "Les abonnés concernés qui n'ont pas changé d'option passent automatiquement en heures pleines / heures creuses.", "iso": "2027-02-01", "themes": ["energie"], "profils": ["tous"]}, {"date": "1er févr.", "statut": "estim", "titre": "Livret A et LDDS", "texte": "De 1,7 % à 2,5-2,7 % selon les projections. Taux calculé le 15 janvier.", "iso": "2027-02-01", "themes": ["epargne"], "profils": ["epargnants"]}, {"date": "1er févr.", "statut": "annonce", "titre": "Plafond du Livret A relevé", "texte": "De 22 950 € à 25 000 ou 30 000 €, montant fixé en janvier.", "iso": "2027-02-01", "themes": ["epargne"], "profils": ["epargnants"]}], "lien": "/echeances/2027-02/"}, {"mois": "Avril", "annee": "2027", "evenements": [{"date": "1er avril", "statut": "annonce", "titre": "Aides de la Caf", "texte": "RSA, allocations familiales et prime d'activité sont revalorisés chaque année à cette date, pas en janvier.", "iso": "2027-04-01", "themes": ["aides"], "profils": ["familles"]}], "lien": "/echeances/2027-04/"}].map(x=>({m:x.mois,y:x.annee,lien:x.lien,ev:x.evenements.map(e=>[e.date,e.statut,e.titre,e.texte])}));
 const fr=document.getElementById('frise');
 fr.innerHTML=months.map(x=>`<article class="sheet"><div class="sh"><b><a href="${x.lien}" style="color:inherit;text-decoration:none">${x.m}</a></b><span>${x.y} · ${x.ev.length} changement${x.ev.length>1?'s':''}</span></div>${x.ev.map(e=>`<div class="ev"><div class="d"><span>${e[0]}</span>${S[e[1]]}</div><h3>${e[2]}</h3><p>${e[3]}</p></div>`).join('')}</article>`).join('');
 const step=d=>{const w=fr.querySelector('.sheet').getBoundingClientRect().width+18;fr.scrollBy({left:d*w,behavior:'smooth'})};

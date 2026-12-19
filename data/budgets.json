@@ -1,0 +1,36 @@
+{
+  "annee": 2027,
+  "change_le": "2026-12-19",
+  "textes": [
+    {
+      "cle": "plfss",
+      "nom": "Budget de la Sécurité sociale",
+      "nom_court": "budget de la Sécu",
+      "sigle": "PLFSS",
+      "titre_loi": "financement de la sécurité sociale pour",
+      "etapes": {
+        "depot": {"etat": "fait", "date": null, "detail": "Présenté à l'automne"},
+        "lectures": {"etat": "fait", "date": null, "detail": "Le Sénat supprime le seuil de 1 260 € pour les retraites"},
+        "cmp": {"etat": "ko", "date": "2026-11-26", "detail": "Pas d'accord, nouvelle lecture"},
+        "adoption": {"etat": "fait", "date": "2026-12-18", "detail": "Lecture définitive à l'Assemblée (49.3)"},
+        "conseil": {"etat": "a_venir", "date": null, "detail": "Décision attendue d'ici fin décembre"},
+        "promulgation": {"etat": "a_venir", "date": null, "detail": "Publication au Journal officiel"}
+      }
+    },
+    {
+      "cle": "plf",
+      "nom": "Budget de l'État",
+      "nom_court": "budget de l'État",
+      "sigle": "PLF",
+      "titre_loi": "de finances pour",
+      "etapes": {
+        "depot": {"etat": "fait", "date": "2026-10-01", "detail": "Projet présenté"},
+        "lectures": {"etat": "fait", "date": null, "detail": "Assemblée puis Sénat"},
+        "cmp": {"etat": "ko", "date": null, "detail": "Pas d'accord, nouvelle lecture"},
+        "adoption": {"etat": "fait", "date": "2026-12-18", "detail": "Lecture définitive à l'Assemblée (49.3)"},
+        "conseil": {"etat": "a_venir", "date": null, "detail": "Décision attendue d'ici fin décembre"},
+        "promulgation": {"etat": "a_venir", "date": null, "detail": "Publication au Journal officiel"}
+      }
+    }
+  ]
+}

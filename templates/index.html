@@ -171,7 +171,7 @@ svg text{font:14px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke
 </style>
 <section class="band" id="argent"><div class="in">
   <h2>Salaire, épargne, impôts : où en est-on ?</h2>
-  <p class="lead">Le Smic a été augmenté un mois en avance, le Livret A devrait remonter en février, et le barème de l'impôt attend toujours le vote du budget.</p>
+  <p class="lead">Le Smic a été augmenté un mois en avance, le Livret A devrait remonter en février, et __BUDGET_ARGENT__</p>
   <div class="three">
     <div class="panel">
       <h3>Smic</h3>
@@ -188,20 +188,23 @@ svg text{font:14px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke
     <div class="panel">
       <h3>Impôt sur le revenu</h3>
       <div class="big">+2,1 %</div>
-      <p>d'indexation des tranches du barème prévue par le projet de loi de finances 2027, pour les revenus de 2026 déclarés au printemps. Le texte n'est pas encore adopté.</p>
+      <p>__BUDGET_IMPOT__</p>
       <p class="src">Le taux de prélèvement à la source ne change pas en janvier.</p>
     </div>
   </div>
 </div></section>
 
 <style>
-.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0}
 .steps li{position:relative;padding:34px 14px 0 0;font-size:15.5px}
 .steps li::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--blue)}
 .steps li::after{content:"";position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
 .steps li.todo::before{background:repeating-linear-gradient(90deg,var(--mut) 0 8px,transparent 8px 14px)}
 .steps li.todo::after{background:var(--bg);border-color:var(--mut)}
 .steps li.ko::after{background:var(--red)}
+.steps li.cours::after{background:var(--bg);border-color:var(--blue)}
+.steps a{color:var(--blue)}
+.law .maj{font-size:14px;color:var(--mut);margin-top:22px}
 .steps b{display:block;font-family:Archivo,sans-serif}
 .steps span{color:var(--mut)}
 .law{margin-top:34px}
@@ -215,30 +218,7 @@ __PROFILS__
 
 <aside class="pub" id="pub-2" aria-label="Publicité"></aside>
 
-<section class="band alt" id="lois"><div class="in">
-  <h2>Les deux budgets 2027 ne sont toujours pas votés</h2>
-  <p class="lead">Plusieurs changements de janvier en dépendent : la revalorisation des retraites de base, de l'Aspa et l'indexation du barème de l'impôt. Voici où en est chaque texte.</p>
-  <div class="law">
-    <h3>Budget de la Sécurité sociale (PLFSS 2027)</h3>
-    <ol class="steps">
-      <li><b>Dépôt</b><span>Présenté à l'automne</span></li>
-      <li><b>Assemblée puis Sénat</b><span>Le Sénat supprime le seuil de 1 260 € pour les retraites</span></li>
-      <li class="ko"><b>26 novembre</b><span>La commission mixte paritaire ne trouve pas d'accord</span></li>
-      <li class="todo"><b>7 décembre</b><span>Nouvelle lecture à l'Assemblée</span></li>
-      <li class="todo"><b>Promulgation</b><span>Avant le 1er janvier si tout va bien</span></li>
-    </ol>
-  </div>
-  <div class="law">
-    <h3>Budget de l'État (PLF 2027)</h3>
-    <ol class="steps">
-      <li><b>1er octobre</b><span>Projet présenté</span></li>
-      <li><b>Assemblée</b><span>Examen en première lecture</span></li>
-      <li class="todo"><b>Sénat</b><span>Examen en cours</span></li>
-      <li class="todo"><b>Vote final</b><span>Indexation du barème, malus auto…</span></li>
-      <li class="todo"><b>Promulgation</b><span>En 2026, la loi n'a été promulguée que le 19 février</span></li>
-    </ol>
-  </div>
-</div></section>
+__BUDGETS__
 
 <style>
 .srcs{columns:2 320px;gap:32px;margin:20px 0 0;padding-left:18px}
