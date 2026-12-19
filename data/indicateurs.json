@@ -72,10 +72,39 @@
     "unite": "€/kWh TTC",
     "depuis": "2026-08-01",
     "variation": "",
-    "detail": "Tarif réglementé de vente d'électricité, puissance 6 kVA.",
-    "source": "Commission de régulation de l'énergie",
-    "url": "https://www.cre.fr/",
-    "historique": [],
+    "detail": "Tarif réglementé de vente d'électricité, puissance 6 kVA, abonnement 190,81 € par an.",
+    "source": "Commission de régulation de l'énergie (data.gouv.fr)",
+    "url": "https://www.data.gouv.fr/organizations/5b85546b634f41167d62ce37/",
+    "historique": [
+      [
+        "2023-02-01",
+        0.2062
+      ],
+      [
+        "2023-08-01",
+        0.2276
+      ],
+      [
+        "2024-02-01",
+        0.2516
+      ],
+      [
+        "2025-02-01",
+        0.2016
+      ],
+      [
+        "2025-08-01",
+        0.1952
+      ],
+      [
+        "2026-02-01",
+        0.194
+      ],
+      [
+        "2026-08-01",
+        0.2001
+      ]
+    ],
     "prochain": "Prochain mouvement le 1er février 2027, proposé par la CRE vers la mi-janvier."
   },
   "livret_a": {
