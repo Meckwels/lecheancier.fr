@@ -173,6 +173,18 @@ def valider(ev: dict, source: str, url: str, origine: str, auj: dt.date) -> dict
     return out
 
 
+# Sujets écartés d'office, quoi qu'en dise l'IA (trop ciblés pour un site grand public)
+HORS_SUJET = ("mayotte", "guadeloupe", "martinique", "guyane", "la reunion", "polynesie", "caledonie", "saint-pierre",
+              "wallis", "journaliste", "autorisation d'achat", "autorisation de", "achat d'electricite", "code ape",
+              "employeur", "fonds de garantie", "cadmium", "engrais", "fin de gestion", "budget 2026", "budget de l'etat",
+              "expérimentation".encode("ascii", "ignore").decode(), "experimentation", "zero chomeur", "additif")
+
+
+def hors_sujet(e: dict) -> bool:
+    t = norm(e.get("titre", "") + " " + e.get("texte", ""))
+    return e.get("origine") == "ia" and any(h in t for h in HORS_SUJET)
+
+
 def mots(s: str) -> set:
     return {w for w in re.findall(r"[a-z0-9]{4,}", norm(re.sub(r"<[^>]+>", "", s)))}
 
@@ -180,11 +192,16 @@ def mots(s: str) -> set:
 def fusionner(liste: list, nouveau: dict) -> bool:
     """Ajoute l'événement, ou remplace un doublon (même date, titre proche)."""
     mn = mots(nouveau["titre"])
+    if hors_sujet(nouveau):
+        print(f"    écarté (hors sujet) : {nouveau['titre']}")
+        return False
+    d_new = dt.date.fromisoformat(nouveau["iso"])
     for i, e in enumerate(liste):
-        if e["iso"] == nouveau["iso"] and e.get("type", "changement") == nouveau["type"]:
+        if abs((dt.date.fromisoformat(e["iso"]) - d_new).days) <= 7 and e.get("type", "changement") == nouveau["type"]:
             me = mots(e["titre"])
             if mn and me and len(mn & me) / len(mn | me) >= 0.4:
-                if e["statut"] == "acte" and nouveau["statut"] == "annonce":
+                plus_officiel = nouveau["statut"] == "acte" and e["statut"] != "acte"
+                if not (plus_officiel or (e.get("origine") == "ia" and nouveau["statut"] == e["statut"])):
                     return False
                 liste[i] = {**nouveau, "ajoute_le": e.get("ajoute_le", nouveau["ajoute_le"])}
                 return liste[i] != e
@@ -261,7 +278,8 @@ def main() -> int:
         data["jo_vus"] = data["jo_vus"][-300:]
 
     limite = (auj - dt.timedelta(days=GARDER_JOURS)).isoformat()
-    data["evenements"] = sorted((e for e in data["evenements"] if e["iso"] >= limite), key=lambda e: (e["iso"], e["titre"]))
+    data["evenements"] = sorted((e for e in data["evenements"] if e["iso"] >= limite and not hors_sujet(e)),
+                                key=lambda e: (e["iso"], e["titre"]))
     data["pages"] = {u: p for u, p in data["pages"].items() if p.get("vu_le", "") >= limite}
     if json.dumps(data, ensure_ascii=False, sort_keys=True) != avant:
         FICHIER.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", "utf-8")
