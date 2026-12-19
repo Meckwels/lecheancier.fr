@@ -8,14 +8,14 @@ on:
     branches: [main]
     paths:
       - "templates/**"
-      - "data/calendrier.json"
+      - "data/annonces.json"
       - "data/indicateurs.json"
-      - "data/demarches.json"
       - "data/budgets.json"
       - "scripts/**"
 
 permissions:
   contents: write
+  models: read   # IA gratuite GitHub Models (GITHUB_TOKEN)
 
 concurrency:
   group: mise-a-jour
@@ -51,9 +51,20 @@ jobs:
       - name: Résumés des textes du JO
         continue-on-error: true
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python scripts/resumer_jorf.py
+
+      - name: Électricité (CRE) et estimation du Livret A (Insee + BCE)
+        continue-on-error: true
+        run: python scripts/maj_marches.py
+
+      - name: Annonces officielles (service-public.fr, info.gouv.fr, JO) lues par l'IA gratuite
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/maj_annonces.py
 
       - name: Génération du site
         run: python scripts/build.py

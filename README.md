@@ -8,15 +8,17 @@ En ligne sur https://lecheancier.fr (hébergé sur Cloudflare Pages).
 
 ```
 templates/index.html     gabarit de la page (design, sections, graphiques)
-data/calendrier.json     calendrier des changements (édité à la main)
-data/indicateurs.json    Smic, gaz, électricité, Livret A, timbre (édité à la main ou par la tâche mensuelle)
-data/demarches.json      dates limites des démarches (édité à la main)
+data/annonces.json       changements et dates limites repérés dans les sources officielles (automatique, IA gratuite)
+data/indicateurs.json    Smic, gaz, électricité, Livret A + estimation du Livret A (automatique)
 data/jorf.json           textes du Journal officiel (automatique)
 data/budgets.json        avancement des budgets de l'État et de la Sécu (automatique)
 data/carburants.json     prix moyens des carburants + historique (automatique)
 scripts/fetch_jorf.py    lit les derniers JO via l'API Légifrance (PISTE)
 scripts/resumer_jorf.py  reprend la notice officielle des décrets (Publics concernés / Objet / Entrée en vigueur)
 scripts/fetch_carburants.py  prix moyens depuis le flux officiel data.economie.gouv.fr
+scripts/calendrier.py    assemble le calendrier : indicateurs, dates fixées par les textes, annonces
+scripts/maj_marches.py   Tarif Bleu (CRE, data.gouv.fr) et estimation du Livret A (formule légale : Insee + BCE)
+scripts/maj_annonces.py  lit service-public.fr, info.gouv.fr et le JO, l'IA gratuite (GitHub Models) en extrait les changements datés
 scripts/maj_budgets.py   suit les deux budgets annuels (données ouvertes de l'Assemblée nationale + JO)
 scripts/maj_indicateurs.py  lit le prix repère du gaz (CRE), le Smic et le Livret A (Journal officiel)
 scripts/build.py         génère tout le site dans public/ (pages, agenda .ics, sitemap)
@@ -48,12 +50,16 @@ Dans Settings → Secrets and variables → Actions :
 
 Sans eux, le site se génère quand même, sans la section Journal officiel.
 
-## Modifier le calendrier
+## Tout est automatique
 
-Éditer `data/calendrier.json`. Chaque événement a :
-- `date` : texte affiché (ex. « 1er janv. ») ;
-- `statut` : `acte`, `annonce`, `attente` ou `estim` ;
-- `titre` et `texte` (le HTML simple est accepté, ex. `<span class="up">+5,8 %</span>` pour une hausse en rouge).
+Aucun fichier n'est à éditer à la main. Chaque matin :
+- les indicateurs officiels (Smic, gaz, électricité, Livret A) deviennent des échéances « Acté » ;
+- les dates fixées par les textes sont recalculées (soldes, changement d'heure, trêve hivernale, revalorisations du 1er janvier, du 1er avril et du 1er novembre, taxes locales) ;
+- l'IA gratuite de GitHub (GitHub Models, via le jeton `GITHUB_TOKEN` du workflow, sans clé payante) lit les actualités de service-public.fr, les pages « Ce qui change » d'info.gouv.fr et les notices du Journal officiel, et en extrait les changements datés. Garde-fous : date précise, chaque chiffre doit figurer dans la page source, thèmes et profils en listes fermées, lien vers la source ;
+- le prochain taux du Livret A est estimé avec la formule légale (inflation hors tabac de l'Insee et €STR de la BCE) et affiché comme « Estimation » ;
+- toutes les phrases de l'accueil (gaz, électricité, Smic, Livret A, impôt, budgets, saison, compte à rebours, sources) sont recalculées à partir de ces données.
+
+Pour corriger une annonce erronée, la supprimer de `data/annonces.json` (elle ne reviendra que si la page source change).
 
 ## En local
 

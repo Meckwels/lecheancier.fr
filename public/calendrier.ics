@@ -8,45 +8,209 @@ X-WR-TIMEZONE:Europe/Paris
 X-PUBLISHED-TTL:PT12H
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
+UID:2026-01-01plafond-de-la-s-curit-sociale@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Plafond de la Sécurité sociale
+DESCRIPTION:Nouveau plafond annuel\, fixé par arrêté en fin d'année. I
+ l sert au calcul de nombreuses cotisations et indemnités.\nhttps://leche
+ ancier.fr/echeances/2026-01/
+URL:https://lecheancier.fr/echeances/2026-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-01-07d-but-des-soldes-d-hiver@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260107
+DTEND;VALUE=DATE:20260108
+SUMMARY:Début des soldes d'hiver
+DESCRIPTION:Pour quatre semaines dans la plupart des départements (dates 
+ différentes dans certains départements frontaliers et d'outre-mer).\nht
+ tps://lecheancier.fr/echeances/2026-01/
+URL:https://lecheancier.fr/echeances/2026-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-02-01livret-a-et-ldds-1-5-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+SUMMARY:Livret A et LDDS : 1\,5 %
+DESCRIPTION:Le taux passe de 1\,7 % à 1\,5 %\, fixé par arrêté au Jour
+ nal officiel.\nhttps://lecheancier.fr/echeances/2026-02/
+URL:https://lecheancier.fr/echeances/2026-02/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-03-29passage-l-heure-d-t-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260329
+DTEND;VALUE=DATE:20260330
+SUMMARY:Passage à l'heure d'été
+DESCRIPTION:Dans la nuit de samedi à dimanche\, à 2 h\, on avance les mo
+ ntres d'une heure.\nhttps://lecheancier.fr/echeances/2026-03/
+URL:https://lecheancier.fr/echeances/2026-03/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-03-31fin-de-la-tr-ve-hivernale@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260331
+DTEND;VALUE=DATE:20260401
+SUMMARY:Fin de la trêve hivernale
+DESCRIPTION:À partir du 1er avril\, les expulsions locatives et les coupu
+ res d'énergie pour impayés redeviennent possibles.\nhttps://lecheancier
+ .fr/echeances/2026-03/
+URL:https://lecheancier.fr/echeances/2026-03/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-01aides-de-la-caf-revaloris-es@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260401
+DTEND;VALUE=DATE:20260402
+SUMMARY:Aides de la Caf revalorisées
+DESCRIPTION:RSA\, allocations familiales et prime d'activité sont revalor
+ isés chaque 1er avril selon l'inflation.\nhttps://lecheancier.fr/echeanc
+ es/2026-04/
+URL:https://lecheancier.fr/echeances/2026-04/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-01smic-2-4-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260602
+SUMMARY:Smic : +2\,4 %
+DESCRIPTION:Le Smic horaire brut passe de 12\,02 € à 12\,31 €\, soit 
+ environ 1 867 € brut par mois pour 35 heures.\nhttps://lecheancier.fr/e
+ cheances/2026-06/
+URL:https://lecheancier.fr/echeances/2026-06/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-24d-but-des-soldes-d-t-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260624
+DTEND;VALUE=DATE:20260625
+SUMMARY:Début des soldes d'été
+DESCRIPTION:Pour quatre semaines dans la plupart des départements (dates 
+ différentes dans certains départements frontaliers et d'outre-mer).\nht
+ tps://lecheancier.fr/echeances/2026-06/
+URL:https://lecheancier.fr/echeances/2026-06/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-01livret-a-et-ldds-1-7-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260802
+SUMMARY:Livret A et LDDS : 1\,7 %
+DESCRIPTION:Le taux passe de 1\,5 % à 1\,7 %\, fixé par arrêté au Jour
+ nal officiel.\nhttps://lecheancier.fr/echeances/2026-08/
+URL:https://lecheancier.fr/echeances/2026-08/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-01gaz-prix-rep-re-7-5-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20260901
+DTEND;VALUE=DATE:20260902
+SUMMARY:Gaz : prix repère +7\,5 %
+DESCRIPTION:Le kWh de gaz pour le chauffage passe de 0\,1253 € à 0\,134
+ 7 € (prix repère de la CRE\, zone GRDF). Les offres à prix fixe ne bo
+ ugent pas.\nhttps://lecheancier.fr/echeances/2026-09/
+URL:https://lecheancier.fr/echeances/2026-09/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-01gaz-prix-rep-re-8-1-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+SUMMARY:Gaz : prix repère +8\,1 %
+DESCRIPTION:Le kWh de gaz pour le chauffage passe de 0\,1347 € à 0\,145
+ 6 € (prix repère de la CRE\, zone GRDF). Les offres à prix fixe ne bo
+ ugent pas.\nhttps://lecheancier.fr/echeances/2026-10/
+URL:https://lecheancier.fr/echeances/2026-10/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-25passage-l-heure-d-hiver@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20261025
+DTEND;VALUE=DATE:20261026
+SUMMARY:Passage à l'heure d'hiver
+DESCRIPTION:Dans la nuit de samedi à dimanche\, à 3 h\, on recule les mo
+ ntres d'une heure.\nhttps://lecheancier.fr/echeances/2026-10/
+URL:https://lecheancier.fr/echeances/2026-10/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-01gaz-prix-rep-re-8-2-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Gaz : prix repère +8\,2 %
+DESCRIPTION:Le kWh de gaz pour le chauffage passe de 0\,1456 € à 0\,157
+ 6 € (prix repère de la CRE\, zone GRDF). Les offres à prix fixe ne bo
+ ugent pas.\nhttps://lecheancier.fr/echeances/2026-11/
+URL:https://lecheancier.fr/echeances/2026-11/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-01d-but-de-la-tr-ve-hivernale@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Début de la trêve hivernale
+DESCRIPTION:Jusqu'au 31 mars\, les expulsions locatives sont suspendues et
+  les fournisseurs ne peuvent pas couper l'électricité ni le gaz.\nhttps
+ ://lecheancier.fr/echeances/2026-11/
+URL:https://lecheancier.fr/echeances/2026-11/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-01retraites-compl-mentaires-agirc-arrco@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Retraites complémentaires Agirc-Arrco
+DESCRIPTION:Revalorisation annuelle des pensions complémentaires des sala
+ riés du privé\, décidée en octobre par les partenaires sociaux.\nhttp
+ s://lecheancier.fr/echeances/2026-11/
+URL:https://lecheancier.fr/echeances/2026-11/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-01smic-1-6-@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Smic : +1\,6 %
 DESCRIPTION:Le Smic horaire brut passe de 12\,31 € à 12\,51 €\, soit 
- environ 1 897 € brut par mois.\nhttps://lecheancier.fr/echeances/2026-1
- 2/
+ environ 1 897 € brut par mois pour 35 heures.\nhttps://lecheancier.fr/e
+ cheances/2026-12/
 URL:https://lecheancier.fr/echeances/2026-12/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-01gaz-prix-rep-re-5-8-@lecheancier.fr
-DTSTAMP:20261219T092121Z
+UID:2026-12-01gaz-prix-rep-re-7-2-@lecheancier.fr
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
-SUMMARY:Gaz : prix repère +5\,8 %
-DESCRIPTION:206\,26 € le MWh en moyenne. Le kWh de chauffage passe de 0\
- ,1576 € à 0\,1690 €. Les offres à prix fixe ne bougent pas.\nhttps:
- //lecheancier.fr/echeances/2026-12/
-URL:https://lecheancier.fr/echeances/2026-12/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-09gaz-prix-rep-re-de-janvier@lecheancier.fr
-DTSTAMP:20261219T092121Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Gaz : prix repère de janvier
-DESCRIPTION:Publication par la CRE. Le gaz acheté sur le marché pour jan
- vier est estimé en hausse d'environ 7 %.\nhttps://lecheancier.fr/echeanc
- es/2026-12/
+SUMMARY:Gaz : prix repère +7\,2 %
+DESCRIPTION:Le kWh de gaz pour le chauffage passe de 0\,1576 € à 0\,169
+ 0 € (prix repère de la CRE\, zone GRDF). Les offres à prix fixe ne bo
+ ugent pas.\nhttps://lecheancier.fr/echeances/2026-12/
 URL:https://lecheancier.fr/echeances/2026-12/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18budgets-de-l-tat-et-de-la-s-cu-adoption-d-finitive@lecheanci
  er.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Budgets de l'État et de la Sécu : adoption définitive
@@ -58,7 +222,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31ch-que-nergie-2026@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Chèque énergie 2026
@@ -70,7 +234,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31budgets-de-l-tat-et-de-la-s-cu-publication-attendu@lecheanci
  er.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Budgets de l'État et de la Sécu : publication attendue
@@ -81,31 +245,20 @@ URL:https://lecheancier.fr/echeances/2026-12/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-01timbre-1-67-la-lettre-verte@lecheancier.fr
-DTSTAMP:20261219T092121Z
+UID:2027-01-01gaz-prix-rep-re-4-8-@lecheancier.fr
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:Timbre : 1\,67 € la lettre verte
-DESCRIPTION:Contre 1\,52 €. La lettre recommandée passe de 6\,11 € à
-  6\,47 €.\nhttps://lecheancier.fr/echeances/2027-01/
-URL:https://lecheancier.fr/echeances/2027-01/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-01dentiste-moins-rembours-@lecheancier.fr
-DTSTAMP:20261219T092121Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Dentiste moins remboursé
-DESCRIPTION:La Sécu prendra en charge 40 à 50 % des soins dentaires cour
- ants\, contre 60 %. Même fourchette pour les transports sanitaires.\nhtt
- ps://lecheancier.fr/echeances/2027-01/
+SUMMARY:Gaz : prix repère +4\,8 %
+DESCRIPTION:Le kWh de gaz pour le chauffage passe de 0\,1690 € à 0\,177
+ 1 € (prix repère de la CRE\, zone GRDF). Les offres à prix fixe ne bo
+ ugent pas.\nhttps://lecheancier.fr/echeances/2027-01/
 URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01cumul-emploi-retraite@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Cumul emploi-retraite
@@ -116,8 +269,20 @@ URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-01dentiste-moins-rembours-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Dentiste moins remboursé
+DESCRIPTION:La Sécu prendra en charge 40 à 50 % des soins dentaires cour
+ ants\, contre 60 %. Même fourchette pour les transports sanitaires.\nhtt
+ ps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-01malus-auto-plus-s-v-re@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Malus auto plus sévère
@@ -128,7 +293,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01recharge-lectrique@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Recharge électrique
@@ -139,8 +304,44 @@ URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-01timbre-1-67-la-lettre-verte@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Timbre : 1\,67 € la lettre verte
+DESCRIPTION:Contre 1\,52 €. La lettre recommandée passe de 6\,11 € à
+  6\,47 €.\nhttps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01smic-revalorisation-l-gale@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Smic : revalorisation légale
+DESCRIPTION:Hausse automatique selon l'inflation et le salaire horaire ouv
+ rier\, fixée par décret publié mi-décembre au Journal officiel.\nhttp
+ s://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01retraites-de-base-et-bar-me-de-l-imp-t@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Retraites de base et barème de l'impôt
+DESCRIPTION:Revalorisation des pensions de base et indexation du barème d
+ e l'impôt : votées définitivement\, en attente du Conseil constitution
+ nel et de la publication au JO.\nhttps://lecheancier.fr/echeances/2027-01
+ /
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-01plafond-de-la-s-curit-sociale@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Plafond de la Sécurité sociale
@@ -150,32 +351,20 @@ URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-01retraites-de-base-et-bar-me-de-l-imp-t@lecheancier.fr
-DTSTAMP:20261219T092121Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Retraites de base et barème de l'impôt
-DESCRIPTION:Hausse des pensions et indexation du barème (+2\,1 % prévu) 
- : votées définitivement\, en attente du Conseil constitutionnel et de l
- a publication au JO.\nhttps://lecheancier.fr/echeances/2027-01/
+UID:2027-01-06d-but-des-soldes-d-hiver@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Début des soldes d'hiver
+DESCRIPTION:Pour quatre semaines dans la plupart des départements (dates 
+ différentes dans certains départements frontaliers et d'outre-mer).\nht
+ tps://lecheancier.fr/echeances/2027-01/
 URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-01-lectricit-tarif-bleu@lecheancier.fr
-DTSTAMP:20261219T092121Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:Électricité : Tarif Bleu
-DESCRIPTION:Environ +3 % en Base et heures creuses\, +6\,6 % en Tempo selo
- n Selectra. Une baisse d'accise est prévue en même temps.\nhttps://lech
- eancier.fr/echeances/2027-02/
-URL:https://lecheancier.fr/echeances/2027-02/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-02-01fin-de-l-option-base-18-36-kva-@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Fin de l'option Base (18 à 36 kVA)
@@ -186,19 +375,32 @@ URL:https://lecheancier.fr/echeances/2027-02/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-01livret-a-et-ldds@lecheancier.fr
-DTSTAMP:20261219T092121Z
+UID:2027-02-01-lectricit-tarif-bleu@lecheancier.fr
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
-SUMMARY:Livret A et LDDS
-DESCRIPTION:De 1\,7 % à 2\,5-2\,7 % selon les projections. Taux calculé 
- le 15 janvier.\nhttps://lecheancier.fr/echeances/2027-02/
+SUMMARY:Électricité : Tarif Bleu
+DESCRIPTION:Mouvement des tarifs réglementés d'EDF\, sur proposition de 
+ la CRE publiée environ deux semaines avant.\nhttps://lecheancier.fr/eche
+ ances/2027-02/
+URL:https://lecheancier.fr/echeances/2027-02/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01livret-a-et-ldds-r-vision-du-taux@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Livret A et LDDS : révision du taux
+DESCRIPTION:Taux calculé par la Banque de France selon la formule légale
+ \, puis fixé par arrêté au Journal officiel.\nhttps://lecheancier.fr/e
+ cheances/2027-02/
 URL:https://lecheancier.fr/echeances/2027-02/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-01plafond-du-livret-a-relev-@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Plafond du Livret A relevé
@@ -208,33 +410,145 @@ URL:https://lecheancier.fr/echeances/2027-02/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-01aides-de-la-caf@lecheancier.fr
-DTSTAMP:20261219T092121Z
+UID:2027-03-28passage-l-heure-d-t-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Passage à l'heure d'été
+DESCRIPTION:Dans la nuit de samedi à dimanche\, à 2 h\, on avance les mo
+ ntres d'une heure.\nhttps://lecheancier.fr/echeances/2027-03/
+URL:https://lecheancier.fr/echeances/2027-03/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-31fin-de-la-tr-ve-hivernale@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Fin de la trêve hivernale
+DESCRIPTION:À partir du 1er avril\, les expulsions locatives et les coupu
+ res d'énergie pour impayés redeviennent possibles.\nhttps://lecheancier
+ .fr/echeances/2027-03/
+URL:https://lecheancier.fr/echeances/2027-03/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-01aides-de-la-caf-revaloris-es@lecheancier.fr
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
-SUMMARY:Aides de la Caf
+SUMMARY:Aides de la Caf revalorisées
 DESCRIPTION:RSA\, allocations familiales et prime d'activité sont revalor
- isés chaque année à cette date\, pas en janvier.\nhttps://lecheancier.
- fr/echeances/2027-04/
+ isés chaque 1er avril selon l'inflation.\nhttps://lecheancier.fr/echeanc
+ es/2027-04/
 URL:https://lecheancier.fr/echeances/2027-04/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-23d-but-des-soldes-d-t-@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:Début des soldes d'été
+DESCRIPTION:Pour quatre semaines dans la plupart des départements (dates 
+ différentes dans certains départements frontaliers et d'outre-mer).\nht
+ tps://lecheancier.fr/echeances/2027-06/
+URL:https://lecheancier.fr/echeances/2027-06/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-31passage-l-heure-d-hiver@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Passage à l'heure d'hiver
+DESCRIPTION:Dans la nuit de samedi à dimanche\, à 3 h\, on recule les mo
+ ntres d'une heure.\nhttps://lecheancier.fr/echeances/2027-10/
+URL:https://lecheancier.fr/echeances/2027-10/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-01d-but-de-la-tr-ve-hivernale@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Début de la trêve hivernale
+DESCRIPTION:Jusqu'au 31 mars\, les expulsions locatives sont suspendues et
+  les fournisseurs ne peuvent pas couper l'électricité ni le gaz.\nhttps
+ ://lecheancier.fr/echeances/2027-11/
+URL:https://lecheancier.fr/echeances/2027-11/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-01retraites-compl-mentaires-agirc-arrco@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Retraites complémentaires Agirc-Arrco
+DESCRIPTION:Revalorisation annuelle des pensions complémentaires des sala
+ riés du privé\, décidée en octobre par les partenaires sociaux.\nhttp
+ s://lecheancier.fr/echeances/2027-11/
+URL:https://lecheancier.fr/echeances/2027-11/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-10-15date-limite-payer-la-taxe-fonci-re@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20251015
+DTEND;VALUE=DATE:20251016
+SUMMARY:Date limite : Payer la taxe foncière
+DESCRIPTION:Date limite pour un paiement par chèque ou en espèces \; que
+ lques jours de plus en ligne.\nhttps://www.impots.gouv.fr/particulier/que
+ stions/quelles-sont-les-dates-limites-de-paiement-de-mes-impots-locaux
+URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
+ s-limites-de-paiement-de-mes-impots-locaux
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
+ er.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20251215
+DTEND;VALUE=DATE:20251216
+SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires
+DESCRIPTION:Date limite de paiement pour les avis concernés \; quelques j
+ ours de plus en ligne.\nhttps://www.impots.gouv.fr/particulier/questions/
+ quelles-sont-les-dates-limites-de-paiement-de-mes-impots-locaux
+URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
+ s-limites-de-paiement-de-mes-impots-locaux
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-15date-limite-payer-la-taxe-fonci-re@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:Date limite : Payer la taxe foncière
+DESCRIPTION:Date limite pour un paiement par chèque ou en espèces \; que
+ lques jours de plus en ligne.\nhttps://www.impots.gouv.fr/particulier/que
+ stions/quelles-sont-les-dates-limites-de-paiement-de-mes-impots-locaux
+URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
+ s-limites-de-paiement-de-mes-impots-locaux
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
  er.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires
-DESCRIPTION:Date limite de paiement pour les avis concernés.\nhttps://www
- .impots.gouv.fr/
-URL:https://www.impots.gouv.fr/
+DESCRIPTION:Date limite de paiement pour les avis concernés \; quelques j
+ ours de plus en ligne.\nhttps://www.impots.gouv.fr/particulier/questions/
+ quelles-sont-les-dates-limites-de-paiement-de-mes-impots-locaux
+URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
+ s-limites-de-paiement-de-mes-impots-locaux
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-28date-limite-pr-l-vement-du-solde-d-imp-t-sur-le-re@lecheanci
  er.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Date limite : Prélèvement du solde d'impôt sur le revenu
@@ -245,7 +559,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31date-limite-r-clamer-son-ch-que-nergie-2026@lecheancier.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Date limite : Réclamer son chèque énergie 2026
@@ -257,7 +571,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31date-limite-changer-d-option-avant-la-fin-de-l-opt@lecheanci
  er.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Date limite : Changer d'option avant la fin de l'option Base (18 
@@ -270,7 +584,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31date-limite-verser-sur-son-livret-a-avant-la-r-vis@lecheanci
  er.fr
-DTSTAMP:20261219T092121Z
+DTSTAMP:20261219T102531Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Date limite : Verser sur son Livret A avant la révision du taux
@@ -278,6 +592,33 @@ DESCRIPTION:Les intérêts sont calculés par quinzaine : un versement ava
  nt le 1er février compte dès le 1er.\nhttps://www.service-public.gouv.f
  r/particuliers/vosdroits/F2365
 URL:https://www.service-public.gouv.fr/particuliers/vosdroits/F2365
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-15date-limite-payer-la-taxe-fonci-re@lecheancier.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Date limite : Payer la taxe foncière
+DESCRIPTION:Date limite pour un paiement par chèque ou en espèces \; que
+ lques jours de plus en ligne.\nhttps://www.impots.gouv.fr/particulier/que
+ stions/quelles-sont-les-dates-limites-de-paiement-de-mes-impots-locaux
+URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
+ s-limites-de-paiement-de-mes-impots-locaux
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
+ er.fr
+DTSTAMP:20261219T102531Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires
+DESCRIPTION:Date limite de paiement pour les avis concernés \; quelques j
+ ours de plus en ligne.\nhttps://www.impots.gouv.fr/particulier/questions/
+ quelles-sont-les-dates-limites-de-paiement-de-mes-impots-locaux
+URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
+ s-limites-de-paiement-de-mes-impots-locaux
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

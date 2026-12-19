@@ -15,10 +15,15 @@ import html
 import json
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import calendrier as cal  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://lecheancier.fr"
+DEBUT_ARCHIVE = "2026-12"  # premier mois publié sur le site
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
 MOIS_NUM = {m.capitalize(): i + 1 for i, m in enumerate(MOIS)}
@@ -389,23 +394,6 @@ def section_budgets(b) -> str:
             + "\n".join(blocs) + f"\n  {maj}\n</div></section>")
 
 
-def textes_budget_accueil(b) -> tuple[str, str]:
-    """Phrases de l'accueil qui dépendent du budget de l'État (barème de l'impôt)."""
-    plf = next((t for t in b.get("textes", []) if t["cle"] == "plf"), None)
-    an = b.get("annee", "")
-    et = etat_budget(plf) if plf else "discussion"
-    if et == "promulgue":
-        argent = "le barème de l'impôt est fixé par la loi de finances publiée au Journal officiel."
-        impot = f"d'indexation des tranches du barème prévue par la loi de finances {an}, pour les revenus de {int(an) - 1 if an else ''} déclarés au printemps. La loi est {phrase_budget(plf)}."
-    elif et == "adopte":
-        argent = "le barème de l'impôt est voté, en attente du Conseil constitutionnel."
-        impot = f"d'indexation des tranches du barème prévue par la loi de finances {an}, pour les revenus de {int(an) - 1 if an else ''} déclarés au printemps. Le texte a été {phrase_budget(plf)}."
-    else:
-        argent = "le barème de l'impôt attend toujours le vote du budget."
-        impot = f"d'indexation des tranches du barème prévue par le projet de loi de finances {an}, pour les revenus de {int(an) - 1 if an else ''} déclarés au printemps. Le texte n'est pas encore adopté."
-    return argent, impot
-
-
 def evenements_budget(b, calendrier) -> None:
     """Ajoute au calendrier les étapes datées des budgets et met à jour les échéances qui en dépendent."""
     textes = {t["cle"]: t for t in b.get("textes", [])}
@@ -440,7 +428,7 @@ def evenements_budget(b, calendrier) -> None:
             "date": "Fin déc.", "statut": "attente", "titre": f"{qui} : publication attendue",
             "texte": "Décision du Conseil constitutionnel puis publication au Journal officiel, normalement avant le 1er janvier.",
             "iso": fin, "themes": ["budget"], "profils": ["tous"], "auto_budget": True})
-    # Échéances qui dépendent des budgets (champ "budget" dans calendrier.json)
+    # Échéances qui dépendent des budgets (champ "budget", voir calendrier.py)
     for m in calendrier:
         for e in m["evenements"]:
             deps = [textes[c] for c in e.get("budget", []) if c in textes]
@@ -458,20 +446,195 @@ def evenements_budget(b, calendrier) -> None:
     for m in calendrier:
         m["evenements"].sort(key=lambda e: e["iso"])
 
+
+# ---------- sections de l'accueil générées depuis les données ----------
+MOIS_COURT = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+def saison(d: dt.date) -> str:
+    if d.month in (12, 1, 2):
+        a = d.year if d.month == 12 else d.year - 1
+        return f"de l'hiver {a}-{a + 1}"
+    return {3: "du printemps", 4: "du printemps", 5: "du printemps", 6: "de l'été", 7: "de l'été", 8: "de l'été"}.get(d.month, "de l'automne") + f" {d.year}"
+
+
+def prochaine_revision(d: dt.date) -> dt.date:
+    for r in (dt.date(d.year, 2, 1), dt.date(d.year, 8, 1), dt.date(d.year + 1, 2, 1)):
+        if r > d:
+            return r
+    return dt.date(d.year + 1, 2, 1)
+
+
+def serie(s: dict) -> list:
+    h = {tuple(x) for x in s.get("historique", [])}
+    if s.get("depuis"):
+        h.add((s["depuis"], s["valeur"]))
+    return sorted((jour(d), float(v)) for d, v in h if jour(d))
+
+
+def pct_txt(a, b) -> str:
+    p = (b - a) / a * 100
+    return f"{nombre(abs(p), 0 if abs(p) >= 10 else 1)} %"
+
+
+def section_energie(ind: dict) -> tuple[str, str]:
+    gz = serie(ind.get("gaz", {}))
+    if len(gz) < 2:
+        return "", "[]"
+    (d1, v1) = gz[-1]
+    il_y_a_un_an = next(((d, v) for d, v in gz if d.year == d1.year - 1 and d.month == d1.month), None)
+    d0, v0 = il_y_a_un_an or gz[0]
+    sens = "augmenté" if v1 > v0 else "baissé"
+    if il_y_a_un_an:
+        h2 = f"Gaz : le prix repère a {sens} de {pct_txt(v0, v1)} en un an"
+    else:
+        h2 = f"Gaz : le prix repère a {sens} de {pct_txt(v0, v1)} depuis {MOIS[d0.month - 1]} {d0.year}"
+    serie_suivie = 0
+    for (da, va), (db, vb) in zip(reversed(gz[:-1]), reversed(gz[1:])):
+        if (db.year * 12 + db.month) - (da.year * 12 + da.month) != 1 or (vb > va) != (v1 > gz[-2][1]):
+            break
+        serie_suivie += 1
+    lead = (f"Pour un logement chauffé au gaz, le kWh au prix repère de la CRE est passé de {nombre(v0, 3)} € en "
+            f"{MOIS[d0.month - 1]} {d0.year} à {nombre(v1, 3)} € en {MOIS[d1.month - 1]} {d1.year}.")
+    if serie_suivie >= 2:
+        lead += f" C'est la {serie_suivie}e {'hausse' if v1 > gz[-2][1] else 'baisse'} d'affilée."
+    if v1 >= max(v for _, v in gz):
+        lead += " C'est le niveau le plus haut sur la période suivie ici."
+    elif v1 <= min(v for _, v in gz):
+        lead += " C'est le niveau le plus bas sur la période suivie ici."
+    trous = any((b.year * 12 + b.month) - (a.year * 12 + a.month) > 1 for (a, _), (b, _) in zip(gz, gz[1:]))
+    src_gaz = esc(ind["gaz"].get("detail", "Zone GRDF, profil chauffage.")) + (" Les mois non repris sont reliés en pointillé." if trous else "")
+    m0 = gz[0][0].year * 12 + gz[0][0].month
+    gz_js = json.dumps([[f"{MOIS_COURT[d.month - 1]} {str(d.year)[2:]}", d.year * 12 + d.month - m0, v] for d, v in gz])
+
+    el = ind.get("electricite", {})
+    droite = ""
+    if el.get("valeur"):
+        ve, vg = float(el["valeur"]), v1
+        mx = max(ve, vg)
+        plus_cher = "Le kWh de gaz pour le chauffage coûte plus cher que celui de l'électricité" if vg > ve else "Le kWh de gaz pour le chauffage reste moins cher que celui de l'électricité"
+        droite += (f'<h3>Gaz ou électricité : le prix du kWh</h3><p style="margin:0;color:var(--mut);font-size:15.5px">{plus_cher} '
+                   f'au Tarif Bleu d\'EDF en option Base ({esc(MOIS[d1.month - 1])} {d1.year}).</p><div class="bars">'
+                   f'<div class="br"><span>Gaz, chauffage (prix repère)</span><div class="t"><i class="r" style="width:{vg / mx * 100:.1f}%"></i></div><b>{nombre(vg * 100, 2)} c€</b></div>'
+                   f'<div class="br"><span>Électricité, Tarif Bleu Base</span><div class="t"><i style="width:{ve / mx * 100:.1f}%"></i></div><b>{nombre(ve * 100, 2)} c€</b></div></div>')
+    rev = prochaine_revision(AUJ)
+    droite += (f'<h3 style="margin-top:26px">Électricité : rendez-vous le {date_fr(rev.isoformat())}</h3>'
+               f'<p style="margin:8px 0 0;color:var(--mut);font-size:15.5px">Les tarifs réglementés d\'EDF évoluent en principe le 1er février et le 1er août. '
+               f'La CRE publie sa proposition environ deux semaines avant ; elle apparaîtra ici automatiquement.</p>')
+    if el.get("depuis"):
+        droite += (f'<div class="note">Tarif Bleu Base : {nombre(float(el["valeur"]), 4)} € le kWh depuis le {esc(date_fr(el["depuis"]))}'
+                   f'{" (" + esc(el["variation"]) + ")" if el.get("variation") else ""}.</div>')
+    html_ = (f'<section class="band alt" id="energie"><div class="in">\n  <h2>{esc(h2)}</h2>\n  <p class="lead">{esc(lead)}</p>\n'
+             f'  <div class="two">\n    <div class="panel">\n      <h3>Prix repère du gaz pour le chauffage, € TTC par kWh</h3>\n'
+             f'      <div class="fig"><svg id="gaz" role="img" aria-label="Évolution du prix repère du gaz chauffage"></svg></div>\n'
+             f'      <p class="src">{src_gaz}</p>\n    </div>\n    <div class="panel">{droite}</div>\n  </div>\n</div></section>')
+    return html_, gz_js
+
+
+def section_argent(ind: dict, budgets: dict) -> tuple[str, str]:
+    panneaux, morceaux = [], []
+    sm = ind.get("smic")
+    if sm:
+        v = float(sm["valeur"])
+        morceaux.append(f"le Smic est à {nombre(v)} € de l'heure")
+        prochain = dt.date(AUJ.year + 1, 1, 1)
+        panneaux.append(f'<div class="panel"><h3>Smic</h3><div class="big">{nombre(v)} €</div>'
+                        f'<p>brut de l\'heure depuis le {esc(date_fr(sm["depuis"]))}, soit environ {nombre(v * 151.67, 0)} € brut par mois pour 35 heures'
+                        f'{" (" + esc(sm["variation"]) + ")" if sm.get("variation") else ""}.</p>'
+                        f'<p class="src">Prochaine revalorisation légale le {esc(date_fr(prochain.isoformat()))}, selon l\'inflation et le salaire horaire ouvrier.</p></div>')
+    la = ind.get("livret_a")
+    if la:
+        v = float(la["valeur"])
+        est = la.get("estimation") or {}
+        fleche = f' <span style="font-size:.55em;color:var(--red)">→ ≈ {nombre(est["taux"], 1)} %</span>' if est and abs(est["taux"] - v) > 1e-9 else ""
+        pts = serie(la)[-5:]
+        lignes = [(f'{MOIS_COURT[d.month - 1].capitalize()} {d.year}', f"{nombre(x, 1)} %", x, False) for d, x in pts]
+        if est:
+            dp = jour(est["pour"])
+            lignes.append((f'{MOIS_COURT[dp.month - 1].capitalize()} {dp.year} (estimation)', f"≈ {nombre(est['taux'], 1)} %", est["taux"], True))
+        mx = max(x[2] for x in lignes) or 1
+        rows = "".join(f'<div class="br" style="grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content"><span style="font-size:14px">{esc(a)}</span>'
+                       f'<div class="t" style="height:16px"><i class="{"e" if e else ""}" style="width:{c / mx * 100:.0f}%"></i></div><b style="font-size:14px">{esc(b)}</b></div>'
+                       for a, b, c, e in lignes)
+        if est:
+            p1, p2 = est["periode"]
+            src = (f'Estimation pour le {esc(date_fr(est["pour"]))} avec la formule légale : moyenne de l\'inflation hors tabac '
+                   f'({nombre(est["inflation"], 2)} %, Insee) et de l\'€STR ({nombre(est["estr"], 2)} %, BCE) de {MOIS[int(p1[5:]) - 1]} à {MOIS[int(p2[5:]) - 1]} {p2[:4]}, '
+                   f'{est["mois_inflation"]} mois d\'inflation connus sur 6. Le taux officiel est fixé par arrêté au Journal officiel.')
+            morceaux.append(f"le Livret A pourrait passer de {nombre(v, 1)} % à environ {nombre(est['taux'], 1)} % le {date_fr(est['pour'], False)}")
+        else:
+            src = f'Prochaine révision le {esc(date_fr(prochaine_revision(AUJ).isoformat()))}, selon la formule légale (inflation hors tabac et €STR).'
+            morceaux.append(f"le Livret A rapporte {nombre(v, 1)} %")
+        panneaux.append(f'<div class="panel"><h3>Livret A et LDDS</h3><div class="big">{nombre(v, 1)} %{fleche}</div>'
+                        f'<div class="rows">{rows}</div><p class="src">{src}</p></div>')
+    plf = next((t for t in budgets.get("textes", []) if t["cle"] == "plf"), None)
+    if plf:
+        et = etat_budget(plf)
+        an = int(budgets["annee"])
+        big = {"promulgue": "Loi publiée", "adopte": "Budget voté", "discussion": "En débat"}[et]
+        morceaux.append({"promulgue": "le barème de l'impôt est fixé par la loi de finances publiée au Journal officiel",
+                         "adopte": "le barème de l'impôt est voté, en attente du Conseil constitutionnel",
+                         "discussion": "le barème de l'impôt attend le vote du budget"}[et])
+        panneaux.append(f'<div class="panel"><h3>Impôt sur le revenu</h3><div class="big">{big}</div>'
+                        f'<p>L\'indexation des tranches du barème pour les revenus de {an - 1}, déclarés au printemps {an}, dépend de la loi de finances {an}. '
+                        f'Le {esc(plf["nom_court"])} est {esc(phrase_budget(plf))}.</p>'
+                        f'<p class="src">Le taux du prélèvement à la source est actualisé en septembre, après la déclaration de revenus.</p></div>')
+    if not panneaux:
+        return "", ""
+    lead = (morceaux[0][0].upper() + morceaux[0][1:] + (", " + ", ".join(morceaux[1:-1]) if len(morceaux) > 2 else "")
+            + (f" et {morceaux[-1]}" if len(morceaux) > 1 else "") + ".")
+    return (f'<section class="band" id="argent"><div class="in">\n  <h2>Salaire, épargne, impôts : où en est-on ?</h2>\n'
+            f'  <p class="lead">{esc(lead)}</p>\n  <div class="three">\n    ' + "\n    ".join(panneaux) + "\n  </div>\n</div></section>"), lead
+
+
+def liste_sources(ind: dict, annonces: dict) -> str:
+    srcs = [
+        ("Légifrance, Journal officiel (API PISTE)", "https://www.legifrance.gouv.fr/"),
+        ("Assemblée nationale, données ouvertes des dossiers législatifs", "https://data.assemblee-nationale.fr/"),
+        ("Commission de régulation de l'énergie, prix repère du gaz", "https://www.cre.fr/consommateurs/prix-reperes-et-references/prix-repere-de-vente-de-gaz-naturel-a-destination-des-clients-residentiels.html"),
+        ("CRE sur data.gouv.fr, historique des tarifs réglementés d'électricité", "https://www.data.gouv.fr/organizations/commission-de-regulation-de-lenergie/"),
+        ("Prix des carburants en France, flux officiel", "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree"),
+        ("Insee, indice des prix à la consommation hors tabac", "https://www.insee.fr/fr/statistiques/serie/001763852"),
+        ("Banque centrale européenne, taux €STR", "https://data.ecb.europa.eu/"),
+        ("Service-Public.fr, actualités pour les particuliers", "https://www.service-public.gouv.fr/particuliers/actualites"),
+        ("info.gouv.fr, ce qui change chaque mois", "https://www.info.gouv.fr/"),
+    ]
+    vues = sorted(((p.get("vu_le", ""), u, p.get("titre", "")) for u, p in annonces.get("pages", {}).items()), reverse=True)
+    utilisees = {e.get("source_url") for e in annonces.get("evenements", [])}
+    for _, u, t in vues:
+        if u in utilisees and t and len(srcs) < 18:
+            srcs.append((t, u))
+    return '<ul class="srcs">' + "".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in srcs) + "</ul>"
+
+
+def reperes(calendrier: list) -> str:
+    compte = {}
+    for m in calendrier:
+        for e in m["evenements"]:
+            d = jour(e["iso"])
+            if d and d > AUJ:
+                compte[d] = compte.get(d, 0) + 1
+    dates = [d for d in sorted(compte) if compte[d] >= 2][:2] or sorted(compte)[:1]
+    return json.dumps([[f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", d.isoformat()] for d in dates], ensure_ascii=False)
+
 # ---------- construction ----------
 def main() -> None:
     gabarit = (ROOT / "templates" / "index.html").read_text("utf-8")
-    calendrier = charger("calendrier.json", [])
     budgets = charger("budgets.json", {})
-    evenements_budget(budgets, calendrier)
     jorf = charger("jorf.json", [])
     ind = charger("indicateurs.json", {})
     carb = charger("carburants.json", {})
-    demarches = sorted(charger("demarches.json", []), key=lambda d: d["iso"])
+    annonces = charger("annonces.json", {})
+    calendrier, demarches = cal.composer(AUJ, ind, budgets, annonces)
+    evenements_budget(budgets, calendrier)
+    courant = f"{AUJ.year}-{AUJ.month:02d}"
+    horizon = f"{AUJ.year + (AUJ.month + 5 > 12)}-{(AUJ.month + 5 - 1) % 12 + 1:02d}"
     maj = date_fr(AUJ.isoformat())
     pages = ["/"]
 
     evenements = [e for m in calendrier for e in m["evenements"]]
+    # Pages mensuelles : depuis l'ouverture du site (archives conservées) jusqu'à l'horizon affiché
+    calendrier = [m for m in calendrier if DEBUT_ARCHIVE <= f'{m["annee"]}-{MOIS_NUM[m["mois"]]:02d}' <= horizon]
     mois_slugs = []
     for m in calendrier:
         slug = f'{m["annee"]}-{MOIS_NUM[m["mois"]]:02d}'
@@ -494,7 +657,9 @@ def main() -> None:
     elif "timbre" in ind:
         s = ind["timbre"]; kpis.append(kpi(f'{nombre(s["valeur"])} €', "la lettre verte au 1er janvier, contre 1,52 €", s.get("variation", ""), False))
     if "livret_a" in ind:
-        s = ind["livret_a"]; kpis.append(kpi(f'{nombre(s["valeur"], 1)} %', "le Livret A, révisé le 1er février", "hausse attendue", True))
+        s = ind["livret_a"]; est = s.get("estimation") or {}; rev = prochaine_revision(AUJ)
+        badge = ("hausse attendue" if est["taux"] > s["valeur"] else "baisse attendue" if est["taux"] < s["valeur"] else "stabilité attendue") if est else f"révision le {date_fr(rev.isoformat(), False)}"
+        kpis.append(kpi(f'{nombre(s["valeur"], 1)} %', f"le Livret A, révisé le {date_fr(rev.isoformat(), False)}", badge, True))
 
     # --- accueil : sections ajoutées ---
     css_home = ('<style>.agenda{font-weight:700}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:18px}'
@@ -528,16 +693,23 @@ def main() -> None:
         + (f'<span style="display:block;margin-top:6px;color:var(--mut);font-size:15px">{esc(t["resume"].get("quoi", ""))}</span>' if t.get("resume") else "")
         + "</li>" for t in jorf[:9]) + "</ul>" if jorf else '<p class="jo-vide">Aucun texte repéré pour le moment.</p>'
 
+    sec_energie, gz_js = section_energie(ind)
+    sec_argent, _ = section_argent(ind, budgets)
+    frise = [m for m in calendrier if courant <= f'{m["annee"]}-{MOIS_NUM[m["mois"]]:02d}' <= horizon]
     accueil = (gabarit
                .replace("__KPIS__", "\n".join(kpis))
                .replace("__CARBURANTS__", css_home + sec_carb)
                .replace("__DEMARCHES__", sec_dem)
                .replace("__PROFILS__", sec_prof)
-               .replace("__CALENDRIER__", json.dumps(calendrier, ensure_ascii=False).replace("</", "<\\/"))
+               .replace("__CALENDRIER__", json.dumps(frise, ensure_ascii=False).replace("</", "<\\/"))
+               .replace("__ENERGIE__", sec_energie)
+               .replace("__GAZ__", gz_js)
+               .replace("__ARGENT__", sec_argent)
+               .replace("__SAISON__", esc(saison(AUJ)))
+               .replace("__SOURCES__", liste_sources(ind, annonces))
+               .replace("__REPERES__", reperes(frise))
                .replace("__JORF__", jo_html)
                .replace("__BUDGETS__", section_budgets(budgets))
-               .replace("__BUDGET_ARGENT__", esc(textes_budget_accueil(budgets)[0]))
-               .replace("__BUDGET_IMPOT__", esc(textes_budget_accueil(budgets)[1]))
                .replace("__MAJ__", maj))
     (PUB / "index.html").write_text(accueil, "utf-8")
 
@@ -605,7 +777,7 @@ def main() -> None:
             continue
         dec = 4 if s["valeur"] < 1 else (1 if s["unite"] == "%" else 2)
         fmt = (lambda v, d=dec, u=s["unite"]: f"{nombre(v, d)} {u}")
-        lies = [carte_evenement(e) for e in evenements if theme in e.get("themes", []) and (cle != "electricite" or "lectricit" in e["titre"] + e["texte"] or "Tarif Bleu" in e["titre"]) and (cle != "gaz" or "az" in e["titre"])]
+        lies = [carte_evenement(e) for e in evenements if jour(e["iso"]) >= AUJ and theme in e.get("themes", []) and (cle != "electricite" or "lectricit" in e["titre"] + e["texte"] or "Tarif Bleu" in e["titre"]) and (cle != "gaz" or "az" in e["titre"])]
         corps = (f'<div class="big">{esc(nombre(s["valeur"], dec))} <small>{esc(s["unite"])}</small></div>'
                  f'<p class="lead">En vigueur depuis le {esc(date_fr(s["depuis"]))}{" (" + esc(s["variation"]) + ")" if s.get("variation") else ""}. {esc(s.get("detail", ""))}</p>')
         if s.get("prochain"):

@@ -3,8 +3,8 @@
 Pour chaque texte sans résumé : lit son contenu via l'API Légifrance.
 1. Si le texte contient une notice officielle (« Publics concernés / Objet /
    Entrée en vigueur », présente dans la plupart des décrets), on la reprend telle quelle.
-2. Sinon, et seulement si une clé ANTHROPIC_API_KEY est fournie, l'IA rédige trois lignes.
-   Sans clé, le texte reste sans résumé (le titre et le lien officiel suffisent).
+2. Sinon, l'IA gratuite de GitHub (GitHub Models) rédige trois lignes à partir du texte officiel.
+   Hors de GitHub Actions, le texte reste sans résumé (le titre et le lien officiel suffisent).
 Variables : PISTE_CLIENT_ID, PISTE_CLIENT_SECRET.
 """
 import html
@@ -86,7 +86,8 @@ def main() -> int:
     if not FICHIER.exists():
         return 0
     textes = json.loads(FICHIER.read_text("utf-8"))
-    a_faire = [t for t in textes if not t.get("resume") and not t.get("resume_essaye")][:MAX_PAR_PASSAGE]
+    marque = "ia_essaye" if ia.disponible() else "resume_essaye"  # avec l'IA, on retente les textes sans notice
+    a_faire = [t for t in textes if not t.get("resume") and not t.get(marque)][:MAX_PAR_PASSAGE]
     if not a_faire:
         print("Tous les textes ont déjà un résumé.")
         return 0
@@ -101,6 +102,7 @@ def main() -> int:
             faits += 1
         else:
             t["resume_essaye"] = True
+            t[marque] = True
     FICHIER.write_text(json.dumps(textes, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(f"{faits} résumés générés.")
     return 0
