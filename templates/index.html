@@ -242,7 +242,8 @@ const draw=()=>{
  for(let i=1;i<gz.length;i++){if(gz[i][1]-gz[i-1][1]>1){g+=`<line x1="${x(gz[i-1][1])}" y1="${y(gz[i-1][2])}" x2="${x(gz[i][1])}" y2="${y(gz[i][2])}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 6"/>`;seg.push([gz[i]])}else seg[seg.length-1].push(gz[i])}
  for(const sg of seg){if(sg.length<2)continue;const pts=sg.map(p=>`${x(p[1])},${y(p[2])}`).join(' ');
   g+=`<polygon points="${x(sg[0][1])},${y(lo)} ${pts} ${x(sg[sg.length-1][1])},${y(lo)}" fill="var(--red)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/>`}
- gz.forEach((p,i)=>{const show=W>=520||i===0||i===gz.length-1;g+=`<circle cx="${x(p[1])}" cy="${y(p[2])}" r="5" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/>`;if(show)g+=`<text x="${x(p[1])}" y="${H-10}" text-anchor="${i===gz.length-1?'end':(i===0?'start':'middle')}">${p[0]}</text>`});
+ let lx=-1e9;const fin=x(gz[gz.length-1][1]);
+ gz.forEach((p,i)=>{const px=x(p[1]),last=i===gz.length-1,show=i===0||last||(px-lx>=62&&fin-px>=62);if(show)lx=px;g+=`<circle cx="${x(p[1])}" cy="${y(p[2])}" r="5" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/>`;if(show)g+=`<text x="${x(p[1])}" y="${H-10}" text-anchor="${i===gz.length-1?'end':(i===0?'start':'middle')}">${p[0]}</text>`});
  const f=v=>v.toFixed(3).replace('.',',')+' €',a=gz[0],z=gz[gz.length-1];
  g+=`<text x="${x(z[1])}" y="${y(z[2])-14}" text-anchor="end" style="font-weight:700;fill:var(--red);font-size:15px">${f(z[2])}</text>`;
  g+=`<text x="${x(a[1])+4}" y="${y(a[2])-14}" style="font-weight:700">${f(a[2])}</text>`;
