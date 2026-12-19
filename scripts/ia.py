@@ -1,9 +1,11 @@
 """Appel à un modèle d'IA, gratuit par défaut.
 
-1. GitHub Models (gratuit) : utilisé automatiquement dans GitHub Actions grâce au
-   jeton GITHUB_TOKEN (le workflow doit déclarer « permissions: models: read »).
+1. Cloudflare Workers AI (offre gratuite : 10 000 « neurones » par jour, sans carte bancaire ;
+   au-delà, sur l'offre gratuite, les appels échouent simplement, rien n'est facturé).
+   Secrets GitHub : CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN (permission « Workers AI »).
 2. Claude, seulement si une clé ANTHROPIC_API_KEY est fournie (facultatif).
 Sans aucun des deux, rien n'est appelé et le site fonctionne quand même.
+(GitHub Models, utilisé un temps, a été fermé par GitHub le 30 juillet 2026.)
 """
 import json
 import os
@@ -12,20 +14,23 @@ import time
 
 import requests
 
-GITHUB_URL = "https://models.github.ai/inference/chat/completions"
-GITHUB_MODELES = [m.strip() for m in os.environ.get("GITHUB_MODELS_MODEL", "openai/gpt-4.1,openai/gpt-4.1-mini").split(",") if m.strip()]
+CF_URL = "https://api.cloudflare.com/client/v4/accounts/{compte}/ai/v1/chat/completions"
+CF_MODELES = [m.strip() for m in os.environ.get("CLOUDFLARE_AI_MODEL",
+              "@cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/meta/llama-3.1-8b-instruct-fast").split(",") if m.strip()]
 
 
 def disponible() -> bool:
-    return bool(os.environ.get("GITHUB_TOKEN") or os.environ.get("ANTHROPIC_API_KEY"))
+    return bool((os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN"))
+                or os.environ.get("ANTHROPIC_API_KEY"))
 
 
-def _github(systeme: str, message: str, max_tokens: int) -> str | None:
-    for modele in GITHUB_MODELES:
+def _cloudflare(systeme: str, message: str, max_tokens: int) -> str | None:
+    url = CF_URL.format(compte=os.environ["CLOUDFLARE_ACCOUNT_ID"].strip())
+    for modele in CF_MODELES:
         for essai in range(3):
             r = requests.post(
-                GITHUB_URL,
-                headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN'].strip()}",
+                url,
+                headers={"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}",
                          "Content-Type": "application/json", "Accept": "application/json"},
                 json={"model": modele, "max_tokens": max_tokens, "temperature": 0,
                       "messages": [{"role": "system", "content": systeme}, {"role": "user", "content": message}]},
@@ -68,8 +73,8 @@ def demander(systeme: str, message: str, max_tokens: int = 800) -> str | None:
         rep = _anthropic(systeme, message, max_tokens)
         if rep:
             return rep
-    if os.environ.get("GITHUB_TOKEN"):
-        return _github(systeme, message, max_tokens)
+    if os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN"):
+        return _cloudflare(systeme, message, max_tokens)
     return None
 
 

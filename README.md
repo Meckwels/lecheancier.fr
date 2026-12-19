@@ -18,7 +18,7 @@ scripts/resumer_jorf.py  reprend la notice officielle des décrets (Publics conc
 scripts/fetch_carburants.py  prix moyens depuis le flux officiel data.economie.gouv.fr
 scripts/calendrier.py    assemble le calendrier : indicateurs, dates fixées par les textes, annonces
 scripts/maj_marches.py   Tarif Bleu (CRE, data.gouv.fr) et estimation du Livret A (formule légale : Insee + BCE)
-scripts/maj_annonces.py  lit service-public.fr, info.gouv.fr et le JO, l'IA gratuite (GitHub Models) en extrait les changements datés
+scripts/maj_annonces.py  lit service-public.fr, info.gouv.fr et le JO, l'IA gratuite (Cloudflare Workers AI) en extrait les changements datés
 scripts/maj_budgets.py   suit les deux budgets annuels (données ouvertes de l'Assemblée nationale + JO)
 scripts/maj_indicateurs.py  lit le prix repère du gaz (CRE), le Smic et le Livret A (Journal officiel)
 scripts/build.py         génère tout le site dans public/ (pages, agenda .ics, sitemap)
@@ -47,15 +47,16 @@ Une étape ne recule jamais. Quand les deux lois sont publiées et que les proje
 Dans Settings → Secrets and variables → Actions :
 - `PISTE_CLIENT_ID`
 - `PISTE_CLIENT_SECRET`
+- `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN` (jeton Cloudflare avec la seule permission « Workers AI : lecture », offre gratuite)
 
-Sans eux, le site se génère quand même, sans la section Journal officiel.
+Sans PISTE, le site se génère sans la section Journal officiel. Sans Cloudflare, il se génère sans les nouvelles annonces repérées par l'IA (tout le reste reste automatique).
 
 ## Tout est automatique
 
 Aucun fichier n'est à éditer à la main. Chaque matin :
 - les indicateurs officiels (Smic, gaz, électricité, Livret A) deviennent des échéances « Acté » ;
 - les dates fixées par les textes sont recalculées (soldes, changement d'heure, trêve hivernale, revalorisations du 1er janvier, du 1er avril et du 1er novembre, taxes locales) ;
-- l'IA gratuite de GitHub (GitHub Models, via le jeton `GITHUB_TOKEN` du workflow, sans clé payante) lit les actualités de service-public.fr, les pages « Ce qui change » d'info.gouv.fr et les notices du Journal officiel, et en extrait les changements datés. Garde-fous : date précise, chaque chiffre doit figurer dans la page source, thèmes et profils en listes fermées, lien vers la source ;
+- l'IA gratuite de Cloudflare (Workers AI, offre gratuite de 10 000 neurones par jour, sans carte bancaire ; secrets `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`) lit les actualités de service-public.fr, les pages « Ce qui change » d'info.gouv.fr et les notices du Journal officiel, et en extrait les changements datés. Garde-fous : date précise, chaque chiffre doit figurer dans la page source, thèmes et profils en listes fermées, lien vers la source ;
 - le prochain taux du Livret A est estimé avec la formule légale (inflation hors tabac de l'Insee et €STR de la BCE) et affiché comme « Estimation » ;
 - toutes les phrases de l'accueil (gaz, électricité, Smic, Livret A, impôt, budgets, saison, compte à rebours, sources) sont recalculées à partir de ces données.
 

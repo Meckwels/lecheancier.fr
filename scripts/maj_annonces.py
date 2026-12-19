@@ -5,7 +5,7 @@ Sources officielles lues chaque jour :
   - les pages « Ce qui change » d'info.gouv.fr pour le mois en cours et les deux suivants ;
   - les textes du Journal officiel déjà repérés (data/jorf.json) avec leur notice.
 
-Une IA gratuite (GitHub Models, voir ia.py) extrait de chaque page les changements
+Une IA gratuite (Cloudflare Workers AI, voir ia.py) extrait de chaque page les changements
 datés. Garde-fous avant d'écrire quoi que ce soit :
   - date précise, entre 45 jours dans le passé et 13 mois dans le futur ;
   - chaque nombre cité dans le titre ou le texte doit figurer dans la page source ;
@@ -202,7 +202,7 @@ def main() -> int:
     data.setdefault("pages", {}), data.setdefault("jo_vus", []), data.setdefault("evenements", [])
     avant = json.dumps(data, ensure_ascii=False, sort_keys=True)
     if not ia.disponible():
-        print("Pas d'IA disponible (GITHUB_TOKEN absent) : annonces non mises à jour.")
+        print("Pas d'IA configurée (secrets CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN absents) : annonces non mises à jour.")
         return 0
 
     analysees = 0

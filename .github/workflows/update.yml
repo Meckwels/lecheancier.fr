@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: write
-  models: read   # IA gratuite GitHub Models (GITHUB_TOKEN)
 
 concurrency:
   group: mise-a-jour
@@ -51,7 +50,8 @@ jobs:
       - name: Résumés des textes du JO
         continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python scripts/resumer_jorf.py
@@ -60,10 +60,11 @@ jobs:
         continue-on-error: true
         run: python scripts/maj_marches.py
 
-      - name: Annonces officielles (service-public.fr, info.gouv.fr, JO) lues par l'IA gratuite
+      - name: Annonces officielles (service-public.fr, info.gouv.fr, JO) lues par l'IA gratuite (Cloudflare)
         continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: python scripts/maj_annonces.py
 
       - name: Génération du site

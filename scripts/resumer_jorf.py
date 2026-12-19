@@ -3,8 +3,8 @@
 Pour chaque texte sans résumé : lit son contenu via l'API Légifrance.
 1. Si le texte contient une notice officielle (« Publics concernés / Objet /
    Entrée en vigueur », présente dans la plupart des décrets), on la reprend telle quelle.
-2. Sinon, l'IA gratuite de GitHub (GitHub Models) rédige trois lignes à partir du texte officiel.
-   Hors de GitHub Actions, le texte reste sans résumé (le titre et le lien officiel suffisent).
+2. Sinon, l'IA gratuite (Cloudflare Workers AI, voir ia.py) rédige trois lignes à partir du texte officiel.
+   Sans IA configurée, le texte reste sans résumé (le titre et le lien officiel suffisent).
 Variables : PISTE_CLIENT_ID, PISTE_CLIENT_SECRET.
 """
 import html
