@@ -70,8 +70,11 @@ Règles :
 
 CONSIGNE = CONSIGNE_MODELE.replace("{max}", "4")
 CONSIGNE_RECAP = CONSIGNE_MODELE.replace("{max}", "20")
-CONSIGNE_JO = CONSIGNE_MODELE.replace("{max}", "8").replace("À partir du texte officiel fourni", "À partir des textes du Journal officiel fournis (titre, notice, lien)") + \
-    '\n- Ajoute pour chaque événement le champ "lien" : le lien du texte du Journal officiel dont il vient.'
+CONSIGNE_JO = CONSIGNE_MODELE.replace("{max}", "4").replace("À partir du texte officiel fourni", "À partir des textes du Journal officiel fournis (titre, notice, lien)") + \
+    '\n- Ajoute pour chaque événement le champ "lien" : le lien du texte du Journal officiel dont il vient.' + \
+    '\n- Au plus un événement par texte. Ignore les textes qui ne concernent qu\'une profession, une entreprise, ' \
+    'un seul territoire (par exemple Mayotte ou un autre territoire d\'outre-mer), le budget de l\'État ou une autorisation administrative.' + \
+    '\n- Ignore les changements déjà entrés en vigueur depuis plus de quinze jours.'
 
 
 def norm(s: str) -> str:
@@ -150,7 +153,7 @@ def valider(ev: dict, source: str, url: str, origine: str, auj: dt.date) -> dict
         d = dt.date.fromisoformat(str(ev.get("date", ""))[:10])
     except ValueError:
         return None
-    if not (auj - dt.timedelta(days=45) <= d <= auj + dt.timedelta(days=400)):
+    if not (auj - dt.timedelta(days=15 if origine == "jo" else 45) <= d <= auj + dt.timedelta(days=400)):
         return None
     titre = re.sub(r"\s+", " ", str(ev.get("titre", ""))).strip().rstrip(".")
     texte = re.sub(r"\s+", " ", str(ev.get("texte", ""))).strip()
@@ -192,12 +195,16 @@ def fusionner(liste: list, nouveau: dict) -> bool:
 def analyser(titre: str, url: str, texte: str, data: dict, auj: dt.date, origine="page", consigne=None) -> int:
     recap = "ce qui change" in norm(titre)
     consigne = consigne or (CONSIGNE_RECAP if recap else CONSIGNE)
-    limite = 24000 if recap else 12000
-    rep = ia.demander_json(consigne, f"Date du jour : {auj.isoformat()}\nPage : {titre}\nAdresse : {url}\n\n{texte[:limite]}",
-                           3500 if recap else 1500)
-    if rep is None:
-        return -1
-    evs = rep.get("evenements", []) if isinstance(rep, dict) else rep
+    # Les pages récapitulatives sont longues : on les lit par morceaux pour garder des réponses complètes
+    morceaux = [texte[i:i + 9000] for i in range(0, min(len(texte), 36000), 9000)] if recap else [texte[:12000]]
+    evs = []
+    for k, bout in enumerate(morceaux):
+        rep = ia.demander_json(consigne.replace("Au plus 20 événements", "Au plus 10 événements"),
+                               f"Date du jour : {auj.isoformat()}\nPage : {titre}" + (f" (partie {k + 1}/{len(morceaux)})" if recap else "")
+                               + f"\nAdresse : {url}\n\n{bout}", 2500 if recap else 1500)
+        if rep is None:
+            return -1
+        evs += (rep.get("evenements", []) if isinstance(rep, dict) else rep) or []
     n = 0
     for ev in evs if isinstance(evs, list) else []:
         v = valider(ev, texte, url, origine, auj) if isinstance(ev, dict) else None

@@ -93,4 +93,4 @@ def demander_json(systeme: str, message: str, max_tokens: int = 2000):
             except ValueError:
                 continue
     print("  IA : réponse non JSON ignorée.")
-    return None
+    return []  # l'IA a répondu, mais pas exploitable : on passe à la suite

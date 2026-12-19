@@ -31,69 +31,8 @@
       "titre": "Pensions alimentaires : la réglementation sur le remboursement des impayés évolue"
     }
   },
-  "jo_vus": [
-    "JORFTEXT000055295782",
-    "JORFTEXT000055296380",
-    "JORFTEXT000055279250",
-    "JORFTEXT000055279332",
-    "JORFTEXT000055279789",
-    "JORFTEXT000055272703",
-    "JORFTEXT000055260205",
-    "JORFTEXT000055260196",
-    "JORFTEXT000055241367",
-    "JORFTEXT000055241327",
-    "JORFTEXT000055241401",
-    "JORFTEXT000055240167",
-    "JORFTEXT000055240400",
-    "JORFTEXT000055233466",
-    "JORFTEXT000055222730",
-    "JORFTEXT000055222475",
-    "JORFTEXT000055222414",
-    "JORFTEXT000055222430",
-    "JORFTEXT000055202117",
-    "JORFTEXT000055195536",
-    "JORFTEXT000055194343",
-    "JORFTEXT000055194799",
-    "JORFTEXT000055181774",
-    "JORFTEXT000055182113",
-    "JORFTEXT000055167888",
-    "JORFTEXT000055160117"
-  ],
+  "jo_vus": [],
   "evenements": [
-    {
-      "iso": "2026-11-26",
-      "titre": "Autorisation d'achat d'électricité",
-      "texte": "Autorisation d'achat d'électricité pour revente à la société HELLO WATT",
-      "statut": "acte",
-      "themes": [
-        "energie"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222430",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "705be3562273"
-    },
-    {
-      "iso": "2026-12-03",
-      "titre": "Budget 2026 modifié",
-      "texte": "Modification du budget 2026",
-      "statut": "acte",
-      "themes": [
-        "budget"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055181774",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "9df2c205bd07"
-    },
     {
       "iso": "2026-12-08",
       "titre": "Décret sur le recouvrement des pensions alimentaires",
@@ -110,40 +49,6 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "5ba95e2e63b6"
-    },
-    {
-      "iso": "2026-12-10",
-      "titre": "Autorisation d'achat d'électricité pour revente",
-      "texte": "La société OBORNES est autorisée à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
-      "statut": "acte",
-      "themes": [
-        "energie"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222475",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "4b72e2039021"
-    },
-    {
-      "iso": "2026-12-11",
-      "titre": "Autorisation d'achat d'électricité pour revente",
-      "texte": "La société elmy est autorisée à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
-      "statut": "acte",
-      "themes": [
-        "energie"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055233466",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "df55b440f39b"
     },
     {
       "iso": "2026-12-11",
@@ -178,40 +83,6 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "d7f2f62b3932"
-    },
-    {
-      "iso": "2026-12-11",
-      "titre": "Recouvrement des pensions alimentaires",
-      "texte": "Le décret allonge l'échéancier de règlement des sommes dues au titre des pensions alimentaires impayées",
-      "statut": "acte",
-      "themes": [
-        "aides"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222730",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "fab35e09efe3"
-    },
-    {
-      "iso": "2026-12-14",
-      "titre": "Aide exceptionnelle de fin d'année pour les bénéficiaires du RSA à Mayotte",
-      "texte": "Les bénéficiaires du revenu de solidarité active (RSA) et d'autres allocations à Mayotte bénéficient d'une aide exceptionnelle de fin d'année",
-      "statut": "acte",
-      "themes": [
-        "aides"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241367",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "cc8b1c348820"
     },
     {
       "iso": "2026-12-15",
@@ -338,23 +209,6 @@
     },
     {
       "iso": "2027-01-01",
-      "titre": "Extension expérimentation territoires zéro chômeur",
-      "texte": "Les personnes privées durablement d'emploi bénéficient d'une solution de retour à l'emploi",
-      "statut": "acte",
-      "themes": [
-        "travail"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055167888",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "7e688ec3056e"
-    },
-    {
-      "iso": "2027-01-01",
       "titre": "Malus auto plus sévère",
       "texte": "Le seuil du malus CO2 descend à 103 g/km. Le malus au poids ne change pas.",
       "statut": "acte",
@@ -372,23 +226,6 @@
     },
     {
       "iso": "2027-01-01",
-      "titre": "Nouveaux prix de tabacs",
-      "texte": "Nouveaux prix de vente des tabacs manufacturés en France",
-      "statut": "acte",
-      "themes": [
-        "consommation"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055182113",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "e010069d5476"
-    },
-    {
-      "iso": "2027-01-01",
       "titre": "Recharge électrique",
       "texte": "Paiement par carte bancaire sur les bornes rapides des grands axes (règlement européen AFIR).",
       "statut": "acte",
@@ -403,74 +240,6 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "0cc7bd593e2c"
-    },
-    {
-      "iso": "2027-01-01",
-      "titre": "Revenu de solidarité active",
-      "texte": "Prise en compte de la part patronale finançant les garanties complémentaires de prévoyance pour le revenu de solidarité active",
-      "statut": "acte",
-      "themes": [
-        "aides"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055194799",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "eb0e75336651"
-    },
-    {
-      "iso": "2027-01-01",
-      "titre": "SMIC à Mayotte : 10,03 €",
-      "texte": "Le salaire minimum de croissance à Mayotte passe à 10,03 euros brut horaire",
-      "statut": "acte",
-      "themes": [
-        "travail"
-      ],
-      "profils": [
-        "salaries"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279332",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "232e381f63e2"
-    },
-    {
-      "iso": "2027-01-01",
-      "titre": "Salaire minimum des journalistes",
-      "texte": "Augmentation du salaire minimum des journalistes professionnels",
-      "statut": "acte",
-      "themes": [
-        "travail"
-      ],
-      "profils": [
-        "salaries"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055202117",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "d026965d9a36"
-    },
-    {
-      "iso": "2027-01-01",
-      "titre": "Suspension de la mise sur le marché des denrées contenant l'additif E 171",
-      "texte": "Les denrées alimentaires contenant l'additif E 171 (dioxyde de titane - TiO2) sont suspendues",
-      "statut": "acte",
-      "themes": [
-        "consommation"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279789",
-      "origine": "ia",
-      "ajoute_le": "2026-12-19",
-      "id": "b7f74881b15e"
     },
     {
       "iso": "2027-01-01",
