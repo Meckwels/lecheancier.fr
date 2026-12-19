@@ -47,7 +47,7 @@ DEJA_SUIVIS = ("le montant du Smic, le prix repère du gaz, le Tarif Bleu d'éle
                "et du LDDS, le vote des budgets (loi de finances, financement de la Sécurité sociale), "
                "le changement d'heure, les dates des soldes, la trêve hivernale")
 
-CONSIGNE = f"""Tu aides un site d'information grand public qui range par date ce qui change pour les particuliers en France.
+CONSIGNE_MODELE = f"""Tu aides un site d'information grand public qui range par date ce qui change pour les particuliers en France.
 À partir du texte officiel fourni, liste les changements concrets qui ont une DATE PRÉCISE (jour, mois, année).
 Réponds uniquement avec un objet JSON :
 {{"evenements": [{{"date": "AAAA-MM-JJ", "type": "changement" ou "demarche", "titre": "...", "texte": "...", "statut": "acte" ou "annonce", "theme": "...", "profils": ["..."]}}]}}
@@ -60,10 +60,17 @@ Règles :
 - profils : un ou plusieurs parmi {", ".join(PROFILS)}.
 - N'invente rien. Recopie les chiffres exactement comme dans le texte. Si la date exacte n'est pas écrite, ignore le changement.
 - Ignore ces sujets, déjà suivis ailleurs : {DEJA_SUIVIS}.
-- Ignore ce qui concerne uniquement les entreprises, les collectivités ou les professionnels.
+- Ignore ce qui concerne uniquement les entreprises, les employeurs, les collectivités ou les professionnels.
+- Garde seulement les changements qui touchent beaucoup de particuliers. Pour un calendrier de procédure
+  (Parcoursup, Mon Master, concours…), ne garde que l'ouverture et la date limite principale.
+- Au plus {{max}} événements, les plus importants d'abord.
+- Écris en français correct, avec les accents. Le titre doit dire concrètement ce qui change
+  (pas « nouvelles règles » ou « changements »).
 - Si rien ne convient, réponds {{"evenements": []}}."""
 
-CONSIGNE_JO = CONSIGNE.replace("À partir du texte officiel fourni", "À partir des textes du Journal officiel fournis (titre, notice, lien)") + \
+CONSIGNE = CONSIGNE_MODELE.replace("{max}", "4")
+CONSIGNE_RECAP = CONSIGNE_MODELE.replace("{max}", "20")
+CONSIGNE_JO = CONSIGNE_MODELE.replace("{max}", "8").replace("À partir du texte officiel fourni", "À partir des textes du Journal officiel fournis (titre, notice, lien)") + \
     '\n- Ajoute pour chaque événement le champ "lien" : le lien du texte du Journal officiel dont il vient.'
 
 
@@ -182,8 +189,12 @@ def fusionner(liste: list, nouveau: dict) -> bool:
     return True
 
 
-def analyser(titre: str, url: str, texte: str, data: dict, auj: dt.date, origine="page", consigne=CONSIGNE) -> int:
-    rep = ia.demander_json(consigne, f"Date du jour : {auj.isoformat()}\nPage : {titre}\nAdresse : {url}\n\n{texte[:14000]}", 2500)
+def analyser(titre: str, url: str, texte: str, data: dict, auj: dt.date, origine="page", consigne=None) -> int:
+    recap = "ce qui change" in norm(titre)
+    consigne = consigne or (CONSIGNE_RECAP if recap else CONSIGNE)
+    limite = 24000 if recap else 12000
+    rep = ia.demander_json(consigne, f"Date du jour : {auj.isoformat()}\nPage : {titre}\nAdresse : {url}\n\n{texte[:limite]}",
+                           3500 if recap else 1500)
     if rep is None:
         return -1
     evs = rep.get("evenements", []) if isinstance(rep, dict) else rep
@@ -209,6 +220,8 @@ def main() -> int:
     for titre, url in pages_info_gouv(auj) + pages_service_public():
         if analysees >= MAX_PAGES:
             break
+        if "entreprendre.service-public" in url:
+            continue  # actualités pour les professionnels
         if url in data["pages"] and data["pages"][url].get("vu_le", "") >= (auj - dt.timedelta(days=60)).isoformat() \
                 and not url.startswith("https://www.info.gouv.fr/"):
             continue  # actualité déjà lue

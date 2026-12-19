@@ -47,6 +47,7 @@ def _cloudflare(systeme: str, message: str, max_tokens: int) -> str | None:
             except (KeyError, IndexError, ValueError, TypeError):
                 contenu = None
             if contenu:
+                print(f"  IA : réponse de {modele}")
                 return contenu
             print(f"  IA ({modele}) : réponse inattendue : {r.text[:300]}")
             break
