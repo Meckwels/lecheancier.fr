@@ -9,7 +9,7 @@ X-PUBLISHED-TTL:PT12H
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
 UID:2026-01-01plafond-de-la-s-curit-sociale@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
 SUMMARY:Plafond de la Sécurité sociale
@@ -21,7 +21,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-07d-but-des-soldes-d-hiver@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260107
 DTEND;VALUE=DATE:20260108
 SUMMARY:Début des soldes d'hiver
@@ -33,7 +33,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-01-lectricit-tarif-bleu-0-6-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260201
 DTEND;VALUE=DATE:20260202
 SUMMARY:Électricité : Tarif Bleu −0\,6 %
@@ -45,7 +45,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-01livret-a-et-ldds-1-5-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260201
 DTEND;VALUE=DATE:20260202
 SUMMARY:Livret A et LDDS : 1\,5 %
@@ -56,7 +56,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-29passage-l-heure-d-t-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260329
 DTEND;VALUE=DATE:20260330
 SUMMARY:Passage à l'heure d'été
@@ -67,7 +67,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-31fin-de-la-tr-ve-hivernale@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260331
 DTEND;VALUE=DATE:20260401
 SUMMARY:Fin de la trêve hivernale
@@ -79,7 +79,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-01aides-de-la-caf-revaloris-es@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260401
 DTEND;VALUE=DATE:20260402
 SUMMARY:Aides de la Caf revalorisées
@@ -91,7 +91,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-01smic-2-4-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
 SUMMARY:Smic : +2\,4 %
@@ -103,7 +103,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-24d-but-des-soldes-d-t-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260624
 DTEND;VALUE=DATE:20260625
 SUMMARY:Début des soldes d'été
@@ -115,7 +115,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-01-lectricit-tarif-bleu-3-1-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Électricité : Tarif Bleu +3\,1 %
@@ -127,7 +127,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-01livret-a-et-ldds-1-7-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Livret A et LDDS : 1\,7 %
@@ -138,7 +138,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-01gaz-prix-rep-re-7-5-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20260901
 DTEND;VALUE=DATE:20260902
 SUMMARY:Gaz : prix repère +7\,5 %
@@ -150,7 +150,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-01gaz-prix-rep-re-8-1-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261002
 SUMMARY:Gaz : prix repère +8\,1 %
@@ -162,7 +162,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-25passage-l-heure-d-hiver@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261025
 DTEND;VALUE=DATE:20261026
 SUMMARY:Passage à l'heure d'hiver
@@ -173,7 +173,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-01gaz-prix-rep-re-8-2-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Gaz : prix repère +8\,2 %
@@ -185,7 +185,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-01d-but-de-la-tr-ve-hivernale@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Début de la trêve hivernale
@@ -197,7 +197,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-01retraites-compl-mentaires-agirc-arrco@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Retraites complémentaires Agirc-Arrco
@@ -208,8 +208,19 @@ URL:https://lecheancier.fr/echeances/2026-11/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-11-26autorisation-d-achat-d-lectricit-@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261127
+SUMMARY:Autorisation d'achat d'électricité
+DESCRIPTION:Autorisation d'achat d'électricité pour revente à la socié
+ té HELLO WATT\nhttps://lecheancier.fr/echeances/2026-11/
+URL:https://lecheancier.fr/echeances/2026-11/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-01smic-1-6-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Smic : +1\,6 %
@@ -221,7 +232,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-01gaz-prix-rep-re-7-2-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Gaz : prix repère +7\,2 %
@@ -232,9 +243,107 @@ URL:https://lecheancier.fr/echeances/2026-12/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-03budget-2026-modifi-@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Budget 2026 modifié
+DESCRIPTION:Modification du budget 2026\nhttps://lecheancier.fr/echeances/
+ 2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08d-cret-sur-le-recouvrement-des-pensions-alimentair@lecheanci
+ er.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Décret sur le recouvrement des pensions alimentaires
+DESCRIPTION:Publication du décret n° 2026-1144 relatif au recouvrement d
+ es pensions alimentaires\nhttps://lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-10autorisation-d-achat-d-lectricit-pour-revente@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Autorisation d'achat d'électricité pour revente
+DESCRIPTION:La société OBORNES est autorisée à exercer l'activité d'a
+ chat d'électricité pour revente aux clients finals et aux gestionnaires
+  de réseaux pour leurs pertes\nhttps://lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11autorisation-d-achat-d-lectricit-pour-revente@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Autorisation d'achat d'électricité pour revente
+DESCRIPTION:La société elmy est autorisée à exercer l'activité d'acha
+ t d'électricité pour revente aux clients finals et aux gestionnaires de
+  réseaux pour leurs pertes\nhttps://lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11nouveaut-s-dmp@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Nouveautés DMP
+DESCRIPTION:Nouveaux règles pour l'accès des médecins du travail et la 
+ confidentialité des informations médicales\nhttps://lecheancier.fr/eche
+ ances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11recouvrement-des-impay-s-de-pension-alimentaire@lecheancier.
+ fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Recouvrement des impayés de pension alimentaire
+DESCRIPTION:L'Aripa peut recouvrer jusqu'à 5 ans d'impayés précédant l
+ a mise en place d'une procédure de recouvrement\nhttps://lecheancier.fr/
+ echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11recouvrement-des-pensions-alimentaires@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Recouvrement des pensions alimentaires
+DESCRIPTION:Le décret allonge l'échéancier de règlement des sommes due
+ s au titre des pensions alimentaires impayées\nhttps://lecheancier.fr/ec
+ heances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-14aide-exceptionnelle-de-fin-d-ann-e-pour-les-b-n-fi@lecheanci
+ er.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Aide exceptionnelle de fin d'année pour les bénéficiaires du RS
+ A à Mayotte
+DESCRIPTION:Les bénéficiaires du revenu de solidarité active (RSA) et d
+ 'autres allocations à Mayotte bénéficient d'une aide exceptionnelle de
+  fin d'année\nhttps://lecheancier.fr/echeances/2026-12/
+URL:https://lecheancier.fr/echeances/2026-12/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-18budgets-de-l-tat-et-de-la-s-cu-adoption-d-finitive@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Budgets de l'État et de la Sécu : adoption définitive
@@ -246,7 +355,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31ch-que-nergie-2026@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Chèque énergie 2026
@@ -258,7 +367,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31budgets-de-l-tat-et-de-la-s-cu-publication-attendu@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Budgets de l'État et de la Sécu : publication attendue
@@ -270,7 +379,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01gaz-prix-rep-re-4-8-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Gaz : prix repère +4\,8 %
@@ -282,7 +391,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01cumul-emploi-retraite@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Cumul emploi-retraite
@@ -294,7 +403,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01dentiste-moins-rembours-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Dentiste moins remboursé
@@ -305,8 +414,21 @@ URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-01extension-exp-rimentation-territoires-z-ro-ch-meur@lecheanci
+ er.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Extension expérimentation territoires zéro chômeur
+DESCRIPTION:Les personnes privées durablement d'emploi bénéficient d'un
+ e solution de retour à l'emploi\nhttps://lecheancier.fr/echeances/2027-0
+ 1/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-01malus-auto-plus-s-v-re@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Malus auto plus sévère
@@ -317,7 +439,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01recharge-lectrique@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Recharge électrique
@@ -328,8 +450,56 @@ URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-01revenu-de-solidarit-active@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Revenu de solidarité active
+DESCRIPTION:Prise en compte de la part patronale finançant les garanties 
+ complémentaires de prévoyance pour le revenu de solidarité active\nhtt
+ ps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01smic-mayotte-10-03-@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:SMIC à Mayotte : 10\,03 €
+DESCRIPTION:Le salaire minimum de croissance à Mayotte passe à 10\,03 eu
+ ros brut horaire\nhttps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01salaire-minimum-des-journalistes@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Salaire minimum des journalistes
+DESCRIPTION:Augmentation du salaire minimum des journalistes professionnel
+ s\nhttps://lecheancier.fr/echeances/2027-01/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01suspension-de-la-mise-sur-le-march-des-denr-es-con@lecheanci
+ er.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Suspension de la mise sur le marché des denrées contenant l'addi
+ tif E 171
+DESCRIPTION:Les denrées alimentaires contenant l'additif E 171 (dioxyde d
+ e titane - TiO2) sont suspendues\nhttps://lecheancier.fr/echeances/2027-0
+ 1/
+URL:https://lecheancier.fr/echeances/2027-01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-01timbre-1-67-la-lettre-verte@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Timbre : 1\,67 € la lettre verte
@@ -339,20 +509,8 @@ URL:https://lecheancier.fr/echeances/2027-01/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-01smic-revalorisation-l-gale@lecheancier.fr
-DTSTAMP:20261219T112917Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Smic : revalorisation légale
-DESCRIPTION:Hausse automatique selon l'inflation et le salaire horaire ouv
- rier\, fixée par décret publié mi-décembre au Journal officiel.\nhttp
- s://lecheancier.fr/echeances/2027-01/
-URL:https://lecheancier.fr/echeances/2027-01/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-01-01plafond-de-la-s-curit-sociale@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Plafond de la Sécurité sociale
@@ -364,7 +522,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01retraites-de-base-et-bar-me-de-l-imp-t@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Retraites de base et barème de l'impôt
@@ -377,7 +535,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-06d-but-des-soldes-d-hiver@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Début des soldes d'hiver
@@ -389,7 +547,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-01fin-de-l-option-base-18-36-kva-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Fin de l'option Base (18 à 36 kVA)
@@ -401,7 +559,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-01-lectricit-tarif-bleu@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Électricité : Tarif Bleu
@@ -413,7 +571,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-01livret-a-et-ldds-environ-2-5-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Livret A et LDDS : environ 2\,5 %
@@ -425,7 +583,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-01plafond-du-livret-a-relev-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Plafond du Livret A relevé
@@ -436,7 +594,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-28passage-l-heure-d-t-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Passage à l'heure d'été
@@ -447,7 +605,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-31fin-de-la-tr-ve-hivernale@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Fin de la trêve hivernale
@@ -459,7 +617,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-01aides-de-la-caf-revaloris-es@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Aides de la Caf revalorisées
@@ -471,7 +629,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-23d-but-des-soldes-d-t-@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270623
 DTEND;VALUE=DATE:20270624
 SUMMARY:Début des soldes d'été
@@ -483,7 +641,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-31passage-l-heure-d-hiver@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Passage à l'heure d'hiver
@@ -494,7 +652,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-01d-but-de-la-tr-ve-hivernale@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 SUMMARY:Début de la trêve hivernale
@@ -506,7 +664,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-01retraites-compl-mentaires-agirc-arrco@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 SUMMARY:Retraites complémentaires Agirc-Arrco
@@ -518,7 +676,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2025-10-15date-limite-payer-la-taxe-fonci-re@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20251015
 DTEND;VALUE=DATE:20251016
 SUMMARY:Date limite : Payer la taxe foncière
@@ -532,7 +690,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2025-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20251215
 DTEND;VALUE=DATE:20251216
 SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires
@@ -545,7 +703,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-15date-limite-payer-la-taxe-fonci-re@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261015
 DTEND;VALUE=DATE:20261016
 SUMMARY:Date limite : Payer la taxe foncière
@@ -559,7 +717,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires
@@ -571,9 +729,22 @@ URL:https://www.impots.gouv.fr/particulier/questions/quelles-sont-les-date
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-17date-limite-ouverture-parcoursup-2027@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Date limite : Ouverture Parcoursup 2027
+DESCRIPTION:Les lycéens et étudiants peuvent découvrir les formations d
+ isponibles\nhttps://www.service-public.gouv.fr/particuliers/actualites/A1
+ 7923?xtor=RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-28date-limite-pr-l-vement-du-solde-d-imp-t-sur-le-re@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Date limite : Prélèvement du solde d'impôt sur le revenu
@@ -584,7 +755,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31date-limite-r-clamer-son-ch-que-nergie-2026@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Date limite : Réclamer son chèque énergie 2026
@@ -594,9 +765,21 @@ URL:https://chequeenergie.gouv.fr/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-18date-limite-ouverture-inscriptions-parcoursup@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Date limite : Ouverture inscriptions Parcoursup
+DESCRIPTION:Les candidats peuvent créer leur dossier et s'inscrire\nhttps
+ ://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-31date-limite-verser-sur-son-livret-a-avant-la-r-vis@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Date limite : Verser sur son Livret A avant la révision du taux
@@ -609,7 +792,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31date-limite-changer-d-option-avant-la-fin-de-l-opt@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Date limite : Changer d'option avant la fin de l'option Base (18 
@@ -620,8 +803,88 @@ URL:https://www.cre.fr/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-01date-limite-ouverture-mon-master@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Date limite : Ouverture Mon Master
+DESCRIPTION:Publication de l'offre de formation disponible en septembre 20
+ 27 et création du dossier candidat\nhttps://www.service-public.gouv.fr/p
+ articuliers/actualites/A17987?xtor=RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-08date-limite-depot-candidatures-mon-master@lecheancier.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Date limite : Depot candidatures Mon Master
+DESCRIPTION:Dépôt des candidatures pour les formations de master\nhttps:
+ //www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-11date-limite-dernier-jour-pour-formuler-ses-v-ux@lecheancier.
+ fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Date limite : Dernier jour pour formuler ses vœux
+DESCRIPTION:Les candidats doivent formuler leurs vœux de formation\nhttps
+ ://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-01date-limite-d-but-de-la-phase-principale-d-admissi@lecheanci
+ er.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Date limite : Début de la phase principale d'admission
+DESCRIPTION:Les étudiants commencent à recevoir les réponses des format
+ ions\nhttps://www.service-public.gouv.fr/particuliers/actualites/A17923?x
+ tor=RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-03date-limite-phase-principale-admission-mon-master@lecheancie
+ r.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:Date limite : Phase principale admission Mon Master
+DESCRIPTION:Phase principale d'admission pour les formations de master\nht
+ tps://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-
+ 111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-17date-limite-phase-complementaire-admission-mon-mas@lecheanci
+ er.fr
+DTSTAMP:20261219T113122Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:Date limite : Phase complementaire admission Mon Master
+DESCRIPTION:Phase complémentaire d'admission pour les formations de maste
+ r\nhttps://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor
+ =RSS-111
+URL:https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor
+ =RSS-111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-10-15date-limite-payer-la-taxe-fonci-re@lecheancier.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Date limite : Payer la taxe foncière
@@ -635,7 +898,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-15date-limite-taxe-d-habitation-sur-les-r-sidences-s@lecheanci
  er.fr
-DTSTAMP:20261219T112917Z
+DTSTAMP:20261219T113122Z
 DTSTART;VALUE=DATE:20271215
 DTEND;VALUE=DATE:20271216
 SUMMARY:Date limite : Taxe d'habitation sur les résidences secondaires

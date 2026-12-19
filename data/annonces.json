@@ -1,7 +1,218 @@
 {
-  "pages": {},
-  "jo_vus": [],
+  "pages": {
+    "https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111": {
+      "empreinte": "0c3c493b02acb1c3",
+      "vu_le": "2026-12-19",
+      "titre": "Parcoursup 2027 : ouverture de la carte des formations"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-111": {
+      "empreinte": "16cd01bab21aab98",
+      "vu_le": "2026-12-19",
+      "titre": "Mon Master 2027 : découvrez le calendrier des candidatures et des admissions"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A19193?xtor=RSS-111": {
+      "empreinte": "d3ba8c6e01fcd1d3",
+      "vu_le": "2026-12-19",
+      "titre": "Un garagiste est-il responsable de la défaillance d’une pièce défectueuse ?"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A17952?xtor=RSS-111": {
+      "empreinte": "fe6d78537ec9a30e",
+      "vu_le": "2026-12-19",
+      "titre": "Quelles sont les dates des soldes d'hiver 2027 ?"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A19183?xtor=RSS-111": {
+      "empreinte": "8029286451f4f4df",
+      "vu_le": "2026-12-19",
+      "titre": "Dossier médical partagé : quelles nouveautés depuis le 11 décembre 2026 ?"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A19191?xtor=RSS-111": {
+      "empreinte": "8d36a0de9ff80633",
+      "vu_le": "2026-12-19",
+      "titre": "Pensions alimentaires : la réglementation sur le remboursement des impayés évolue"
+    }
+  },
+  "jo_vus": [
+    "JORFTEXT000055295782",
+    "JORFTEXT000055296380",
+    "JORFTEXT000055279250",
+    "JORFTEXT000055279332",
+    "JORFTEXT000055279789",
+    "JORFTEXT000055272703",
+    "JORFTEXT000055260205",
+    "JORFTEXT000055260196",
+    "JORFTEXT000055241367",
+    "JORFTEXT000055241327",
+    "JORFTEXT000055241401",
+    "JORFTEXT000055240167",
+    "JORFTEXT000055240400",
+    "JORFTEXT000055233466",
+    "JORFTEXT000055222730",
+    "JORFTEXT000055222475",
+    "JORFTEXT000055222414",
+    "JORFTEXT000055222430",
+    "JORFTEXT000055202117",
+    "JORFTEXT000055195536",
+    "JORFTEXT000055194343",
+    "JORFTEXT000055194799",
+    "JORFTEXT000055181774",
+    "JORFTEXT000055182113",
+    "JORFTEXT000055167888",
+    "JORFTEXT000055160117"
+  ],
   "evenements": [
+    {
+      "iso": "2026-11-26",
+      "titre": "Autorisation d'achat d'électricité",
+      "texte": "Autorisation d'achat d'électricité pour revente à la société HELLO WATT",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222430",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "705be3562273"
+    },
+    {
+      "iso": "2026-12-03",
+      "titre": "Budget 2026 modifié",
+      "texte": "Modification du budget 2026",
+      "statut": "acte",
+      "themes": [
+        "budget"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055181774",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "9df2c205bd07"
+    },
+    {
+      "iso": "2026-12-08",
+      "titre": "Décret sur le recouvrement des pensions alimentaires",
+      "texte": "Publication du décret n° 2026-1144 relatif au recouvrement des pensions alimentaires",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "familles"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19191?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "5ba95e2e63b6"
+    },
+    {
+      "iso": "2026-12-10",
+      "titre": "Autorisation d'achat d'électricité pour revente",
+      "texte": "La société OBORNES est autorisée à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222475",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "4b72e2039021"
+    },
+    {
+      "iso": "2026-12-11",
+      "titre": "Autorisation d'achat d'électricité pour revente",
+      "texte": "La société elmy est autorisée à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055233466",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "df55b440f39b"
+    },
+    {
+      "iso": "2026-12-11",
+      "titre": "Nouveautés DMP",
+      "texte": "Nouveaux règles pour l'accès des médecins du travail et la confidentialité des informations médicales",
+      "statut": "acte",
+      "themes": [
+        "sante"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19183?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "9d2651535a0d"
+    },
+    {
+      "iso": "2026-12-11",
+      "titre": "Recouvrement des impayés de pension alimentaire",
+      "texte": "L'Aripa peut recouvrer jusqu'à 5 ans d'impayés précédant la mise en place d'une procédure de recouvrement",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "familles"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19191?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "d7f2f62b3932"
+    },
+    {
+      "iso": "2026-12-11",
+      "titre": "Recouvrement des pensions alimentaires",
+      "texte": "Le décret allonge l'échéancier de règlement des sommes dues au titre des pensions alimentaires impayées",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222730",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "fab35e09efe3"
+    },
+    {
+      "iso": "2026-12-14",
+      "titre": "Aide exceptionnelle de fin d'année pour les bénéficiaires du RSA à Mayotte",
+      "texte": "Les bénéficiaires du revenu de solidarité active (RSA) et d'autres allocations à Mayotte bénéficient d'une aide exceptionnelle de fin d'année",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241367",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "cc8b1c348820"
+    },
     {
       "iso": "2026-12-15",
       "titre": "Taxe d'habitation sur les résidences secondaires",
@@ -18,6 +229,23 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "681c0fb6b050"
+    },
+    {
+      "iso": "2026-12-17",
+      "titre": "Ouverture Parcoursup 2027",
+      "texte": "Les lycéens et étudiants peuvent découvrir les formations disponibles",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "e2741f325f79"
     },
     {
       "iso": "2026-12-28",
@@ -110,6 +338,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Extension expérimentation territoires zéro chômeur",
+      "texte": "Les personnes privées durablement d'emploi bénéficient d'une solution de retour à l'emploi",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055167888",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "7e688ec3056e"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Malus auto plus sévère",
       "texte": "Le seuil du malus CO2 descend à 103 g/km. Le malus au poids ne change pas.",
       "statut": "acte",
@@ -124,6 +369,23 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "28f7abea6df3"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouveaux prix de tabacs",
+      "texte": "Nouveaux prix de vente des tabacs manufacturés en France",
+      "statut": "acte",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055182113",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "e010069d5476"
     },
     {
       "iso": "2027-01-01",
@@ -144,6 +406,74 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Revenu de solidarité active",
+      "texte": "Prise en compte de la part patronale finançant les garanties complémentaires de prévoyance pour le revenu de solidarité active",
+      "statut": "acte",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055194799",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "eb0e75336651"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "SMIC à Mayotte : 10,03 €",
+      "texte": "Le salaire minimum de croissance à Mayotte passe à 10,03 euros brut horaire",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "salaries"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279332",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "232e381f63e2"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Salaire minimum des journalistes",
+      "texte": "Augmentation du salaire minimum des journalistes professionnels",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "salaries"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055202117",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "d026965d9a36"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Suspension de la mise sur le marché des denrées contenant l'additif E 171",
+      "texte": "Les denrées alimentaires contenant l'additif E 171 (dioxyde de titane - TiO2) sont suspendues",
+      "statut": "acte",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279789",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "b7f74881b15e"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Timbre : <span class=\"up\">1,67 €</span> la lettre verte",
       "texte": "Contre 1,52 €. La lettre recommandée passe de 6,11 € à 6,47 €.",
       "statut": "acte",
@@ -158,6 +488,23 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "87b57da3b515"
+    },
+    {
+      "iso": "2027-01-18",
+      "titre": "Ouverture inscriptions Parcoursup",
+      "texte": "Les candidats peuvent créer leur dossier et s'inscrire",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "587d3d77d134"
     },
     {
       "iso": "2027-01-31",
@@ -212,6 +559,23 @@
     },
     {
       "iso": "2027-02-01",
+      "titre": "Ouverture Mon Master",
+      "texte": "Publication de l'offre de formation disponible en septembre 2027 et création du dossier candidat",
+      "statut": "annonce",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "a4bdd1d31cb1"
+    },
+    {
+      "iso": "2027-02-01",
       "titre": "Plafond du Livret A relevé",
       "texte": "De 22 950 € à 25 000 ou 30 000 €, montant fixé en janvier.",
       "statut": "annonce",
@@ -226,6 +590,91 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "8620b1afa53f"
+    },
+    {
+      "iso": "2027-02-08",
+      "titre": "Depot candidatures Mon Master",
+      "texte": "Dépôt des candidatures pour les formations de master",
+      "statut": "annonce",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "7ba2fcb3cd2c"
+    },
+    {
+      "iso": "2027-03-11",
+      "titre": "Dernier jour pour formuler ses vœux",
+      "texte": "Les candidats doivent formuler leurs vœux de formation",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "84b60e7e6974"
+    },
+    {
+      "iso": "2027-06-01",
+      "titre": "Début de la phase principale d'admission",
+      "texte": "Les étudiants commencent à recevoir les réponses des formations",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17923?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "ad7546a4d311"
+    },
+    {
+      "iso": "2027-06-03",
+      "titre": "Phase principale admission Mon Master",
+      "texte": "Phase principale d'admission pour les formations de master",
+      "statut": "annonce",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "03792c5bc373"
+    },
+    {
+      "iso": "2027-06-17",
+      "titre": "Phase complementaire admission Mon Master",
+      "texte": "Phase complémentaire d'admission pour les formations de master",
+      "statut": "annonce",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17987?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-19",
+      "id": "ab1672b11d3b"
     }
   ]
 }
