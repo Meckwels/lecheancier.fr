@@ -44,6 +44,26 @@
       "empreinte": "8e774b0b736ecf59",
       "vu_le": "2026-12-19",
       "titre": "Prime de Noël 2026 : quel montant et quelle date de versement ?"
+    },
+    "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026": {
+      "empreinte": "93970f184e50fc86",
+      "vu_le": "2026-12-26",
+      "titre": "Ce qui change en décembre 2026 (info.gouv.fr)"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A15053?xtor=RSS-111": {
+      "empreinte": "5ba9902e10977d04",
+      "vu_le": "2026-12-26",
+      "titre": "Élection présidentielle de 2027 : les nouvelles dates annoncées"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A19184?xtor=RSS-111": {
+      "empreinte": "d40359154ec3bb14",
+      "vu_le": "2026-12-26",
+      "titre": "Une date limite est instaurée pour le dépôt des demandes de procuration"
+    },
+    "https://www.service-public.gouv.fr/particuliers/actualites/A19194?xtor=RSS-111": {
+      "empreinte": "fe9971c8477121ac",
+      "vu_le": "2026-12-26",
+      "titre": "Une plateforme pour constater les conséquences du changement climatique au sein de votre territoire"
     }
   },
   "jo_vus": [
@@ -77,9 +97,55 @@
     "JORFTEXT000055297955",
     "JORFTEXT000055297781",
     "JORFTEXT000055297785",
-    "JORFTEXT000055297312"
+    "JORFTEXT000055297312",
+    "JORFTEXT000055346010",
+    "JORFTEXT000055346570",
+    "JORFTEXT000055345893",
+    "JORFTEXT000055332798",
+    "JORFTEXT000055332794",
+    "JORFTEXT000055332764",
+    "JORFTEXT000055332761",
+    "JORFTEXT000055332485",
+    "JORFTEXT000055332461",
+    "JORFTEXT000055333168",
+    "JORFTEXT000055333493",
+    "JORFTEXT000055333257"
   ],
   "evenements": [
+    {
+      "iso": "2026-12-01",
+      "titre": "Prix du gaz en hausse de 5,8 %",
+      "texte": "Le prix repère du gaz naturel augmente de 5,8 % pour les consommateurs concernés",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "f2dceb31a178"
+    },
+    {
+      "iso": "2026-12-01",
+      "titre": "Smic revalorisé de 1,6 %",
+      "texte": "Le Smic augmente de 1,6 % pour les salariés à temps plein",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "salaries"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "8721161f0dc2"
+    },
     {
       "iso": "2026-12-10",
       "titre": "Recouvrement des pensions alimentaires",
@@ -132,6 +198,40 @@
       "id": "d7f2f62b3932"
     },
     {
+      "iso": "2026-12-13",
+      "titre": "Restrictions pour les vélos dans les trains",
+      "texte": "Nouveaux règles pour le transport des vélos dans les TGV INOUI et Intercités",
+      "statut": "acte",
+      "themes": [
+        "transport"
+      ],
+      "profils": [
+        "automobilistes"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "51ad9eac1277"
+    },
+    {
+      "iso": "2026-12-15",
+      "titre": "Lancement portail impacts climat",
+      "texte": "Un portail national des impacts du changement climatique est lancé",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19194?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "3dc0f082b2b2"
+    },
+    {
       "iso": "2026-12-15",
       "titre": "Taxe d'habitation sur les résidences secondaires",
       "texte": "Date limite de paiement pour les avis concernés.",
@@ -150,22 +250,20 @@
     },
     {
       "iso": "2026-12-15",
-      "titre": "Versement prime de Noël",
-      "texte": "La prime de Noël est versée à partir du 15 décembre aux bénéficiaires de minima sociaux",
+      "titre": "Versement de la prime de Noël",
+      "texte": "Versement de la prime de Noël pour les bénéficiaires de minima sociaux",
       "statut": "acte",
       "themes": [
         "aides"
       ],
       "profils": [
-        "tous",
-        "familles",
-        "retraites"
+        "tous"
       ],
       "type": "changement",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A14502?xtor=RSS-111",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
       "origine": "ia",
       "ajoute_le": "2026-12-19",
-      "id": "7820692c5872"
+      "id": "cd35fe756c57"
     },
     {
       "iso": "2026-12-17",
@@ -183,6 +281,40 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "e2741f325f79"
+    },
+    {
+      "iso": "2026-12-20",
+      "titre": "Paiement en ligne de la taxe d'habitation",
+      "texte": "Date limite de paiement en ligne pour la taxe d'habitation sur les résidences secondaires",
+      "statut": "acte",
+      "themes": [
+        "impots"
+      ],
+      "profils": [
+        "proprietaires"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "e87e63245661"
+    },
+    {
+      "iso": "2026-12-28",
+      "titre": "Début des prélèvements bancaires",
+      "texte": "Début des prélèvements bancaires pour les paiements de la taxe d'habitation",
+      "statut": "acte",
+      "themes": [
+        "impots"
+      ],
+      "profils": [
+        "proprietaires"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "807dc7163e61"
     },
     {
       "iso": "2026-12-28",
@@ -378,6 +510,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Nouveaux taux de l'intérêt légal",
+      "texte": "Nouveaux taux de l'intérêt légal applicables au cours du premier semestre 2027",
+      "statut": "acte",
+      "themes": [
+        "epargne"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333257",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "bad40ab8935d"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Plafond annuel Sécurité sociale",
       "texte": "Nouveau plafond annuel de la Sécurité sociale",
       "statut": "annonce",
@@ -413,6 +562,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Revalorisation des plafonds de ressources et de réduction de loyer de solidarité",
+      "texte": "Les plafonds de ressources et les montants de réduction de loyer de solidarité sont revalorisés",
+      "statut": "acte",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "logement"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055346570",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "c0069cd3a7bb"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Revenu de solidarité active et prime d'activité",
       "texte": "Les allocataires du revenu de solidarité active et de la prime d'activité voient les modalités de prise en compte de la part patronale finançant les garanties complémentaires de prévoyance modifiées",
       "statut": "acte",
@@ -428,6 +594,23 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "ff5b839581d0"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Révision du barème des saisies et cessions des rémunérations",
+      "texte": "Révision du barème des saisies et cessions des rémunérations pour les justiciables",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333168",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "5f21e681432f"
     },
     {
       "iso": "2027-01-01",
@@ -481,6 +664,23 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "71e3e22f9fb8"
+    },
+    {
+      "iso": "2027-01-06",
+      "titre": "Début des soldes d'hiver",
+      "texte": "Les soldes d'hiver commencent",
+      "statut": "annonce",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19184?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "b2f813ca1df4"
     },
     {
       "iso": "2027-01-08",
@@ -651,6 +851,57 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "84b60e7e6974"
+    },
+    {
+      "iso": "2027-04-01",
+      "titre": "Date limite pour les procurations de vote",
+      "texte": "Une date limite est instaurée pour le dépôt des demandes de procuration de vote, au plus tard le vendredi précédant chaque tour du scrutin, à minuit",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19184?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "66726c2947b8"
+    },
+    {
+      "iso": "2027-04-09",
+      "titre": "Procurations pour le 1er tour de l'élection présidentielle",
+      "texte": "Dernier délai pour établir une procuration pour le 1er tour de l'élection présidentielle",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19184?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "9a36c2938fed"
+    },
+    {
+      "iso": "2027-04-23",
+      "titre": "Procurations pour le 2nd tour de l'élection présidentielle",
+      "texte": "Dernier délai pour établir une procuration pour le 2nd tour de l'élection présidentielle",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19184?xtor=RSS-111",
+      "origine": "ia",
+      "ajoute_le": "2026-12-26",
+      "id": "0b70df1b286e"
     },
     {
       "iso": "2027-06-01",
