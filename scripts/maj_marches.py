@@ -263,7 +263,8 @@ def appliquer_livret(ind: dict, auj: dt.date) -> bool:
 
 
 # ---------- Timbre ----------
-LAPOSTE = ["https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres-{a1}",
+LAPOSTE = ["https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres-2023",  # adresse historique, tableau des deux années
+           "https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres-{a1}",
            "https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres-{a0}",
            "https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres",
            "https://www.laposte.fr/tarif-lettre-verte"]

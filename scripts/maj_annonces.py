@@ -21,6 +21,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import unicodedata
 import xml.etree.ElementTree as ET
 
@@ -94,12 +95,20 @@ def texte_html(contenu: str) -> str:
     return re.sub(r"\n\s*\n+", "\n", t).strip()
 
 
+_DERNIER_NAVIGATEUR = 0.0
+
+
 def lire_par_cloudflare(url: str) -> str | None:
     """Certains sites (info.gouv.fr) refusent les serveurs de GitHub : la page est alors ouverte
     par un navigateur de Cloudflare (Browser Run, inclus dans l'offre gratuite) avec le même jeton que l'IA."""
     compte, jeton = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip(), os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
     if not (compte and jeton):
         return None
+    global _DERNIER_NAVIGATEUR
+    attente = 11 - (time.time() - _DERNIER_NAVIGATEUR)  # offre gratuite : une page toutes les 10 secondes environ
+    if attente > 0:
+        time.sleep(attente)
+    _DERNIER_NAVIGATEUR = time.time()
     for chemin in ("browser-rendering", "browser-run"):
         try:
             r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{compte}/{chemin}/content",
