@@ -147,25 +147,49 @@
     "id": "JORFTEXT000055333250",
     "titre": "Arrêté du 10 décembre 2026 fixant le prix du quota carbone utilisé dans le calcul de l'aide accordée au titre de 2026 aux entreprises exposées à un risque significatif de fuite de carbone en raison des coûts du système d'échange de quotas d'émission de gaz à effet de serre répercutés sur les prix de l'électricité, ainsi que le coefficient de l'électricité décarbonée dans la production nationale en 2025",
     "date": "2026-12-24",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333250"
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333250",
+    "resume": {
+      "quoi": "Prix quota carbone fixé",
+      "qui": "Entreprises exposées",
+      "quand": "2026",
+      "origine": "ia"
+    }
   },
   {
     "id": "JORFTEXT000055319513",
     "titre": "Arrêté du 18 décembre 2026 modifiant le contenu de la liste des clients établie par les distributeurs de gazole agricole et le taux de franchise applicable en présence d'un déficit de gazole non routier dans les stocks",
     "date": "2026-12-23",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055319513"
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055319513",
+    "resume": {
+      "quoi": "Modification de la liste des clients de gazole agricole",
+      "qui": "Distributeurs de gazole agricole",
+      "quand": "19 décembre 2026 et 1er janvier 2028",
+      "origine": "ia"
+    }
   },
   {
     "id": "JORFTEXT000055319744",
     "titre": "Arrêté du 14 décembre 2026 portant modification de l'arrêté du 17 novembre 2026 relatif à l'affectation, en vue de l'accomplissement d'un parcours de consolidation des compétences, de praticiens associés candidats à la profession de médecin dans la spécialité « chirurgie orthopédique et traumatologique » en application des dispositions du B du IV de l'article 83 de la loi n° 2006-1640 du 21 décembre 2006 de financement de la sécurité sociale pour 2007 modifiée",
     "date": "2026-12-23",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055319744"
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055319744",
+    "resume": {
+      "quoi": "Modification d'affectation de M. MOHAMED",
+      "qui": "M. MOHAMED (Tahar)",
+      "quand": "Non précisé",
+      "origine": "ia"
+    }
   },
   {
     "id": "JORFTEXT000055309218",
     "titre": "Arrêté du 20 octobre 2026 portant création du titre professionnel de technicien en réparation et revalorisation de batteries électriques",
     "date": "2026-12-22",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055309218"
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055309218",
+    "resume": {
+      "quoi": "Création d'un titre professionnel",
+      "qui": "Techniciens en batteries",
+      "quand": "20 octobre 2026",
+      "origine": "ia"
+    }
   },
   {
     "id": "JORFTEXT000055297863",

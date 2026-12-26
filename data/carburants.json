@@ -1,29 +1,29 @@
 {
-  "maj": "2026-12-26T13:56+00:00",
+  "maj": "2026-12-26T13:59+00:00",
   "national": {
     "gazole": {
       "prix": 1.938,
-      "stations": 7922
+      "stations": 7921
     },
     "sp95": {
       "prix": 1.948,
-      "stations": 1634
+      "stations": 1632
     },
     "e10": {
       "prix": 1.896,
-      "stations": 6470
+      "stations": 6469
     },
     "sp98": {
       "prix": 1.996,
-      "stations": 6069
+      "stations": 6068
     },
     "e85": {
-      "prix": 0.885,
-      "stations": 2305
+      "prix": 0.886,
+      "stations": 2304
     },
     "gplc": {
       "prix": 1.088,
-      "stations": 693
+      "stations": 692
     }
   },
   "regions": {
@@ -49,7 +49,7 @@
       "e10": 1.845,
       "sp98": 1.947,
       "e85": 0.861,
-      "gplc": 1.035
+      "gplc": 1.032
     },
     "Centre-Val de Loire": {
       "gazole": 1.934,
@@ -66,7 +66,7 @@
     },
     "Grand Est": {
       "gazole": 1.952,
-      "sp95": 1.946,
+      "sp95": 1.947,
       "e10": 1.891,
       "sp98": 1.991,
       "e85": 0.895,
@@ -262,7 +262,7 @@
       "sp95": 1.948,
       "e10": 1.896,
       "sp98": 1.996,
-      "e85": 0.885,
+      "e85": 0.886,
       "gplc": 1.088
     }
   ]
