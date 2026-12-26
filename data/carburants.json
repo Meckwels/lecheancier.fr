@@ -1,34 +1,34 @@
 {
-  "maj": "2026-12-26T14:27+00:00",
+  "maj": "2026-12-26T14:40+00:00",
   "national": {
     "gazole": {
       "prix": 1.938,
-      "stations": 7909
+      "stations": 7921
     },
     "sp95": {
       "prix": 1.948,
-      "stations": 1632
+      "stations": 1631
     },
     "e10": {
       "prix": 1.896,
-      "stations": 6460
+      "stations": 6456
     },
     "sp98": {
       "prix": 1.996,
-      "stations": 6068
+      "stations": 6052
     },
     "e85": {
       "prix": 0.886,
-      "stations": 2304
+      "stations": 2303
     },
     "gplc": {
       "prix": 1.088,
-      "stations": 689
+      "stations": 692
     }
   },
   "regions": {
     "Auvergne-Rhône-Alpes": {
-      "gazole": 1.949,
+      "gazole": 1.95,
       "sp95": 1.979,
       "e10": 1.938,
       "sp98": 2.032,
@@ -81,15 +81,15 @@
       "gplc": 1.107
     },
     "Normandie": {
-      "gazole": 1.925,
-      "sp95": 1.931,
+      "gazole": 1.926,
+      "sp95": 1.932,
       "e10": 1.875,
       "sp98": 1.969,
       "e85": 0.883,
       "gplc": 1.067
     },
     "Nouvelle-Aquitaine": {
-      "gazole": 1.919,
+      "gazole": 1.92,
       "sp95": 1.925,
       "e10": 1.866,
       "sp98": 1.977,
@@ -108,12 +108,12 @@
       "gazole": 1.898,
       "sp95": 1.923,
       "e10": 1.855,
-      "sp98": 1.964,
+      "sp98": 1.963,
       "e85": 0.834,
       "gplc": 1.062
     },
     "Provence-Alpes-Côte d'Azur": {
-      "gazole": 1.948,
+      "gazole": 1.949,
       "sp95": 1.972,
       "e10": 1.924,
       "sp98": 2.02,
