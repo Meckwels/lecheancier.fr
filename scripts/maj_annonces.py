@@ -17,6 +17,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -36,6 +37,7 @@ RSS_SP = ["https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-pa
           "https://www.service-public.fr/abonnements/rss/actu-actualites-particuliers.rss"]
 MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre",
         "octobre", "novembre", "decembre"]
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 THEMES = ["travail", "energie", "retraite", "impots", "sante", "transport", "epargne", "aides",
           "consommation", "logement", "budget"]
 PROFILS = ["tous", "salaries", "retraites", "automobilistes", "familles", "epargnants", "logement", "proprietaires"]
@@ -92,12 +94,51 @@ def texte_html(contenu: str) -> str:
     return re.sub(r"\n\s*\n+", "\n", t).strip()
 
 
+def lire_par_cloudflare(url: str) -> str | None:
+    """Certains sites (info.gouv.fr) refusent les serveurs de GitHub : la page est alors ouverte
+    par un navigateur de Cloudflare (Browser Run, inclus dans l'offre gratuite) avec le même jeton que l'IA."""
+    compte, jeton = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip(), os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if not (compte and jeton):
+        return None
+    for chemin in ("browser-rendering", "browser-run"):
+        try:
+            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{compte}/{chemin}/content",
+                              headers={"Authorization": f"Bearer {jeton}", "Content-Type": "application/json"},
+                              json={"url": url, "rejectResourceTypes": ["image", "font", "media", "stylesheet"],
+                                    "gotoOptions": {"waitUntil": "domcontentloaded", "timeout": 30000}},
+                              timeout=90)
+        except requests.RequestException as e:
+            print(f"  Cloudflare ({chemin}) : {e.__class__.__name__}")
+            continue
+        if r.status_code == 404 and chemin == "browser-rendering":
+            continue
+        try:
+            j = r.json()
+        except ValueError:
+            j = {}
+        if r.status_code == 200 and j.get("success") and isinstance(j.get("result"), str):
+            print(f"  {url} : lue par le navigateur de Cloudflare")
+            return j["result"]
+        print(f"  Cloudflare ({chemin}) HTTP {r.status_code} : {r.text[:200]}")
+        break
+    return None
+
+
 def lire(url: str) -> str | None:
     try:
         r = requests.get(url, headers=UA, timeout=60)
     except requests.RequestException as e:
         print(f"  {url} : illisible ({e.__class__.__name__})")
         return None
+    if r.status_code == 403:
+        contenu = lire_par_cloudflare(url)
+        if not contenu:
+            return None
+        texte = texte_html(contenu)
+        if re.search(r"page (introuvable|non trouv)|erreur 404|n'existe pas", norm(texte[:2000])):
+            print(f"  {url} : page inexistante")
+            return None
+        return texte
     if r.status_code != 200:
         print(f"  {url} : HTTP {r.status_code}")
         return None
@@ -127,11 +168,10 @@ def pages_service_public() -> list[tuple[str, str]]:
 
 def pages_info_gouv(auj: dt.date) -> list[tuple[str, str]]:
     pages = []
-    for k in range(3):
+    for k in range(2):  # mois en cours et mois suivant (adresse utilisée par info.gouv.fr)
         a, m = auj.year + (auj.month - 1 + k) // 12, (auj.month - 1 + k) % 12 + 1
         mois = MOIS[m - 1]
-        for slug in (f"ce-qui-change-en-{mois}-{a}", f"ce-qui-change-au-1er-{mois}-{a}", f"ce-qui-change-le-1er-{mois}-{a}"):
-            pages.append((f"Ce qui change ({mois} {a})", f"https://www.info.gouv.fr/actualite/{slug}"))
+        pages.append((f"Ce qui change en {MOIS_FR[m - 1]} {a} (info.gouv.fr)", f"https://www.info.gouv.fr/actualite/ce-qui-change-en-{mois}-{a}"))
     return pages
 
 
