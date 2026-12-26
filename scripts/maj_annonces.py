@@ -214,7 +214,7 @@ def valider(ev: dict, source: str, url: str, origine: str, auj: dt.date) -> dict
 
 
 # Sujets écartés d'office, quoi qu'en dise l'IA (trop ciblés pour un site grand public)
-HORS_SUJET = ("mayotte", "guadeloupe", "martinique", "guyane", "la reunion", "polynesie", "caledonie", "saint-pierre",
+HORS_SUJET = ("outre-mer", "outre mer", "mayotte", "guadeloupe", "martinique", "guyane", "la reunion", "polynesie", "caledonie", "saint-pierre",
               "wallis", "journaliste", "autorisation d'achat", "autorisation de", "achat d'electricite", "code ape",
               "employeur", "fonds de garantie", "cadmium", "engrais", "fin de gestion", "budget 2026", "budget de l'etat",
               "expérimentation".encode("ascii", "ignore").decode(), "experimentation", "zero chomeur", "additif")
