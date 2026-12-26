@@ -101,6 +101,12 @@ def evenements_indicateurs(ind: dict, debut: dt.date, fin: dt.date, auj: dt.date
             out.append(ev(d1, "acte", f"Électricité : Tarif Bleu {hausse(pct(v0, v1), v1 > v0)}",
                           f"Le kWh en option Base passe de {fr(v0, 4)} € à {fr(v1, 4)} € (6 kVA, tarif réglementé d'EDF).",
                           ["energie"], ["tous", "logement"], "electricite"))
+    p = points("timbre")
+    for (d0, v0), (d1, v1) in zip(p, p[1:]):
+        if debut <= d1 <= fin and abs(v1 - v0) > 1e-9:
+            out.append(ev(d1, "acte", f"Timbre : {hausse(fr(v1) + ' €', v1 > v0)} la lettre verte",
+                          f"Le prix de la Lettre verte de 20 g passe de {fr(v0)} € à {fr(v1)} € ({pct(v0, v1)}), selon la grille de La Poste.",
+                          ["consommation"], ["tous"], "timbre"))
     p = points("livret_a")
     for (d0, v0), (d1, v1) in zip(p, p[1:]):
         if debut <= d1 <= fin and abs(v1 - v0) > 1e-9:
@@ -225,7 +231,7 @@ def composer(auj: dt.date, ind: dict, budgets: dict, annonces: dict) -> tuple[li
     for e in externes:
         e.setdefault("date", date_courte(dt.date.fromisoformat(e["iso"])))
     # Un indicateur officiel ou un résultat de calcul l'emporte sur une annonce ; une annonce précise l'emporte sur une règle générale
-    fiables = [e for e in auto if e["statut"] == "acte" and e["cle"] in ("smic", "gaz", "electricite", "livret_a")]
+    fiables = [e for e in auto if e["statut"] == "acte" and e["cle"] in ("smic", "gaz", "electricite", "livret_a", "timbre")]
     externes = [e for e in externes if not any(proche(e, f) for f in fiables)]
     auto = [e for e in auto if e in fiables or not any(proche(e, x) for x in externes)]
     tous = sorted(auto + externes, key=lambda e: (e["iso"], 0 if e["statut"] == "acte" else 1))

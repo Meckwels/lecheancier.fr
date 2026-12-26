@@ -655,7 +655,8 @@ def main() -> None:
     if nat.get("gazole"):
         kpis.append(kpi(f'{nombre(nat["gazole"]["prix"], 3)} €', "le litre de gazole, moyenne nationale du jour", "mis à jour chaque jour", True))
     elif "timbre" in ind:
-        s = ind["timbre"]; kpis.append(kpi(f'{nombre(s["valeur"])} €', "la lettre verte au 1er janvier, contre 1,52 €", s.get("variation", ""), False))
+        s = ind["timbre"]; prec = sorted(s.get("historique", []))[-2:-1]
+        kpis.append(kpi(f'{nombre(s["valeur"])} €', f'la lettre verte au {date_fr(s["depuis"], False)}' + (f', contre {nombre(prec[0][1])} €' if prec else ""), s.get("variation", ""), False))
     if "livret_a" in ind:
         s = ind["livret_a"]; est = s.get("estimation") or {}; rev = prochaine_revision(AUJ)
         badge = ("hausse attendue" if est["taux"] > s["valeur"] else "baisse attendue" if est["taux"] < s["valeur"] else "stabilité attendue") if est else f"révision le {date_fr(rev.isoformat(), False)}"

@@ -1,6 +1,8 @@
 """Électricité et Livret A, depuis des données publiques officielles, sans IA.
 
 - Tarif Bleu d'EDF (option Base, 6 kVA) : historique publié par la CRE sur data.gouv.fr.
+- Timbre (Lettre verte 20 g) : grille officielle de La Poste (laposte.fr), y compris les tarifs
+  annoncés pour le 1er janvier suivant.
 - Livret A : estimation du prochain taux avec la formule réglementaire
   (moyenne semestrielle de l'inflation hors tabac de l'Insee et de l'€STR de la BCE,
   arrondie au dixième, plancher 0,5 %). Le taux officiel reste lu au Journal officiel
@@ -8,6 +10,7 @@
 Sortie : data/indicateurs.json.
 """
 import csv
+import html
 import datetime as dt
 import io
 import json
@@ -259,10 +262,100 @@ def appliquer_livret(ind: dict, auj: dt.date) -> bool:
     return True
 
 
+# ---------- Timbre ----------
+LAPOSTE = ["https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres-{a1}",
+           "https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres-{a0}",
+           "https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres",
+           "https://www.laposte.fr/tarif-lettre-verte"]
+
+
+def page_laposte(url: str) -> str | None:
+    try:
+        r = requests.get(url, headers={**UA, "User-Agent": "Mozilla/5.0 (compatible; lecheancier.fr)"}, timeout=60)
+        if r.status_code == 200:
+            return r.text
+        print(f"  La Poste {url.rsplit('/', 1)[-1]} : HTTP {r.status_code}")
+        if r.status_code in (403, 429):
+            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+            from maj_annonces import lire_par_cloudflare  # navigateur de Cloudflare si GitHub est refusé
+            return lire_par_cloudflare(url)
+    except requests.RequestException as e:
+        print(f"  La Poste : {e.__class__.__name__}")
+    return None
+
+
+def tarifs_lettre_verte(html_: str) -> dict:
+    """{année: prix de la Lettre verte 20 g} lus dans les tableaux « Tarifs Lettre verte AAAA »."""
+    out = {}
+    for table in re.findall(r"(?is)<table.*?</table>", html_):
+        lignes = []
+        for tr in re.findall(r"(?is)<tr.*?</tr>", table):
+            cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).replace("\xa0", " ").strip()
+                     for c in re.findall(r"(?is)<t[hd][^>]*>(.*?)</t[hd]>", tr)]
+            if cells:
+                lignes.append(cells)
+        if len(lignes) < 2:
+            continue
+        entetes = lignes[0][1:]
+        annees = []
+        for h in entetes:
+            m = re.search(r"lettre verte (\d{4})", h, re.I)
+            if not m or re.search(r"suivi|imprim|en ligne|international", h, re.I):
+                annees = []
+                break
+            annees.append(int(m.group(1)))
+        if not annees:
+            continue
+        for l in lignes[1:]:
+            if re.match(r"20\s*g", l[0], re.I):
+                for a, c in zip(annees, l[1:]):
+                    m = re.search(r"(\d+,\d{2})\s*€", c)
+                    if m:
+                        out[a] = float(m.group(1).replace(",", "."))
+    return out
+
+
+def appliquer_timbre(ind: dict, auj: dt.date) -> bool:
+    if "timbre" not in ind:
+        return False
+    tarifs = {}
+    for modele in LAPOSTE:
+        h = page_laposte(modele.format(a0=auj.year, a1=auj.year + 1))
+        if h:
+            tarifs.update(tarifs_lettre_verte(h))
+        if auj.year + 1 in tarifs or (auj.month < 7 and auj.year in tarifs):
+            break
+    if not tarifs:
+        print("  Timbre : grille de La Poste illisible.")
+        return False
+    print(f"  Timbre : tarifs lus {tarifs}")
+    s = ind["timbre"]
+    avant = json.dumps(s, sort_keys=True)
+    hist = {d: v for d, v in s.get("historique", [])}
+    for a, v in tarifs.items():
+        if 0.5 < v < 5:
+            hist[f"{a}-01-01"] = v
+    pts = sorted(hist.items())
+    # Valeur affichée : le dernier tarif en vigueur ou annoncé pour le prochain 1er janvier
+    d, v = pts[-1]
+    if v != s.get("valeur") and s.get("valeur") and abs(v - s["valeur"]) / s["valeur"] > 0.4:
+        print("  Timbre : écart trop grand, ignoré.")
+        return False
+    s.update({"valeur": v, "depuis": d, "historique": [list(x) for x in pts[-6:]],
+              "source": "La Poste, grille tarifaire officielle", "url": "https://www.laposte.fr/tarifs-postaux"})
+    if len(pts) >= 2:
+        v0 = pts[-2][1]
+        p = (v - v0) / v0 * 100
+        s["variation"] = f"{'+' if p >= 0 else '−'}{abs(p):.0f} %"
+        s["detail"] = f"Contre {f'{v0:.2f}'.replace('.', ',')} € en {pts[-2][0][:4]}."
+    return json.dumps(s, sort_keys=True) != avant
+
+
 def main() -> int:
     ind = json.loads(FICHIER.read_text("utf-8"))
     avant = json.dumps(ind, ensure_ascii=False, sort_keys=True)
     appliquer_electricite(ind)
+    appliquer_timbre(ind, dt.date.today())
     appliquer_livret(ind, dt.date.today())
     if json.dumps(ind, ensure_ascii=False, sort_keys=True) != avant:
         FICHIER.write_text(json.dumps(ind, ensure_ascii=False, indent=2) + "\n", "utf-8")
