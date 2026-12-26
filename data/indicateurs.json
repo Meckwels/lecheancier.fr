@@ -160,9 +160,9 @@
     "unite": "€",
     "depuis": "2027-01-01",
     "variation": "+10 %",
-    "detail": "Contre 1,52 € en 2026. Lettre recommandée : 6,47 €.",
-    "source": "Service-Public.fr",
-    "url": "https://www.service-public.gouv.fr/",
+    "detail": "Contre 1,52 € en 2026.",
+    "source": "La Poste, grille tarifaire officielle",
+    "url": "https://www.laposte.fr/tarifs-postaux",
     "historique": [
       [
         "2026-01-01",
