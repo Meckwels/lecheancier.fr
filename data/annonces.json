@@ -113,7 +113,12 @@
     "JORFTEXT000055333250",
     "JORFTEXT000055319513",
     "JORFTEXT000055319744",
-    "JORFTEXT000055309218"
+    "JORFTEXT000055309218",
+    "JORFTEXT000055347319",
+    "JORFTEXT000055348118",
+    "JORFTEXT000055347444",
+    "JORFTEXT000055347727",
+    "JORFTEXT000055348085"
   ],
   "evenements": [
     {
@@ -445,6 +450,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Frais de permis de conduire international",
+      "texte": "Augmentation des frais de permis de conduire pour les demandeurs",
+      "statut": "acte",
+      "themes": [
+        "transport"
+      ],
+      "profils": [
+        "automobilistes"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055347319",
+      "origine": "ia",
+      "ajoute_le": "2026-12-27",
+      "id": "e45d83bd8862"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Malus auto plus sévère",
       "texte": "Le seuil du malus CO2 descend à 103 g/km. Le malus au poids ne change pas.",
       "statut": "acte",
@@ -546,6 +568,24 @@
       "origine": "ia",
       "ajoute_le": "2026-12-19",
       "id": "5d0d4be44228"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Plafonds de ressources pour logements sociaux",
+      "texte": "Relèvement des plafonds de ressources annuelles pour l'attribution de logements locatifs sociaux",
+      "statut": "acte",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "familles",
+        "logement"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118",
+      "origine": "ia",
+      "ajoute_le": "2026-12-27",
+      "id": "a9f85343a0bb"
     },
     {
       "iso": "2027-01-01",
