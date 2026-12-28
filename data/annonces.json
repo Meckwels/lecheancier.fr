@@ -46,8 +46,8 @@
       "titre": "Prime de Noël 2026 : quel montant et quelle date de versement ?"
     },
     "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026": {
-      "empreinte": "93970f184e50fc86",
-      "vu_le": "2026-12-26",
+      "empreinte": "b2acaeacf00f323c",
+      "vu_le": "2026-12-28",
       "titre": "Ce qui change en décembre 2026 (info.gouv.fr)"
     },
     "https://www.service-public.gouv.fr/particuliers/actualites/A15053?xtor=RSS-111": {
@@ -64,6 +64,11 @@
       "empreinte": "fe9971c8477121ac",
       "vu_le": "2026-12-26",
       "titre": "Une plateforme pour constater les conséquences du changement climatique au sein de votre territoire"
+    },
+    "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027": {
+      "empreinte": "23e9d91484c1ef3e",
+      "vu_le": "2026-12-28",
+      "titre": "Ce qui change en janvier 2027 (info.gouv.fr)"
     }
   },
   "jo_vus": [
@@ -123,8 +128,8 @@
   "evenements": [
     {
       "iso": "2026-12-01",
-      "titre": "Prix du gaz en hausse de 5,8 %",
-      "texte": "Le prix repère du gaz naturel augmente de 5,8 % pour les consommateurs concernés",
+      "titre": "Prix du gaz en hausse de 5,8%",
+      "texte": "Le prix repère du gaz naturel augmente de 5,8% pour les consommateurs",
       "statut": "acte",
       "themes": [
         "energie"
@@ -136,12 +141,12 @@
       "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
       "origine": "ia",
       "ajoute_le": "2026-12-26",
-      "id": "f2dceb31a178"
+      "id": "cdb9ba2115ea"
     },
     {
       "iso": "2026-12-01",
-      "titre": "Smic revalorisé de 1,6 %",
-      "texte": "Le Smic augmente de 1,6 % pour les salariés à temps plein",
+      "titre": "Smic revalorisé de 1,6%",
+      "texte": "Le Smic augmente de 1,6% pour les salariés à temps plein",
       "statut": "acte",
       "themes": [
         "travail"
@@ -153,7 +158,7 @@
       "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
       "origine": "ia",
       "ajoute_le": "2026-12-26",
-      "id": "8721161f0dc2"
+      "id": "7b724212b488"
     },
     {
       "iso": "2026-12-10",
@@ -209,7 +214,7 @@
     {
       "iso": "2026-12-13",
       "titre": "Restrictions pour les vélos dans les trains",
-      "texte": "Nouveaux règles pour le transport des vélos dans les TGV INOUI et Intercités",
+      "texte": "Nouveaux règles pour le transport des vélos dans les TGV et Intercités",
       "statut": "acte",
       "themes": [
         "transport"
@@ -382,6 +387,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Augmentation du ticket modérateur",
+      "texte": "Le ticket modérateur augmente pour les soins dentaires, les dispositifs médicaux et les médicaments",
+      "statut": "annonce",
+      "themes": [
+        "sante"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "48b2a27790cb"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Carte mobilité inclusion",
       "texte": "Remplacement de la carte d'invalidité par la carte mobilité inclusion",
       "statut": "annonce",
@@ -450,6 +472,41 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Fin des chaudières au gaz dans le neuf",
+      "texte": "Les nouvelles constructions de logements ne pourront plus intégrer d’installation fonctionnant au gaz",
+      "statut": "annonce",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires",
+        "familles"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "dde3e2d6ad29"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Fin du remboursement pour les soins non conventionnés",
+      "texte": "Les actes prescrits par un médecin libéral non conventionné ne sont plus pris en charge",
+      "statut": "annonce",
+      "themes": [
+        "sante"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "e6384d963908"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Frais de permis de conduire international",
       "texte": "Augmentation des frais de permis de conduire pour les demandeurs",
       "statut": "acte",
@@ -484,20 +541,21 @@
     },
     {
       "iso": "2027-01-01",
-      "titre": "Nouveau calcul DPE",
-      "texte": "Changement du calcul du DPE",
+      "titre": "Nouveau calcul du reste à charge de l’APA",
+      "texte": "La participation financière des bénéficiaires de l’allocation personnalisée d’autonomie évolue",
       "statut": "annonce",
       "themes": [
-        "logement"
+        "aides"
       ],
       "profils": [
-        "proprietaires"
+        "retraites",
+        "familles"
       ],
       "type": "changement",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706?xtor=RSS-111",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
       "origine": "ia",
       "ajoute_le": "2026-12-19",
-      "id": "c8d476d1983b"
+      "id": "195f45a3c683"
     },
     {
       "iso": "2027-01-01",
@@ -550,6 +608,23 @@
       "origine": "ia",
       "ajoute_le": "2026-12-26",
       "id": "bad40ab8935d"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouvelles règles pour les loyers impayés",
+      "texte": "La dette du locataire dépasse 450 euros ou 3 mois de défaut de paiement",
+      "statut": "annonce",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "01b1912bc088"
     },
     {
       "iso": "2027-01-01",
@@ -675,6 +750,24 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Thermostats obligatoires",
+      "texte": "Les thermostats programmables deviennent obligatoires pour les nouvelles constructions",
+      "statut": "annonce",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires",
+        "familles"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "6771bf270643"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Timbre : <span class=\"up\">1,67 €</span> la lettre verte",
       "texte": "Contre 1,52 €. La lettre recommandée passe de 6,11 € à 6,47 €.",
       "statut": "acte",
@@ -710,6 +803,24 @@
       "id": "71e3e22f9fb8"
     },
     {
+      "iso": "2027-01-01",
+      "titre": "Évolution du DPE",
+      "texte": "Le diagnostic de performance énergétique évolue pour mieux comprendre les caractéristiques du logement",
+      "statut": "annonce",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires",
+        "familles"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "49c897d3662b"
+    },
+    {
       "iso": "2027-01-06",
       "titre": "Début des soldes d'hiver",
       "texte": "Les soldes d'hiver commencent",
@@ -727,6 +838,23 @@
       "id": "b2f813ca1df4"
     },
     {
+      "iso": "2027-01-06",
+      "titre": "Début des soldes d’hiver",
+      "texte": "Les soldes d’hiver sont prévus du 6 janvier au 9 février 2027",
+      "statut": "annonce",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "c6fcdedf353f"
+    },
+    {
       "iso": "2027-01-08",
       "titre": "Suspension d'importation de denrées alimentaires",
       "texte": "Suspension d'importation de denrées alimentaires provenant de pays tiers à l'Union européenne",
@@ -742,6 +870,23 @@
       "origine": "ia",
       "ajoute_le": "2026-12-20",
       "id": "877b95258b67"
+    },
+    {
+      "iso": "2027-01-14",
+      "titre": "Envoi du chèque énergie 2027",
+      "texte": "Les bénéficiaires du chèque énergie 2027 recevront leur chèque",
+      "statut": "annonce",
+      "themes": [
+        "aides"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "demarche",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "da46e99e528b"
     },
     {
       "iso": "2027-01-18",
