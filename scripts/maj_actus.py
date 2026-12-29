@@ -73,14 +73,14 @@ SOURCES = [
          urls=["https://boss.gouv.fr/portail/accueil/actualites.html", "https://boss.gouv.fr/portail/accueil.html"]),
     dict(id="impots", nom="impots.gouv.fr", type="page", licence="ouverte", sites=["ce"],
          urls=["https://www.impots.gouv.fr/professionnel", "https://www.impots.gouv.fr/actualites"]),
-    dict(id="numeum", nom="Numeum", type="sitemap", licence="lien", sites=["esn"],
+    dict(id="numeum", nom="Numeum", type="sitemap", licence="lien", sites=["esn"], tag="Marché",
          urls=["https://numeum.fr/post-sitemap.xml", "https://numeum.fr/post-sitemap2.xml", "https://numeum.fr/etudes-sitemap.xml"]),
     dict(id="syntec", nom="Fédération Syntec", type="unique", licence="lien", sites=["esn"],
          urls=["https://www.syntec.fr/indice-syntec/"]),
     dict(id="cnil", nom="CNIL", type="page", licence="ouverte", sites=["esn"], urls=["https://www.cnil.fr/fr/actualites"]),
-    dict(id="francetravail", nom="France Travail", type="page", licence="ouverte", sites=["abd"],
+    dict(id="francetravail", nom="France Travail", type="page", licence="ouverte", sites=["abd"], tag="Marché du travail",
          urls=["https://www.francetravail.org/statistiques-analyses/", "https://www.francetravail.org/statistiques-analyses/entreprises.html"]),
-    dict(id="apec", nom="Apec", type="page", licence="lien", sites=["abd"],
+    dict(id="apec", nom="Apec", type="page", licence="lien", sites=["abd"], tag="Cadres",
          urls=["https://corporate.apec.fr/toutes-nos-etudes", "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes.html"]),
     dict(id="anil", nom="ANIL", type="page", licence="ouverte", sites=["izy"], urls=["https://www.anil.org/actualites/", "https://www.anil.org/"]),
     dict(id="anah", nom="Anah", type="page", licence="ouverte", sites=["izy"], urls=["https://www.anah.gouv.fr/actualites", "https://www.anah.gouv.fr/"]),
@@ -98,6 +98,8 @@ MENU = ("accueil", "contact", "connexion", "mentions légales", "plan du site", 
         "accessibilité", "rechercher", "nous contacter", "faq", "en savoir plus", "lire la suite", "voir plus", "toutes les actualités")
 
 MOIS_FR = ma.MOIS_FR
+EVENEMENT = (r"podcast|episode|salon|edition|participants|anniversaire|\d+ ans d|\btour\b|webinaire|gitex|mentorat|"
+             r"soiree|trophee|prix |remise|inscri|nomination|elu |election|assemblee generale|rejoignez|bilan carbone")
 THEME_ECH = {"logement": "Logement", "energie": "Énergie", "impots": "Impôts", "travail": "Travail", "sante": "Santé",
              "famille": "Famille", "retraite": "Retraite", "transport": "Transport", "consommation": "Consommation",
              "aides": "Famille", "epargne": "Consommation"}
@@ -288,12 +290,18 @@ def lire_unique(src: dict) -> list[dict]:
     if not brut:
         return []
     texte = ma.texte_html(brut)
-    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)[\s\S]{0,200}?\b(\d{3},\d)\b", texte)
-    if not m:
+    vus = []
+    for m in re.finditer(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)\s*[|:\-–]?\s*(\d{3},\d)\b", texte):
+        mois_i, an = [x.lower() for x in MOIS_FR].index(m[1].lower()) + 1, int(m[2])
+        if an >= AUJ.year - 1:  # écarte les mentions historiques (« contrats signés avant août 2022 »)
+            vus.append((an, mois_i, m[3]))
+    if not vus:
         print("  syntec : valeur introuvable")
         return []
-    mois = f"{m[1].lower()} {m[2]}"
-    return [dict(titre=f"Indice Syntec de {mois} : {m[3]}", url=url + "#" + mois.replace(" ", "-"), date=None, texte="",
+    an, mois_i, valeur = max(vus)
+    nom = MOIS_FR[mois_i - 1]
+    de = "d'" if nom[0] in "aeiouéèâ" else "de "
+    return [dict(titre=f"Indice Syntec {de}{nom} {an} : {valeur}", url=url + f"#{nom}-{an}", date=None, texte="",
                  tag_pret={"esn": "Indice Syntec"}, resume_pret="")]
 
 
@@ -338,6 +346,8 @@ def classer(items: list[dict]) -> None:
             for s, theme in (r.get("sites") or {}).items():
                 if s in it["sites_possibles"] and theme in SITES[s][2]:
                     sites[s] = theme
+            if not sites and it.get("tag_defaut") and not re.search(EVENEMENT, ma.norm(it["titre"])):
+                sites = {it["sites_possibles"][0]: it["tag_defaut"]}  # source spécialisée : tout sauf la vie interne
             it["sites"] = sites
             resume = (r.get("resume") or "").strip()
             source = it["titre"] + " " + it.get("texte", "")
@@ -388,7 +398,7 @@ def main() -> int:
             it = dict(id=k, titre=b["titre"][:220], url=b["url"], date=b.get("date"), vu=AUJ.isoformat(),
                       source=src["nom"], licence=src["licence"], texte=b.get("texte", ""),
                       sites_possibles=b.get("sites_possibles") or src["sites"], sites={}, resume="",
-                      specialisee=len(src["sites"]) == 1 and src["type"] in ("page", "sitemap"))
+                      specialisee=len(src["sites"]) == 1 and src["type"] in ("page", "sitemap"), tag_defaut=src.get("tag"))
             if b.get("tag_pret"):  # annonces déjà triées par le site
                 it.update(sites=b["tag_pret"], resume=b.get("resume_pret", "")[:260], classe=True)
             nouveaux.append(it)
@@ -407,6 +417,7 @@ def main() -> int:
             it.pop("texte", None)
             it.pop("classe", None)
             it.pop("specialisee", None)
+            it.pop("tag_defaut", None)
             connus[it["id"]] = it  # non classées : réessayées demain
     limite = (AUJ - dt.timedelta(days=GARDER_JOURS)).isoformat()
     connus = {k: v for k, v in connus.items() if (v.get("date") or v["vu"]) >= limite and v["vu"] >= limite}

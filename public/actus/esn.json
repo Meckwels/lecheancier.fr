@@ -3,15 +3,6 @@
  "maj": "2026-12-29",
  "items": [
   {
-   "titre": "Indice Syntec de août 2022 : 321,8",
-   "resume": null,
-   "source": "Fédération Syntec",
-   "url": "https://www.syntec.fr/indice-syntec/#août-2022",
-   "date": "2026-12-29",
-   "tag": "Indice Syntec",
-   "licence": "lien"
-  },
-  {
    "titre": "Actualité du CEPD : avis sur les données d’infractions pénales et approbation des critères de certification « sous-traitant » de la CNIL",
    "resume": "Avis sur les données d'infractions pénales et approbation des critères de certification sous-traitant de la CNIL",
    "source": "CNIL",
@@ -41,7 +32,6 @@
  ],
  "sources": [
   "CNIL",
-  "Fédération Syntec",
   "Insee"
  ]
 }
