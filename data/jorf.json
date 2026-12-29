@@ -1,5 +1,77 @@
 [
   {
+    "id": "JORFTEXT000055364376",
+    "titre": "Décret n° 2026-1274 du 26 décembre 2026 relatif à la simplification des contreparties à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+    "date": "2026-12-29",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055364376",
+    "resume": {
+      "quoi": "le décret modifie des objectifs de performance énergétique à mettre en œuvre par les entreprises fortement consommatrices d'électricité pour bénéficier des conditions particulières d'approvisionnement en électricité a…",
+      "qui": "les entreprises fortement consommatrices d'électricité bénéficiant de la réduction du tarif d'utilisation du réseau public de transport d'électricité prévue aux articles L. 341-4-2 et L. 351-1 du code de l'énergie ",
+      "quand": "le décret entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055364190",
+    "titre": "Décret n° 2026-1270 du 26 décembre 2026 portant création d'une aide pour les entreprises de pêche sur la période du 1er septembre au 31 décembre 2026 au regard des conséquences du conflit au Moyen-Orient sur le prix des carburants",
+    "date": "2026-12-29",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055364190",
+    "resume": {
+      "quoi": "création d'une aide pour les entreprises de pêche maritime et définition des modalités de sa mise en œuvre, avec l'Agence de services et de paiements",
+      "qui": "entreprises de pêche maritime",
+      "quand": "le décret entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055363893",
+    "titre": "Décret n° 2026-1264 du 26 décembre 2026 relatif aux modalités de suspension du versement des allocations attribuées aux personnes à la recherche d'un emploi et de recouvrement des prestations indûment versées par l'opérateur France Travail",
+    "date": "2026-12-29",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363893",
+    "resume": {
+      "quoi": "le décret définit les modalités de non-cumul entre l'allocation de solidarité spécifique et les revenus issus d'activités illicites, ainsi que les modalités de désignation par le directeur général de l'opérateur Franc…",
+      "qui": "demandeurs d'emploi, opérateur France Travail",
+      "quand": "le texte entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055363787",
+    "titre": "Décret n° 2026-1261 du 26 décembre 2026 portant mesures réglementaires de transposition de la directive 2025/2205 relative au permis de conduire",
+    "date": "2026-12-29",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363787",
+    "resume": {
+      "quoi": "extension de la validité du permis B à certains types de véhicules dont le poids total autorisé en charge (PTAC) excède 3 500 kilogrammes",
+      "qui": "piétons et conducteurs de véhicules, autorités de police de la circulation, gestionnaires de la route, candidats au permis de conduire et titulaires de la catégorie B du permis de conduire",
+      "quand": "le présent décret entre en vigueur le lendemain de sa publication",
+      "origine": "notice"
+    }
+  },
+  {
+    "id": "JORFTEXT000055364260",
+    "titre": "Arrêté du 28 décembre 2026 relatif à la mise en œuvre d'une aide visant au soutien des entreprises de pêche sur la période du 1er septembre au 31 octobre 2026 pour faire face à l'augmentation des prix du carburant dans le contexte du conflit au Moyen-Orient",
+    "date": "2026-12-29",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055364260",
+    "resume": {
+      "quoi": "Aide aux entreprises de pêche",
+      "qui": "Entreprises de pêche",
+      "quand": "Non précisé",
+      "origine": "ia"
+    }
+  },
+  {
+    "id": "JORFTEXT000055364395",
+    "titre": "Arrêté du 22 décembre 2026 portant abrogation de l'arrêté du 13 décembre 2016 fixant les conditions d'achat et du complément de rémunération pour l'électricité produite par les installations utilisant l'énergie hydraulique des lacs, des cours d'eau et des eaux captées gravitairement",
+    "date": "2026-12-29",
+    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055364395",
+    "resume": {
+      "quoi": "Abrogation de l'arrêté sur l'énergie hydraulique",
+      "qui": "Producteurs d'électricité",
+      "quand": "1er janvier 2027",
+      "origine": "ia"
+    }
+  },
+  {
     "id": "JORFTEXT000055347319",
     "titre": "Arrêté du 23 décembre 2026 modifiant l'arrêté du 20 février 2026 fixant le montant des frais d'édition et d'acheminement du permis de conduire international",
     "date": "2026-12-27",
@@ -408,82 +480,6 @@
     "resume": {
       "quoi": "Limite d'achat d'électricité relevée",
       "qui": "Société GASCOGNE ENERGIES",
-      "quand": "8 décembre 2026",
-      "origine": "ia"
-    }
-  },
-  {
-    "id": "JORFTEXT000055241367",
-    "titre": "Décret n° 2026-1163 du 12 décembre 2026 portant attribution d'une aide exceptionnelle de fin d'année spécifique à Mayotte destinée aux bénéficiaires du revenu de solidarité active et aux bénéficiaires de l'allocation de solidarité spécifique et de la prime forfaitaire pour reprise d'activité",
-    "date": "2026-12-13",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241367",
-    "resume": {
-      "quoi": "le texte définit les conditions et les modalités de versement d'une aide exceptionnelle de fin d'année qui est reconduite en 2026 pour les bénéficiaires du revenu de solidarité active (RSA), ainsi que pour les bénéfic…",
-      "qui": "bénéficiaires du revenu de solidarité active, de l'allocation de solidarité spécifique et de la prime forfaitaire pour reprise d'activité à Mayotte",
-      "quand": "le texte entre en vigueur le lendemain de sa publication",
-      "origine": "notice"
-    }
-  },
-  {
-    "id": "JORFTEXT000055241327",
-    "titre": "Décret n° 2026-1162 du 12 décembre 2026 portant attribution d'une aide exceptionnelle de fin d'année aux bénéficiaires du revenu de solidarité active et aux bénéficiaires de l'allocation de solidarité spécifique, de la prime forfaitaire pour reprise d'activité et de l'allocation équivalent retraite",
-    "date": "2026-12-13",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241327",
-    "resume": {
-      "quoi": "le texte définit les conditions et les modalités de versement d'une aide exceptionnelle de fin d'année qui est reconduite en 2026 pour les bénéficiaires du revenu de solidarité active (RSA), ainsi que pour les bénéfic…",
-      "qui": "bénéficiaires du revenu de solidarité active, de l'allocation de solidarité spécifique, de la prime forfaitaire pour reprise d'activité et de l'allocation équivalent retraite",
-      "quand": "le texte entre en vigueur le lendemain de sa publication",
-      "origine": "notice"
-    }
-  },
-  {
-    "id": "JORFTEXT000055241401",
-    "titre": "Arrêté du 1er décembre 2026 fixant la liste des centres, instituts et organismes spécialisés agréés dont les stages ou sessions ouvrent droit aux congés de formation économique, sociale environnementale et syndicale",
-    "date": "2026-12-13",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055241401",
-    "resume_essaye": true,
-    "resume": {
-      "quoi": "Fixe la liste des organismes de formation",
-      "qui": "Salariés",
-      "quand": "Non précisé",
-      "origine": "ia"
-    }
-  },
-  {
-    "id": "JORFTEXT000055240167",
-    "titre": "LOI n° 2026-1158 du 11 décembre 2026 visant à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance (1)",
-    "date": "2026-12-12",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055240167",
-    "resume_essaye": true,
-    "resume": {
-      "quoi": "Adaptation au changement climatique",
-      "qui": "Tous les citoyens",
-      "quand": "Non précisé",
-      "origine": "ia"
-    }
-  },
-  {
-    "id": "JORFTEXT000055240400",
-    "titre": "Arrêté du 11 décembre 2026 fixant la rémunération complémentaire de La Banque Postale au titre des obligations qui lui incombent en matière de distribution et de fonctionnement du livret A",
-    "date": "2026-12-12",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055240400",
-    "resume_essaye": true,
-    "resume": {
-      "quoi": "Rémunération complémentaire de La Banque Postale",
-      "qui": "La Banque Postale",
-      "quand": "Non précisé",
-      "origine": "ia"
-    }
-  },
-  {
-    "id": "JORFTEXT000055233466",
-    "titre": "Arrêté du 8 décembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
-    "date": "2026-12-11",
-    "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055233466",
-    "resume_essaye": true,
-    "resume": {
-      "quoi": "Autorisation d'achat d'électricité pour revente",
-      "qui": "Société elmy",
       "quand": "8 décembre 2026",
       "origine": "ia"
     }

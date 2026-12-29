@@ -144,14 +144,14 @@
       "taux": 2.5,
       "pour": "2027-02-01",
       "inflation": 2.75,
-      "estr": 2.33,
+      "estr": 2.34,
       "mois_inflation": 5,
       "mois_estr": 6,
       "periode": [
         "2026-07",
         "2026-12"
       ],
-      "calcule_le": "2026-12-19"
+      "calcule_le": "2026-12-29"
     }
   },
   "timbre": {
