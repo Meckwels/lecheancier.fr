@@ -3,6 +3,15 @@
  "maj": "2026-12-29",
  "items": [
   {
+   "titre": "Attestation France Travail : simplification des modalités de remise au salarié",
+   "resume": "Simplification des formalités pour les employeurs",
+   "source": "Service-Public.fr",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A19205?xtor=RSS-111",
+   "date": "2026-12-29",
+   "tag": "Délais",
+   "licence": "ouverte"
+  },
+  {
    "titre": "Arrêté du 18 décembre 2026 fixant la liste des pièces justificatives à fournir pour bénéficier du congé de paternité et d'accueil de l'enfant des militaires",
    "resume": "Un arrêté fixe la liste des pièces justificatives pour le congé de paternité des militaires.",
    "source": "Journal officiel",
@@ -13,6 +22,7 @@
   }
  ],
  "sources": [
-  "Journal officiel"
+  "Journal officiel",
+  "Service-Public.fr"
  ]
 }

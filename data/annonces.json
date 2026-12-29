@@ -46,7 +46,7 @@
       "titre": "Prime de Noël 2026 : quel montant et quelle date de versement ?"
     },
     "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026": {
-      "empreinte": "4a4c882e2801aaba",
+      "empreinte": "8ebcc94735bc9097",
       "vu_le": "2026-12-29",
       "titre": "Ce qui change en décembre 2026 (info.gouv.fr)"
     },
@@ -134,8 +134,8 @@
   "evenements": [
     {
       "iso": "2026-12-01",
-      "titre": "Prix du gaz en hausse de 5,8%",
-      "texte": "Le prix repère du gaz naturel augmente de 5,8% en moyenne",
+      "titre": "Prix du gaz : +5,8 %",
+      "texte": "Le prix repère du gaz naturel augmente de 5,8 % pour les consommateurs concernés",
       "statut": "acte",
       "themes": [
         "energie"
@@ -147,7 +147,24 @@
       "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
       "origine": "ia",
       "ajoute_le": "2026-12-26",
-      "id": "cdb9ba2115ea"
+      "id": "6bfc0c195705"
+    },
+    {
+      "iso": "2026-12-01",
+      "titre": "Smic : 1,6 % d'augmentation",
+      "texte": "Le Smic augmente de 1,6 % pour les salariés à temps plein",
+      "statut": "acte",
+      "themes": [
+        "travail"
+      ],
+      "profils": [
+        "salaries"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+      "origine": "ia",
+      "ajoute_le": "2026-12-29",
+      "id": "b4dc5c6b62cb"
     },
     {
       "iso": "2026-12-01",
@@ -219,20 +236,21 @@
     },
     {
       "iso": "2026-12-13",
-      "titre": "Restrictions pour les vélos dans les trains",
-      "texte": "Nouveaux règles pour le transport des vélos à bord des TGV INOUI et Intercités",
+      "titre": "Restrictions vélos dans les trains",
+      "texte": "Nouvelles restrictions pour le transport des vélos dans les TGV INOUI et Intercités",
       "statut": "acte",
       "themes": [
         "transport"
       ],
       "profils": [
-        "automobilistes"
+        "automobilistes",
+        "tous"
       ],
       "type": "changement",
       "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
       "origine": "ia",
       "ajoute_le": "2026-12-26",
-      "id": "51ad9eac1277"
+      "id": "96e7d142d16a"
     },
     {
       "iso": "2026-12-15",

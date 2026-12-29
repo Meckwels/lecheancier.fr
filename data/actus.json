@@ -1357,6 +1357,231 @@
    ],
    "sites": {},
    "resume": ""
+  },
+  "f56aaa9d978d": {
+   "id": "f56aaa9d978d",
+   "titre": "Attestation France Travail : simplification des modalités de remise au salarié",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A19205?xtor=RSS-111",
+   "date": "2026-12-29",
+   "vu": "2026-12-29",
+   "source": "Service-Public.fr",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "cdj",
+    "ech",
+    "izy"
+   ],
+   "sites": {
+    "cdj": "Délais",
+    "ech": "Travail"
+   },
+   "resume": "Simplification des formalités pour les employeurs"
+  },
+  "96fad84d132c": {
+   "id": "96fad84d132c",
+   "titre": "Smic : 1,6 % d'augmentation",
+   "url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
+   "date": "2026-12-29",
+   "vu": "2026-12-29",
+   "source": "L'Échéancier",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "ech"
+   ],
+   "sites": {
+    "ech": "Travail"
+   },
+   "resume": "Le Smic augmente de 1,6 % pour les salariés à temps plein"
+  },
+  "d519e61c168e": {
+   "id": "d519e61c168e",
+   "titre": "Contributions à la formation professionnelle et à l’apprentissage",
+   "url": "https://boss.gouv.fr/portail/accueil/regles-dassujettissement/formationpro-apprentissage.html",
+   "date": "2026-12-01",
+   "vu": "2026-12-29",
+   "source": "Bulletin officiel de la Sécurité sociale",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "ce",
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "822ca39bafb0": {
+   "id": "822ca39bafb0",
+   "titre": "Données générales de la Table des paramètres",
+   "url": "https://boss.gouv.fr/portail/accueil/table-des-parametres.html",
+   "date": "2026-11-16",
+   "vu": "2026-12-29",
+   "source": "Bulletin officiel de la Sécurité sociale",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "ce",
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "94de4aae7ba6": {
+   "id": "94de4aae7ba6",
+   "titre": "Numeum Tour et Tour de la Résilience numérique : une dynamique territoriale qui se poursuit en 2027",
+   "url": "https://numeum.fr/regions/numeum-tour-et-tour-de-la-resilience-numerique-une-dynamique-territoriale-qui-se-poursuit-en-2027/",
+   "date": "2026-12-22",
+   "vu": "2026-12-29",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "2cf57ff9617c": {
+   "id": "2cf57ff9617c",
+   "titre": "Numeum au GITEX Global 2026 : une première à Dubaï, cap sur l’Afrique",
+   "url": "https://numeum.fr/international/numeum-au-gitex-global-2026-une-premiere-a-dubai-cap-sur-lafrique/",
+   "date": "2026-12-22",
+   "vu": "2026-12-29",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "396dfaf38be2": {
+   "id": "396dfaf38be2",
+   "titre": "Numeum Tour Orléans : souveraineté numérique, cybersécurité et IA au cœur des échanges",
+   "url": "https://numeum.fr/regions/numeum-tour-orleans-souverainete-numerique-cybersecurite-et-ia-au-coeur-des-echanges/",
+   "date": "2026-12-14",
+   "vu": "2026-12-29",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "36d348744c2a": {
+   "id": "36d348744c2a",
+   "titre": "Féminisation du numérique et mentorat : aidez une jeune fille à trouver sa voie dans la Tech !",
+   "url": "https://numeum.fr/feminisation/feminisation-du-numerique-et-mentorat-aidez-une-jeune-fille-a-trouver-sa-voie-dans-la-tech/",
+   "date": "2026-12-14",
+   "vu": "2026-12-29",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "0aca3cf314e0": {
+   "id": "0aca3cf314e0",
+   "titre": "Les demandeurs d'emploi bénéficiaires d'une reconnaissance de handicap en 2025",
+   "url": "https://www.francetravail.org/statistiques-analyses/demandeurs-demploi/accompagnement-et-prestations/les-demandeurs-d-emploi-bénéficiaires-d-une-reconnaissance-de-handicap-en-2025.html?type=article",
+   "date": "2026-11-13",
+   "vu": "2026-12-29",
+   "source": "France Travail",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Emploi"
+   },
+   "resume": "Les demandeurs d'emploi bénéficiaires d'une reconnaissance de handicap accèdent à l'emploi."
+  },
+  "3a16ba026abe": {
+   "id": "3a16ba026abe",
+   "titre": "L’intelligence artificielle et les métiers à 5 ans : la vision des employeurs",
+   "url": "https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-et-les-metiers-a-5-ans-la-vision-des-employeurs.html?type=article",
+   "date": "2026-11-17",
+   "vu": "2026-12-29",
+   "source": "France Travail",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Emploi"
+   },
+   "resume": "L'intelligence artificielle impacte l'emploi selon les employeurs."
+  },
+  "58e494a72b2a": {
+   "id": "58e494a72b2a",
+   "titre": "L’intelligence artificielle dans les entreprises et les métiers : recours à l’IA, compétences demandées et formation",
+   "url": "https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-dans-les-entreprises-et-les-metiers-recours-a-l-ia-competences-demandees-et-formation.html?type=article",
+   "date": "2026-11-17",
+   "vu": "2026-12-29",
+   "source": "France Travail",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Emploi"
+   },
+   "resume": "L'intelligence artificielle est de plus en plus utilisée dans les entreprises."
+  },
+  "5e0a48934c49": {
+   "id": "5e0a48934c49",
+   "titre": "Opportunités d’emploi cadre pour les docteurs dans les entreprises du secteur privé",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/opportunites-d'emploi-cadre-pour-les-docteurs-dans-les-entreprises-du-secteur-prive-1.html",
+   "date": "2026-12-17",
+   "vu": "2026-12-29",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "2e04c2aaae52": {
+   "id": "2e04c2aaae52",
+   "titre": "Les cadres et la formation professionnelle",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-la-formation-professionnelle.html",
+   "date": "2026-12-10",
+   "vu": "2026-12-29",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "4000d7e138b2": {
+   "id": "4000d7e138b2",
+   "titre": "Les cadres managers et la formation professionnelle",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-managers-et-la-formation-professionnelle.html",
+   "date": "2026-12-10",
+   "vu": "2026-12-29",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "dde28fe087b7": {
+   "id": "dde28fe087b7",
+   "titre": "Améliorer son bilan carbone - Parcours réussis d’entreprises du secteur privé",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/ameliorer-son-bilan-carbone-parcours-reussis-d'entreprises-du-secteur-prive.html",
+   "date": "2026-12-08",
+   "vu": "2026-12-29",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
   }
  }
 }
