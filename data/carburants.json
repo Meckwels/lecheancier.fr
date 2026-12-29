@@ -1,25 +1,25 @@
 {
-  "maj": "2026-12-29T13:27+00:00",
+  "maj": "2026-12-29T13:37+00:00",
   "national": {
     "gazole": {
       "prix": 1.94,
-      "stations": 7945
+      "stations": 7943
     },
     "sp95": {
       "prix": 1.95,
-      "stations": 1667
+      "stations": 1666
     },
     "e10": {
       "prix": 1.9,
-      "stations": 6561
+      "stations": 6564
     },
     "sp98": {
       "prix": 2.0,
-      "stations": 6104
+      "stations": 6109
     },
     "e85": {
       "prix": 0.887,
-      "stations": 2290
+      "stations": 2291
     },
     "gplc": {
       "prix": 1.085,
@@ -36,7 +36,7 @@
       "gplc": 1.1
     },
     "Bourgogne-Franche-Comté": {
-      "gazole": 1.946,
+      "gazole": 1.947,
       "sp95": 1.976,
       "e10": 1.92,
       "sp98": 2.018,
