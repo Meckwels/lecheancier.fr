@@ -288,7 +288,7 @@ def lire_unique(src: dict) -> list[dict]:
     if not brut:
         return []
     texte = ma.texte_html(brut)
-    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)[^\n]{0,120}?\b(\d{3},\d)\b", texte)
+    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)[\s\S]{0,200}?\b(\d{3},\d)\b", texte)
     if not m:
         print("  syntec : valeur introuvable")
         return []
@@ -307,6 +307,9 @@ CONSIGNE = """Tu tries des actualités pour des sites d'information français. P
   et pages de service permanentes (« Créer votre espace », « Téléphones et applications »…), les menus, offres d'emploi,
   événements internes, webinaires, nominations, sujets régionaux ou d'outre-mer : sites = {}.
 - Sois strict : le sujet doit correspondre exactement à la description du site. En cas de doute, sites = {}.
+- Exception : si "source_specialisee" vaut true, la source publie déjà pour ce public (Apec pour les cadres, Numeum pour le
+  numérique, France Travail pour l'emploi) : retiens toute étude, publication, chiffre ou communiqué sur ce sujet, et écarte
+  seulement podcasts, événements, salons, tournées, anniversaires et vie interne de l'organisme.
 - "resume" : une phrase complète et neutre de 12 à 25 mots, en français, écrite avec tes mots à partir du texte fourni, sans recopier,
   sans aucun chiffre ni date absents du texte. Si "resume_interdit" vaut true, ou si le texte est vide, mets "".
 Réponds uniquement par le JSON."""
@@ -320,7 +323,8 @@ def classer(items: list[dict]) -> None:
         lot = items[i:i + 6]
         msg = "Sites :\n" + desc + "\n\nActualités :\n" + json.dumps(
             [{"id": it["id"], "titre": it["titre"], "texte": it.get("texte", "")[:1200], "source": it["source"],
-              "sites_autorises": it["sites_possibles"], "resume_interdit": it["licence"] != "ouverte"} for it in lot],
+              "sites_autorises": it["sites_possibles"], "resume_interdit": it["licence"] != "ouverte",
+              "source_specialisee": it.get("specialisee", False)} for it in lot],
             ensure_ascii=False)
         rep = ia.demander_json(CONSIGNE, msg, 1800)
         if rep is None:
@@ -383,7 +387,8 @@ def main() -> int:
                 break
             it = dict(id=k, titre=b["titre"][:220], url=b["url"], date=b.get("date"), vu=AUJ.isoformat(),
                       source=src["nom"], licence=src["licence"], texte=b.get("texte", ""),
-                      sites_possibles=b.get("sites_possibles") or src["sites"], sites={}, resume="")
+                      sites_possibles=b.get("sites_possibles") or src["sites"], sites={}, resume="",
+                      specialisee=len(src["sites"]) == 1 and src["type"] in ("page", "sitemap"))
             if b.get("tag_pret"):  # annonces déjà triées par le site
                 it.update(sites=b["tag_pret"], resume=b.get("resume_pret", "")[:260], classe=True)
             nouveaux.append(it)
@@ -401,6 +406,7 @@ def main() -> int:
         if it.get("classe"):
             it.pop("texte", None)
             it.pop("classe", None)
+            it.pop("specialisee", None)
             connus[it["id"]] = it  # non classées : réessayées demain
     limite = (AUJ - dt.timedelta(days=GARDER_JOURS)).isoformat()
     connus = {k: v for k, v in connus.items() if (v.get("date") or v["vu"]) >= limite and v["vu"] >= limite}
