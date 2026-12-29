@@ -1255,6 +1255,108 @@
    ],
    "sites": {},
    "resume": "Le Conseil national de la montagne se réunit pour préparer l'avenir des massifs."
+  },
+  "68339360c761": {
+   "id": "68339360c761",
+   "titre": "Paris, le 4 novembre 2026 – Communiqué de presse Panorama – TOP250 des éditeurs de logiciels français – 16ème édition | L’IA agentique : une opportunité pour les éditeurs français ?",
+   "url": "https://numeum.fr/economie-marche/paris-le-4-novembre-2026-communique-de-presse-panorama-top250-des-editeurs-de-logiciels-francais-16eme-edition-lia-agentique-une-opportunite-pour-les-editeurs-francais/",
+   "date": "2026-11-04",
+   "vu": "2026-12-29",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "65f1af6bc747": {
+   "id": "65f1af6bc747",
+   "titre": "Actualité du CEPD : adéquation de la Corée du Sud, versions finales des BCR-ST, et action coordonnée sur le recrutement via IA",
+   "url": "https://www.cnil.fr/fr/actualite-du-cepd-adequation-de-la-coree-du-sud-versions-finales-des-bcr-st-et-action-coordonnee-sur",
+   "date": "2026-11-10",
+   "vu": "2026-12-29",
+   "source": "CNIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {
+    "esn": "Données"
+   },
+   "resume": "Le CEPD adopte une déclaration sur l'adéquation de la Corée du Sud en matière de protection des données."
+  },
+  "177625716c87": {
+   "id": "177625716c87",
+   "titre": "La CNIL sera présente au Salon des maires et des collectivités locales 2026",
+   "url": "https://www.cnil.fr/fr/salon-maires-collectivites-2026",
+   "date": "2026-11-26",
+   "vu": "2026-12-29",
+   "source": "CNIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {},
+   "resume": "La CNIL sera présente au Salon des maires pour échanger avec les élus et agents territoriaux"
+  },
+  "2fcb00c69527": {
+   "id": "2fcb00c69527",
+   "titre": "Nouvelle Parole d'expert : Mon logement semble en mauvais état. Comment le vérifier et comment agir ?",
+   "url": "https://www.anil.org/parole-expert-logement-habitat-indigne-logement-non-decent/",
+   "date": "2026-12-15",
+   "vu": "2026-12-29",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "Un logement en mauvais état peut être évalué pour identifier les solutions adaptées"
+  },
+  "7f2cb1588852": {
+   "id": "7f2cb1588852",
+   "titre": "Congrès de la FNAIM , 80 ans d’engagement au service des professionnels de l’immobilier",
+   "url": "https://www.anil.org/actualites-evenements/details/congres-de-la-fnaim-80-ans-dengagement-au-service-des-professionnels-de-limmobilier/",
+   "date": "2026-12-10",
+   "vu": "2026-12-29",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {
+    "izy": "Copropriété"
+   },
+   "resume": "La FNAIM célèbre ses 80 ans d'engagement au service des professionnels de l'immobilier"
+  },
+  "8a86bd990b99": {
+   "id": "8a86bd990b99",
+   "titre": "Logement : faut-il changer de modèle pour répondre aux besoins ?",
+   "url": "https://www.anil.org/actualites-evenements/details/logement-faut-il-changer-de-modele-pour-repondre-aux-besoins/",
+   "date": "2026-12-08",
+   "vu": "2026-12-29",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "Les modèles de production et de financement du logement doivent être adaptés aux besoins"
+  },
+  "0b74ab6452f3": {
+   "id": "0b74ab6452f3",
+   "titre": "Voir toutes les actualités",
+   "url": "https://www.anil.org/actualites-evenements/",
+   "date": "2026-12-08",
+   "vu": "2026-12-29",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": ""
   }
  }
 }
