@@ -3,17 +3,8 @@
  "maj": "2026-12-29",
  "items": [
   {
-   "titre": "La situation du commerce en 2026 (éd. décembre)",
-   "resume": "Augmentation du volume des ventes dans le commerce",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9195859",
-   "date": "2026-12-18",
-   "tag": "Marché du travail",
-   "licence": "ouverte"
-  },
-  {
    "titre": "Les Estimations d’emploi provisoires en 2025",
-   "resume": "L'emploi ralentit en France.",
+   "resume": "L'emploi ralentit en France avec vingt et un mille emplois créés.",
    "source": "Insee",
    "url": "https://www.insee.fr/fr/statistiques/9184197",
    "date": "2026-12-15",
@@ -21,25 +12,35 @@
    "licence": "ouverte"
   },
   {
-   "titre": "En centre d’hébergement, à l’hôtel ou sans abri : 343 000 personnes sans domicile au printemps 2025",
-   "resume": "Personnes sans domicile en France",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9182850",
-   "date": "2026-12-10",
-   "tag": "Emploi",
-   "licence": "ouverte"
-  },
-  {
    "titre": "Les mesures sociofiscales de 2025",
-   "resume": "Réforme de la prime d'activité",
+   "resume": "Réforme de la prime d'activité impacte les ménages bénéficiaires",
    "source": "Insee",
    "url": "https://www.insee.fr/fr/statistiques/9186060",
    "date": "2026-12-09",
    "tag": "Emploi",
    "licence": "ouverte"
+  },
+  {
+   "titre": "Différences entre les femmes et les hommes en matière de promotion : le cas de la France",
+   "resume": "Étude sur les différences de promotion entre femmes et hommes",
+   "source": "Insee",
+   "url": "https://www.insee.fr/fr/statistiques/9182870",
+   "date": "2026-12-03",
+   "tag": "Emploi",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Sécurité sociale : quel sera le plafond annuel en 2027 ?",
+   "resume": "Le plafond annuel de la Sécurité sociale est réévalué chaque année.",
+   "source": "Entreprendre.Service-Public.fr",
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386?xtor=RSS-112",
+   "date": "2026-12-02",
+   "tag": "Salaires",
+   "licence": "ouverte"
   }
  ],
  "sources": [
+  "Entreprendre.Service-Public.fr",
   "Insee"
  ]
 }

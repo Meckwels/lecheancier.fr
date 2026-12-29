@@ -3,30 +3,21 @@
  "maj": "2026-12-29",
  "items": [
   {
-   "titre": "Faire face aux difficultés",
-   "resume": "Aides pour difficultés logement",
-   "source": "ANIL",
-   "url": "https://www.anil.org/votre-besoin/faire-face-aux-difficultes/",
-   "date": "2026-12-29",
-   "tag": "Aides",
-   "licence": "ouverte"
-  },
-  {
-   "titre": "Toutes les ressources et outils",
-   "resume": "Outils pour accession logement",
-   "source": "ANIL",
-   "url": "https://www.anil.org/outils-pratiques/",
-   "date": "2026-12-29",
-   "tag": "Aides",
-   "licence": "ouverte"
-  },
-  {
    "titre": "Arrêté du 21 décembre 2026 modifiant l'arrêté du 1er décembre 2015 relatif aux critères de qualifications requis pour le bénéfice du crédit d'impôt pour la transition énergétique et des avances remboursables sans intérêt",
-   "resume": "Nouvelles règles pour les travaux de rénovation énergétique",
+   "resume": "Un arrêté modifie les critères de qualifications pour le crédit d'impôt pour la transition énergétique.",
    "source": "Journal officiel",
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348085",
    "date": "2026-12-27",
    "tag": "Travaux",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Nouvelle Parole d'expert : Décorer votre intérieur et votre extérieur pour Noël : les règles à respecter",
+   "resume": "Règles à respecter pour décorer son logement à Noël",
+   "source": "ANIL",
+   "url": "https://www.anil.org/parole-expert-logement-decoration-noel/",
+   "date": "2026-12-22",
+   "tag": "Copropriété",
    "licence": "ouverte"
   }
  ],

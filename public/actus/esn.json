@@ -3,43 +3,44 @@
  "maj": "2026-12-29",
  "items": [
   {
-   "titre": "Sites web et réseaux sociaux",
-   "resume": "Protéger ses données en ligne",
+   "titre": "Actualité du CEPD : avis sur les données d’infractions pénales et approbation des critères de certification « sous-traitant » de la CNIL",
+   "resume": "Avis sur les données d'infractions pénales et approbation des critères de certification sous-traitant de la CNIL",
    "source": "CNIL",
-   "url": "https://www.cnil.fr/fr/mon-quotidien/sites-web-et-reseaux-sociaux",
-   "date": "2026-12-29",
+   "url": "https://www.cnil.fr/fr/cepd-avis-donnees-infractions-penales",
+   "date": "2026-12-16",
    "tag": "Données",
    "licence": "ouverte"
   },
   {
-   "titre": "Téléphones et applications",
-   "resume": "Protéger vie privée sur mobile",
+   "titre": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
+   "resume": "Publication de PANAME, librairie en source ouverte pour évaluer la confidentialité des modèles d'IA",
    "source": "CNIL",
-   "url": "https://www.cnil.fr/fr/utiliser-votre-smartphone-et-vos-applications",
-   "date": "2026-12-29",
+   "url": "https://www.cnil.fr/fr/paname",
+   "date": "2026-12-07",
    "tag": "Données",
    "licence": "ouverte"
   },
   {
-   "titre": "Intelligence artificielle (IA)",
-   "resume": "Intelligence artificielle impacte données",
-   "source": "CNIL",
-   "url": "https://www.cnil.fr/fr/particulier-intelligence-artificielle-ia",
-   "date": "2026-12-29",
-   "tag": "Données",
+   "titre": "Le tissu productif français en 2024",
+   "resume": "Le tissu productif français compte des millions d'entreprises.",
+   "source": "Insee",
+   "url": "https://www.insee.fr/fr/statistiques/9164328",
+   "date": "2026-12-01",
+   "tag": "Marché",
    "licence": "ouverte"
   },
   {
-   "titre": "Emporter mes données avec moi",
-   "resume": "Récupérer données personnelles",
-   "source": "CNIL",
-   "url": "https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-la-portabilite-obtenir-et-reutiliser-une-copie-de-vos-donnees",
-   "date": "2026-12-29",
-   "tag": "Données",
+   "titre": "Panorama de l’appareil productif en 2024",
+   "resume": "L'appareil productif français est concentré autour de grandes entreprises.",
+   "source": "Insee",
+   "url": "https://www.insee.fr/fr/statistiques/9166324",
+   "date": "2026-12-01",
+   "tag": "Marché",
    "licence": "ouverte"
   }
  ],
  "sources": [
-  "CNIL"
+  "CNIL",
+  "Insee"
  ]
 }

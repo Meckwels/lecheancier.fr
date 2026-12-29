@@ -3,44 +3,44 @@
  "maj": "2026-12-29",
  "items": [
   {
-   "titre": "Créer votre espace en ligne",
-   "resume": "Créer un espace en ligne pour les démarches",
-   "source": "Urssaf",
-   "url": "https://www.urssaf.fr/accueil/creer-votre-espace-en-ligne.html",
-   "date": "2026-12-29",
-   "tag": "Création",
+   "titre": "Ouverture le 1er janvier 2027 d’un guichet de mise en conformité fiscale pour les détenteurs d’actifs",
+   "resume": "Un guichet de mise en conformité fiscale ouvre pour les détenteurs d'actifs.",
+   "source": "impots.gouv.fr",
+   "url": "https://www.impots.gouv.fr/actualite/ouverture-le-1er-janvier-2027-dun-guichet-de-mise-en-conformite-fiscale-pour-les",
+   "date": "2026-12-18",
+   "tag": "Fiscalité",
    "licence": "ouverte"
   },
   {
-   "titre": "Déclarer la création ou la modification de votre entreprise",
-   "resume": "Déclarer création ou modification d'entreprise",
-   "source": "Urssaf",
-   "url": "https://www.urssaf.fr/accueil/creation-entreprise-formalites.html",
-   "date": "2026-12-29",
-   "tag": "Création",
+   "titre": "Les micro-entrepreneurs ne peuvent pas payer l’Urssaf par carte bancaire au-delà de 1 000 euros",
+   "resume": "Limitation de paiement par carte bancaire pour les micro-entrepreneurs",
+   "source": "Entreprendre.Service-Public.fr",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A19190?xtor=RSS-112",
+   "date": "2026-12-15",
+   "tag": "Cotisations",
    "licence": "ouverte"
   },
   {
-   "titre": "L'Acre : l'aide pour les créateurs et repreneurs",
-   "resume": "Aide pour création et reprise d'entreprise",
-   "source": "Urssaf",
-   "url": "https://www.urssaf.fr/accueil/exoneration-acre-createur.html",
-   "date": "2026-12-29",
+   "titre": "Extension de l'aide aux entreprises sinistrées suite aux violences urbaines",
+   "resume": "Extension de l'aide aux entreprises sinistrées",
+   "source": "Entreprendre.Service-Public.fr",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A19185?xtor=RSS-112",
+   "date": "2026-12-11",
    "tag": "Aides",
    "licence": "ouverte"
   },
   {
-   "titre": "Voir le calendrier fiscal",
-   "resume": "Calendrier fiscal pour les professionnels",
-   "source": "impots.gouv.fr",
-   "url": "https://www.impots.gouv.fr/professionnel/calendrier-fiscal",
-   "date": "2026-12-29",
-   "tag": "Fiscalité",
+   "titre": "Cadeaux d'entreprise : quelles sont les règles applicables ?",
+   "resume": "Règles applicables aux cadeaux d'entreprise rappelées",
+   "source": "Entreprendre.Service-Public.fr",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A17879?xtor=RSS-112",
+   "date": "2026-12-10",
+   "tag": "Aides",
    "licence": "ouverte"
   }
  ],
  "sources": [
-  "Urssaf",
+  "Entreprendre.Service-Public.fr",
   "impots.gouv.fr"
  ]
 }
