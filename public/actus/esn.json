@@ -3,6 +3,15 @@
  "maj": "2026-12-29",
  "items": [
   {
+   "titre": "Indice Syntec de août 2022 : 321,8",
+   "resume": null,
+   "source": "Fédération Syntec",
+   "url": "https://www.syntec.fr/indice-syntec/#août-2022",
+   "date": "2026-12-29",
+   "tag": "Indice Syntec",
+   "licence": "lien"
+  },
+  {
    "titre": "Actualité du CEPD : avis sur les données d’infractions pénales et approbation des critères de certification « sous-traitant » de la CNIL",
    "resume": "Avis sur les données d'infractions pénales et approbation des critères de certification sous-traitant de la CNIL",
    "source": "CNIL",
@@ -28,19 +37,11 @@
    "date": "2026-12-01",
    "tag": "Marché",
    "licence": "ouverte"
-  },
-  {
-   "titre": "Panorama de l’appareil productif en 2024",
-   "resume": "L'appareil productif français est concentré autour de grandes entreprises.",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9166324",
-   "date": "2026-12-01",
-   "tag": "Marché",
-   "licence": "ouverte"
   }
  ],
  "sources": [
   "CNIL",
+  "Fédération Syntec",
   "Insee"
  ]
 }
