@@ -62,7 +62,7 @@ SP_PRO = "https://www.service-public.gouv.fr/abonnements/rss/actu-actu-pro.rss"
 # licence : "ouverte" (résumé autorisé, source citée) ou "lien" (titre + lien seulement)
 SOURCES = [
     dict(id="sp-part", nom="Service-Public.fr", type="rss", urls=[SP_PART], licence="ouverte", sites=["cdj", "ech", "izy"]),
-    dict(id="sp-pro", nom="Entreprendre.Service-Public.fr", type="rss", urls=[SP_PRO], licence="ouverte", sites=["ce", "esn", "abd"]),
+    dict(id="sp-pro", nom="Entreprendre.Service-Public.fr", type="rss", urls=[SP_PRO], licence="ouverte", sites=["ce", "esn", "abd", "cdj"]),
     dict(id="jorf", nom="Journal officiel", type="jorf", licence="ouverte", sites=["cdj", "esn", "izy"]),
     dict(id="annonces", nom="L'Échéancier", type="annonces", licence="ouverte", sites=["ech"]),
     dict(id="insee", nom="Insee", type="rss", urls=["https://www.insee.fr/fr/flux/2"], licence="ouverte", sites=["esn", "abd"]),
@@ -249,7 +249,7 @@ def lire_unique(src: dict) -> list[dict]:
     if not brut:
         return []
     texte = ma.texte_html(brut)
-    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)\s*[:\-–]?\s*(\d{3},\d)", texte)
+    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)[^\n]{0,120}?\b(\d{3},\d)\b", texte)
     if not m:
         print("  syntec : valeur introuvable")
         return []
