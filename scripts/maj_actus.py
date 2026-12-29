@@ -21,6 +21,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse
 
@@ -38,6 +39,7 @@ AUJ = dt.date.today()
 GARDER_JOURS = 60
 PAR_SITE = 4
 NOUVEAUX_PAR_SOURCE = 4
+FIN = time.time() + 14 * 60  # budget de temps : le reste attend demain
 
 SITES = {
     "cdj": ("CompteurDeJours", "jours ouvrés, congés payés, jours fériés, délais légaux et durée du travail",
@@ -111,17 +113,25 @@ def propre(s: str) -> str:
 
 # ---------- lecture ----------
 
+def bloque(page: str) -> bool:
+    """Page de vérification anti-robots (courte, avec un captcha) plutôt que le vrai contenu."""
+    t = ma.texte_html(page)
+    return len(t) < 1500 and re.search(r"(?i)captcha|vérifi\w+ que vous|are you human|verify you are", t) is not None
+
+
 def obtenir(url: str) -> str | None:
     """HTML brut : requête directe, sinon navigateur de Cloudflare (sites qui refusent GitHub)."""
     try:
-        r = requests.get(url, headers=UA, timeout=45)
-        if r.status_code == 200 and len(r.text) > 2000 and "captcha" not in r.text[:20000].lower():
+        r = requests.get(url, headers=UA, timeout=25)
+        if r.status_code == 200 and len(r.text) > 2000 and not bloque(r.text):
             return r.text
         print(f"  {url} : HTTP {r.status_code}, essai par le navigateur")
     except requests.RequestException as e:
         print(f"  {url} : {e.__class__.__name__}, essai par le navigateur")
+    if time.time() > FIN:
+        return None
     contenu = ma.lire_par_cloudflare(url)
-    if contenu and "captcha" not in contenu[:20000].lower():
+    if contenu and not bloque(contenu):
         return contenu
     return None
 
@@ -188,8 +198,11 @@ def liens_page(src: dict) -> list[dict]:
             if href in vus:
                 continue
             vus.add(href)
-            autour = propre(brut[max(0, m.start() - 600): m.end() + 600])
-            out.append(dict(titre=texte, url=href, date=date_texte(autour), texte=""))
+            autour = propre(brut[max(0, m.start() - 500): m.end() + 500])
+            date = date_texte(autour)
+            if not date or date > AUJ.isoformat():  # une actualité porte une date ; une rubrique, non
+                continue
+            out.append(dict(titre=texte, url=href, date=date, texte=""))
         if len(out) >= 3:
             print(f"  {src['id']} : {len(out)} liens candidats sur {url}")
             return out[:40]
@@ -236,11 +249,13 @@ def lire_unique(src: dict) -> list[dict]:
     if not brut:
         return []
     texte = ma.texte_html(brut)
-    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)\b", texte)
+    m = re.search(r"(?i)\b(" + "|".join(MOIS_FR) + r")\s+(20\d\d)\s*[:\-–]?\s*(\d{3},\d)", texte)
     if not m:
+        print("  syntec : valeur introuvable")
         return []
     mois = f"{m[1].lower()} {m[2]}"
-    return [dict(titre=f"Indice Syntec : la valeur de {mois} est publiée", url=url + "#" + mois.replace(" ", "-"), date=None, texte="")]
+    return [dict(titre=f"Indice Syntec de {mois} : {m[3]}", url=url + "#" + mois.replace(" ", "-"), date=None, texte="",
+                 tag_pret={"esn": "Indice Syntec"}, resume_pret="")]
 
 
 # ---------- IA ----------
@@ -249,8 +264,11 @@ CONSIGNE = """Tu tries des actualités pour des sites d'information français. P
 [{"id": "...", "sites": {"<code site>": "<thème>"}, "resume": "..."}]
 - "sites" : uniquement les sites (parmi ceux autorisés pour cette actualité) dont le public est directement concerné ; {} si aucun.
   Le thème est choisi EXACTEMENT dans la liste du site.
-- Écarte les menus, pages institutionnelles, offres d'emploi, événements internes, webinaires, nominations, outre-mer : sites = {}.
-- "resume" : une seule phrase neutre (25 mots max) en français, écrite avec tes mots à partir du texte fourni, sans recopier,
+- Ne retiens que de vraies actualités : une annonce, une nouvelle règle, une publication ou une étude récente. Écarte les rubriques
+  et pages de service permanentes (« Créer votre espace », « Téléphones et applications »…), les menus, offres d'emploi,
+  événements internes, webinaires, nominations, sujets régionaux ou d'outre-mer : sites = {}.
+- Sois strict : le sujet doit correspondre exactement à la description du site. En cas de doute, sites = {}.
+- "resume" : une phrase complète et neutre de 12 à 25 mots, en français, écrite avec tes mots à partir du texte fourni, sans recopier,
   sans aucun chiffre ni date absents du texte. Si "resume_interdit" vaut true, ou si le texte est vide, mets "".
 Réponds uniquement par le JSON."""
 
@@ -280,7 +298,7 @@ def classer(items: list[dict]) -> None:
             it["sites"] = sites
             resume = (r.get("resume") or "").strip()
             source = it["titre"] + " " + it.get("texte", "")
-            if it["licence"] == "ouverte" and resume and set(ma.nombres(resume)) <= set(ma.nombres(source)) and len(resume) <= 260:
+            if it["licence"] == "ouverte" and resume and set(ma.nombres(resume)) <= set(ma.nombres(source)) and 40 <= len(resume) <= 260:
                 it["resume"] = resume
             it["classe"] = True
 
@@ -297,7 +315,10 @@ def main() -> int:
     connus: dict = etat["items"]
     nouveaux = []
     for src in SOURCES:
-        print(f"Source {src['id']} ({src['nom']})")
+        print(f"Source {src['id']} ({src['nom']})", flush=True)
+        if time.time() > FIN and src["type"] in ("page", "unique"):
+            print("  budget de temps épuisé : reportée à demain")
+            continue
         try:
             if src["type"] == "rss":
                 brut = lire_rss(src)
@@ -328,6 +349,8 @@ def main() -> int:
             n += 1
     # résumé des pages d'actualités publiques : lecture de l'article (sources en Licence Ouverte)
     for it in nouveaux:
+        if time.time() > FIN:
+            break
         if not it.get("texte") and it["licence"] == "ouverte" and not it.get("classe") and "#" not in it["url"]:
             it["texte"] = texte_article(it["url"])
     a_classer = [x for x in nouveaux if not x.get("classe")]
