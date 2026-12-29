@@ -67,20 +67,21 @@ SOURCES = [
     dict(id="annonces", nom="L'Échéancier", type="annonces", licence="ouverte", sites=["ech"]),
     dict(id="insee", nom="Insee", type="rss", urls=["https://www.insee.fr/fr/flux/2"], licence="ouverte", sites=["esn", "abd"]),
     dict(id="urssaf", nom="Urssaf", type="page", licence="ouverte", sites=["ce"],
-         urls=["https://www.urssaf.fr/accueil/actualites.html", "https://www.urssaf.fr/accueil/actualites/toute-l-actualite.html"]),
+         urls=["https://www.urssaf.org/accueil/espace-medias/communiques-et-dossiers-de-presse.html",
+               "https://www.urssaf.fr/accueil/actualites/toute-l-actualite.html"]),
+    dict(id="boss", nom="Bulletin officiel de la Sécurité sociale", type="page", licence="ouverte", sites=["ce", "abd"],
+         urls=["https://boss.gouv.fr/portail/accueil/actualites.html", "https://boss.gouv.fr/portail/accueil.html"]),
     dict(id="impots", nom="impots.gouv.fr", type="page", licence="ouverte", sites=["ce"],
          urls=["https://www.impots.gouv.fr/professionnel", "https://www.impots.gouv.fr/actualites"]),
-    dict(id="numeum", nom="Numeum", type="page", licence="lien", sites=["esn"],
-         urls=["https://numeum.fr/espace-presse", "https://numeum.fr/presse", "https://numeum.fr/"]),
+    dict(id="numeum", nom="Numeum", type="sitemap", licence="lien", sites=["esn"],
+         urls=["https://numeum.fr/post-sitemap.xml", "https://numeum.fr/post-sitemap2.xml", "https://numeum.fr/etudes-sitemap.xml"]),
     dict(id="syntec", nom="Fédération Syntec", type="unique", licence="lien", sites=["esn"],
          urls=["https://www.syntec.fr/indice-syntec/"]),
     dict(id="cnil", nom="CNIL", type="page", licence="ouverte", sites=["esn"], urls=["https://www.cnil.fr/fr/actualites"]),
-    dict(id="dares", nom="Dares", type="page", licence="ouverte", sites=["abd"],
-         urls=["https://dares.travail-emploi.gouv.fr/publications", "https://travail-emploi.gouv.fr/publications-et-ressources/etudes-rapports-et-statistiques"]),
     dict(id="francetravail", nom="France Travail", type="page", licence="ouverte", sites=["abd"],
-         urls=["https://www.francetravail.org/accueil/actualites.html", "https://www.francetravail.org/actualites.html", "https://www.francetravail.org/"]),
+         urls=["https://www.francetravail.org/statistiques-analyses/", "https://www.francetravail.org/statistiques-analyses/entreprises.html"]),
     dict(id="apec", nom="Apec", type="page", licence="lien", sites=["abd"],
-         urls=["https://corporate.apec.fr/home/nos-etudes.html", "https://corporate.apec.fr/home/presse.html", "https://corporate.apec.fr/"]),
+         urls=["https://corporate.apec.fr/toutes-nos-etudes", "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes.html"]),
     dict(id="anil", nom="ANIL", type="page", licence="ouverte", sites=["izy"], urls=["https://www.anil.org/actualites/", "https://www.anil.org/"]),
     dict(id="anah", nom="Anah", type="page", licence="ouverte", sites=["izy"], urls=["https://www.anah.gouv.fr/actualites", "https://www.anah.gouv.fr/"]),
     dict(id="logement", nom="Ministère du Logement", type="page", licence="ouverte", sites=["izy"],
@@ -150,6 +151,12 @@ def date_texte(s: str) -> str | None:
             return dt.date(int(m[3]), ma.MOIS.index(m[2]) + 1, int(m[1])).isoformat()
         except ValueError:
             pass
+    m = re.search(r"\b(20\d\d)-(\d\d)-(\d\d)\b", s)
+    if m:
+        try:
+            return dt.date(int(m[1]), int(m[2]), int(m[3])).isoformat()
+        except ValueError:
+            pass
     return None
 
 
@@ -208,6 +215,38 @@ def liens_page(src: dict) -> list[dict]:
             return out[:40]
         print(f"  {src['id']} : trop peu de liens sur {url}")
     return []
+
+
+def lire_sitemap(src: dict) -> list[dict]:
+    """Sites WordPress sans page d'actualités lisible : pages les plus récentes du plan du site (lastmod)."""
+    entrees = []
+    for url in src["urls"]:
+        try:
+            r = requests.get(url, headers=UA, timeout=25)
+            r.raise_for_status()
+            racine = ET.fromstring(r.content)
+        except Exception as e:  # plan du site indisponible
+            print(f"  {src['id']} : {url} illisible ({e.__class__.__name__})")
+            continue
+        for u in racine.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}url"):
+            loc = (u.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}loc") or "").strip()
+            mod = (u.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod") or "")[:10]
+            if loc and re.match(r"20\d\d-\d\d-\d\d", mod):
+                entrees.append((mod, loc))
+    entrees.sort(reverse=True)
+    out = []
+    for mod, loc in entrees[:6]:
+        titre = ""
+        try:
+            r = requests.get(loc, headers=UA, timeout=25)
+            m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", r.text) or re.search(r"(?is)<title>(.*?)</title>", r.text)
+            titre = re.sub(r"\s*[-|–]\s*Numeum\s*$", "", propre(m[1])) if m else ""
+        except requests.RequestException:
+            pass
+        if len(titre) >= 15:
+            out.append(dict(titre=titre, url=loc, date=mod, texte=""))
+    print(f"  {src['id']} : {len(out)} pages récentes dans le plan du site")
+    return out
 
 
 def lire_jorf() -> list[dict]:
@@ -324,6 +363,8 @@ def main() -> int:
                 brut = lire_rss(src)
             elif src["type"] == "page":
                 brut = liens_page(src)
+            elif src["type"] == "sitemap":
+                brut = lire_sitemap(src)
             elif src["type"] == "jorf":
                 brut = lire_jorf()
             elif src["type"] == "annonces":
