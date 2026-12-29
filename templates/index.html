@@ -188,6 +188,16 @@ __BUDGETS__
 .jo-vide{color:var(--mut);margin-top:16px}
 .pub{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);text-align:center}
 .pub:empty{display:none}
+.actus{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px;padding:0;list-style:none}
+.actus li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.actus .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
+.actus .tg{background:var(--pale);color:var(--blue);border-radius:999px;padding:2px 10px;font-weight:600}
+.actus h3{margin:0;font-size:17px;line-height:1.35}
+.actus h3 a{text-decoration:none;color:var(--ink)}
+.actus h3 a:hover{text-decoration:underline}
+.actus p{margin:0;color:var(--mut);font-size:15px;flex-grow:1}
+.actus .src{font-size:14px;font-weight:600}
+.actus-note{color:var(--mut);font-size:13px;margin-top:12px}
 </style>
 <section class="band" id="journal-officiel"><div class="in">
   <h2>Au Journal officiel ces derniers jours</h2>
@@ -196,6 +206,7 @@ __BUDGETS__
   <p style="margin-top:18px"><a href="/journal-officiel/">Tous les textes repérés, avec leur résumé →</a></p>
 </div></section>
 
+__ACTUS__
 <aside class="pub" id="pub-1" aria-label="Publicité"></aside>
 
 <section class="band" id="sources"><div class="in">

@@ -356,6 +356,30 @@ def phrase_budget(t) -> str:
     return "encore en discussion au Parlement"
 
 
+
+def section_actus() -> str:
+    """Bloc « Les dernières actualités » (fichier produit par maj_actus.py)."""
+    try:
+        d = json.loads((ROOT / "public" / "actus" / "ech.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    items = d.get("items") or []
+    if not items:
+        return ""
+    lis = []
+    for it in items[:4]:
+        jj = dt.date.fromisoformat(it["date"])
+        date = f"{jj.day} {('janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.')[jj.month - 1]}"
+        resume = f'<p>{esc(it["resume"])}</p>' if it.get("resume") else ""
+        lis.append(f'<li><div class="meta"><span class="tg">{esc(it["tag"])}</span><span>{date}</span></div>'
+                   f'<h3><a href="{esc(it["url"])}" rel="noopener">{esc(it["titre"])}</a></h3>{resume}'
+                   f'<a class="src" href="{esc(it["url"])}" rel="noopener">{esc(it["source"])} →</a></li>')
+    sources = ", ".join(d.get("sources") or [])
+    return ('<section class="band" id="actualites"><div class="in">\n  <h2>Les dernières actualités</h2>\n'
+            '  <p class="lead">Repérées chaque matin sur les sites officiels, résumées en une phrase. Chaque titre renvoie à la source.</p>\n'
+            f'  <ul class="actus">{"".join(lis)}</ul>\n'
+            f'  <p class="actus-note">Sources : {esc(sources)}. Résumés rédigés automatiquement : vérifiez sur la source.</p>\n</div></section>\n')
+
 def section_budgets(b) -> str:
     if not b.get("textes"):
         return ""
@@ -710,6 +734,7 @@ def main() -> None:
                .replace("__SOURCES__", liste_sources(ind, annonces))
                .replace("__REPERES__", reperes(frise))
                .replace("__JORF__", jo_html)
+               .replace("__ACTUS__", section_actus())
                .replace("__BUDGETS__", section_budgets(budgets))
                .replace("__MAJ__", maj))
     (PUB / "index.html").write_text(accueil, "utf-8")
