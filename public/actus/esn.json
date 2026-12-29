@@ -1,0 +1,45 @@
+{
+ "site": "esn",
+ "maj": "2026-12-29",
+ "items": [
+  {
+   "titre": "Sites web et réseaux sociaux",
+   "resume": "Protéger ses données en ligne",
+   "source": "CNIL",
+   "url": "https://www.cnil.fr/fr/mon-quotidien/sites-web-et-reseaux-sociaux",
+   "date": "2026-12-29",
+   "tag": "Données",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Téléphones et applications",
+   "resume": "Protéger vie privée sur mobile",
+   "source": "CNIL",
+   "url": "https://www.cnil.fr/fr/utiliser-votre-smartphone-et-vos-applications",
+   "date": "2026-12-29",
+   "tag": "Données",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Intelligence artificielle (IA)",
+   "resume": "Intelligence artificielle impacte données",
+   "source": "CNIL",
+   "url": "https://www.cnil.fr/fr/particulier-intelligence-artificielle-ia",
+   "date": "2026-12-29",
+   "tag": "Données",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Emporter mes données avec moi",
+   "resume": "Récupérer données personnelles",
+   "source": "CNIL",
+   "url": "https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-la-portabilite-obtenir-et-reutiliser-une-copie-de-vos-donnees",
+   "date": "2026-12-29",
+   "tag": "Données",
+   "licence": "ouverte"
+  }
+ ],
+ "sources": [
+  "CNIL"
+ ]
+}
