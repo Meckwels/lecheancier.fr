@@ -21,6 +21,15 @@
    "licence": "ouverte"
   },
   {
+   "titre": "Aide à l’insonorisation : ce qui change en 2027 pour financer les travaux des logements",
+   "resume": "L'aide à l'insonorisation des logements est prise en charge à 100 pour cent.",
+   "source": "Ministère du Logement",
+   "url": "https://www.ecologie.gouv.fr/actualites/aide-linsonorisation-ce-qui-change-2027-financer-travaux-logements",
+   "date": "2026-12-16",
+   "tag": "Aides",
+   "licence": "ouverte"
+  },
+  {
    "titre": "Congrès de la FNAIM , 80 ans d’engagement au service des professionnels de l’immobilier",
    "resume": "La FNAIM célèbre ses 80 ans d'engagement au service des professionnels de l'immobilier",
    "source": "ANIL",
@@ -32,6 +41,7 @@
  ],
  "sources": [
   "ANIL",
-  "Journal officiel"
+  "Journal officiel",
+  "Ministère du Logement"
  ]
 }

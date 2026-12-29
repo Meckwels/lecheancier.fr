@@ -3,6 +3,15 @@
  "maj": "2026-12-29",
  "items": [
   {
+   "titre": "Opportunités d’emploi cadre pour les docteurs dans les entreprises du secteur privé",
+   "resume": null,
+   "source": "Apec",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/opportunites-d'emploi-cadre-pour-les-docteurs-dans-les-entreprises-du-secteur-prive-1.html",
+   "date": "2026-12-17",
+   "tag": "Cadres",
+   "licence": "lien"
+  },
+  {
    "titre": "Les Estimations d’emploi provisoires en 2025",
    "resume": "L'emploi ralentit en France avec vingt et un mille emplois créés.",
    "source": "Insee",
@@ -12,35 +21,26 @@
    "licence": "ouverte"
   },
   {
-   "titre": "Les mesures sociofiscales de 2025",
-   "resume": "Réforme de la prime d'activité impacte les ménages bénéficiaires",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9186060",
-   "date": "2026-12-09",
-   "tag": "Emploi",
-   "licence": "ouverte"
+   "titre": "Les cadres et la formation professionnelle",
+   "resume": null,
+   "source": "Apec",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-la-formation-professionnelle.html",
+   "date": "2026-12-10",
+   "tag": "Cadres",
+   "licence": "lien"
   },
   {
-   "titre": "Différences entre les femmes et les hommes en matière de promotion : le cas de la France",
-   "resume": "Étude sur les différences de promotion entre femmes et hommes",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9182870",
-   "date": "2026-12-03",
-   "tag": "Emploi",
-   "licence": "ouverte"
-  },
-  {
-   "titre": "Sécurité sociale : quel sera le plafond annuel en 2027 ?",
-   "resume": "Le plafond annuel de la Sécurité sociale est réévalué chaque année.",
-   "source": "Entreprendre.Service-Public.fr",
-   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386?xtor=RSS-112",
-   "date": "2026-12-02",
-   "tag": "Salaires",
-   "licence": "ouverte"
+   "titre": "Les cadres managers et la formation professionnelle",
+   "resume": null,
+   "source": "Apec",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-managers-et-la-formation-professionnelle.html",
+   "date": "2026-12-10",
+   "tag": "Cadres",
+   "licence": "lien"
   }
  ],
  "sources": [
-  "Entreprendre.Service-Public.fr",
+  "Apec",
   "Insee"
  ]
 }

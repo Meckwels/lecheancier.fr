@@ -28,6 +28,15 @@
    "date": "2026-12-01",
    "tag": "Marché",
    "licence": "ouverte"
+  },
+  {
+   "titre": "Panorama de l’appareil productif en 2024",
+   "resume": "L'appareil productif français est concentré autour de grandes entreprises.",
+   "source": "Insee",
+   "url": "https://www.insee.fr/fr/statistiques/9166324",
+   "date": "2026-12-01",
+   "tag": "Marché",
+   "licence": "ouverte"
   }
  ],
  "sources": [
