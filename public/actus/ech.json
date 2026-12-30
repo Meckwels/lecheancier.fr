@@ -1,7 +1,25 @@
 {
  "site": "ech",
- "maj": "2026-12-29",
+ "maj": "2026-12-30",
  "items": [
+  {
+   "titre": "Nouvelles franchises d'assurance",
+   "resume": "Nouvelles modalités d'application de la règle de non-cumul des franchises d'assurance en cas de succession d'aléas naturels",
+   "source": "L'Échéancier",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055378025",
+   "date": "2026-12-30",
+   "tag": "Consommation",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Nouvelles redevances pour les locataires",
+   "resume": "Nouvelles modalités de calcul des redevances ou des loyers maximaux fixés dans les conventions d'aide personnalisée au logement",
+   "source": "L'Échéancier",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379614",
+   "date": "2026-12-30",
+   "tag": "Logement",
+   "licence": "ouverte"
+  },
   {
    "titre": "Extension de la validité du permis B",
    "resume": "Le permis B est étendu à certains types de véhicules dont le poids total autorisé en charge (PTAC) excède 3 500 kilogrammes",
@@ -18,24 +36,6 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055364395",
    "date": "2026-12-29",
    "tag": "Énergie",
-   "licence": "ouverte"
-  },
-  {
-   "titre": "Smic : 1,6 % d'augmentation",
-   "resume": "Le Smic augmente de 1,6 % pour les salariés à temps plein",
-   "source": "L'Échéancier",
-   "url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
-   "date": "2026-12-29",
-   "tag": "Travail",
-   "licence": "ouverte"
-  },
-  {
-   "titre": "Nouvelles règles pour les demandeurs d'emploi",
-   "resume": "Nouvelles modalités de suspension du versement des allocations attribuées aux personnes à la recherche d'un emploi",
-   "source": "L'Échéancier",
-   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363893",
-   "date": "2026-12-28",
-   "tag": "Travail",
    "licence": "ouverte"
   }
  ],

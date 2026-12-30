@@ -1,6 +1,6 @@
 {
  "site": "esn",
- "maj": "2026-12-29",
+ "maj": "2026-12-30",
  "items": [
   {
    "titre": "Actualité du CEPD : avis sur les données d’infractions pénales et approbation des critères de certification « sous-traitant » de la CNIL",
@@ -12,6 +12,24 @@
    "licence": "ouverte"
   },
   {
+   "titre": "TECH7 : Après une année de mobilisation internationale, Numeum passe le relais aux Etats-Unis",
+   "resume": null,
+   "source": "Numeum",
+   "url": "https://numeum.fr/affaires-publiques/tech7-la-france-passe-le-relais-aux-etats-unis/",
+   "date": "2026-12-14",
+   "tag": "Marché",
+   "licence": "lien"
+  },
+  {
+   "titre": "Présidentielle 2027 : notre manifeste pour faire de la France une puissance industrielle numérique",
+   "resume": null,
+   "source": "Numeum",
+   "url": "https://numeum.fr/affaires-publiques/presidentielle-2027-notre-manifeste-pour-faire-de-la-france-une-puissance-industrielle-numerique/",
+   "date": "2026-12-14",
+   "tag": "Marché",
+   "licence": "lien"
+  },
+  {
    "titre": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
    "resume": "Publication de PANAME, librairie en source ouverte pour évaluer la confidentialité des modèles d'IA",
    "source": "CNIL",
@@ -19,28 +37,10 @@
    "date": "2026-12-07",
    "tag": "Données",
    "licence": "ouverte"
-  },
-  {
-   "titre": "Le tissu productif français en 2024",
-   "resume": "Le tissu productif français compte des millions d'entreprises.",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9164328",
-   "date": "2026-12-01",
-   "tag": "Marché",
-   "licence": "ouverte"
-  },
-  {
-   "titre": "Panorama de l’appareil productif en 2024",
-   "resume": "L'appareil productif français est concentré autour de grandes entreprises.",
-   "source": "Insee",
-   "url": "https://www.insee.fr/fr/statistiques/9166324",
-   "date": "2026-12-01",
-   "tag": "Marché",
-   "licence": "ouverte"
   }
  ],
  "sources": [
   "CNIL",
-  "Insee"
+  "Numeum"
  ]
 }

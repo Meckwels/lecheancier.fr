@@ -1548,6 +1548,160 @@
     "izy": "Aides"
    },
    "resume": "L'aide à l'insonorisation des logements est prise en charge à 100 pour cent."
+  },
+  "647d467568c9": {
+   "id": "647d467568c9",
+   "titre": "Décret n° 2026-1327 du 28 décembre 2026 relatif à certaines mesures de suivi et gestion applicables aux fins de l'accise sur les énergies hors charbon, gaz naturels et électricité et aux sanctions en matière de produits ",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379315",
+   "date": "2026-12-30",
+   "vu": "2026-12-30",
+   "source": "Journal officiel",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "cdj"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "67415a505f3e": {
+   "id": "67415a505f3e",
+   "titre": "Nouvelles franchises d'assurance",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055378025",
+   "date": "2026-12-30",
+   "vu": "2026-12-30",
+   "source": "L'Échéancier",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "ech"
+   ],
+   "sites": {
+    "ech": "Consommation"
+   },
+   "resume": "Nouvelles modalités d'application de la règle de non-cumul des franchises d'assurance en cas de succession d'aléas naturels"
+  },
+  "7d1284f0a797": {
+   "id": "7d1284f0a797",
+   "titre": "Nouvelles redevances pour les locataires",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379614",
+   "date": "2026-12-30",
+   "vu": "2026-12-30",
+   "source": "L'Échéancier",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "ech"
+   ],
+   "sites": {
+    "ech": "Logement"
+   },
+   "resume": "Nouvelles modalités de calcul des redevances ou des loyers maximaux fixés dans les conventions d'aide personnalisée au logement"
+  },
+  "65c320e088ae": {
+   "id": "65c320e088ae",
+   "titre": "TECH7 : Après une année de mobilisation internationale, Numeum passe le relais aux Etats-Unis",
+   "url": "https://numeum.fr/affaires-publiques/tech7-la-france-passe-le-relais-aux-etats-unis/",
+   "date": "2026-12-14",
+   "vu": "2026-12-30",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {
+    "esn": "Marché"
+   },
+   "resume": ""
+  },
+  "8cbf68d03719": {
+   "id": "8cbf68d03719",
+   "titre": "Présidentielle 2027 : notre manifeste pour faire de la France une puissance industrielle numérique",
+   "url": "https://numeum.fr/affaires-publiques/presidentielle-2027-notre-manifeste-pour-faire-de-la-france-une-puissance-industrielle-numerique/",
+   "date": "2026-12-14",
+   "vu": "2026-12-30",
+   "source": "Numeum",
+   "licence": "lien",
+   "sites_possibles": [
+    "esn"
+   ],
+   "sites": {
+    "esn": "Marché"
+   },
+   "resume": ""
+  },
+  "7f9b12f994e1": {
+   "id": "7f9b12f994e1",
+   "titre": "Les métiers retrouvés par les demandeurs d’emploi : quelles disparités territoriales ?",
+   "url": "https://www.francetravail.org/statistiques-analyses/demandeurs-demploi/trajectoires-et-retour-a-lemploi/les-metiers-retrouves-par-les-demandeurs-d-emploi-quelles-disparites-territoriales.html?type=article",
+   "date": "2026-11-17",
+   "vu": "2026-12-30",
+   "source": "France Travail",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Chômage"
+   },
+   "resume": "Les demandeurs d'emploi retrouvent souvent un emploi dans un métier différent"
+  },
+  "c43d88a8e73a": {
+   "id": "c43d88a8e73a",
+   "titre": "Opportunités d’emploi dans le domaine de la défense pour les cadres du secteur privé",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/opportunites-d'emploi-dans-le-domaine-de-la-defense-pour-les-cadres-du-secteur-prive.html",
+   "date": "2026-12-01",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Cadres"
+   },
+   "resume": ""
+  },
+  "793c10fd0418": {
+   "id": "793c10fd0418",
+   "titre": "Les recrutements de cadres dans les TPE et les PME",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-recrutements-de-cadres-dans-les-tpe-et-les-pme.html",
+   "date": "2026-11-26",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Cadres"
+   },
+   "resume": ""
+  },
+  "0b6ab46ab377": {
+   "id": "0b6ab46ab377",
+   "titre": "Métiers verts et emploi cadre - édition 2026",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/metiers-verts-et-emploi-cadre-barometre-2026.html",
+   "date": "2026-11-24",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "47030c14a80d": {
+   "id": "47030c14a80d",
+   "titre": "Les rémunérations des cadres dans 111 familles de métiers - Edition 2026",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-remunerations-des-cadres-dans-111-familles-de-metiers-edition-2026.html",
+   "date": "2026-11-19",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
   }
  }
 }

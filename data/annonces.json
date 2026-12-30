@@ -66,8 +66,8 @@
       "titre": "Une plateforme pour constater les conséquences du changement climatique au sein de votre territoire"
     },
     "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027": {
-      "empreinte": "defc7fa1e1416479",
-      "vu_le": "2026-12-29",
+      "empreinte": "585637ce1e6458d7",
+      "vu_le": "2026-12-30",
       "titre": "Ce qui change en janvier 2027 (info.gouv.fr)"
     }
   },
@@ -129,7 +129,18 @@
     "JORFTEXT000055363893",
     "JORFTEXT000055363787",
     "JORFTEXT000055364260",
-    "JORFTEXT000055364395"
+    "JORFTEXT000055364395",
+    "JORFTEXT000055377029",
+    "JORFTEXT000055379315",
+    "JORFTEXT000055378025",
+    "JORFTEXT000055377845",
+    "JORFTEXT000055377240",
+    "JORFTEXT000055379606",
+    "JORFTEXT000055378465",
+    "JORFTEXT000055379614",
+    "JORFTEXT000055379610",
+    "JORFTEXT000055379210",
+    "JORFTEXT000055378092"
   ],
   "evenements": [
     {
@@ -616,6 +627,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Mesures de suivi et gestion des énergies",
+      "texte": "Mesures de suivi et de gestion applicables aux énergies autres que les charbons, les gaz naturels et l'électricité",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379315",
+      "origine": "ia",
+      "ajoute_le": "2026-12-30",
+      "id": "2831e9bf3ac3"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Nouveau calcul du reste à charge de l’APA",
       "texte": "La participation financière des bénéficiaires de l’allocation personnalisée d’autonomie évolue",
       "statut": "acte",
@@ -682,6 +710,40 @@
       "origine": "ia",
       "ajoute_le": "2026-12-26",
       "id": "bad40ab8935d"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouvelles franchises d'assurance",
+      "texte": "Nouvelles modalités d'application de la règle de non-cumul des franchises d'assurance en cas de succession d'aléas naturels",
+      "statut": "acte",
+      "themes": [
+        "consommation"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055378025",
+      "origine": "ia",
+      "ajoute_le": "2026-12-30",
+      "id": "2376077ef05d"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Nouvelles redevances pour les locataires",
+      "texte": "Nouvelles modalités de calcul des redevances ou des loyers maximaux fixés dans les conventions d'aide personnalisée au logement",
+      "statut": "acte",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379614",
+      "origine": "ia",
+      "ajoute_le": "2026-12-30",
+      "id": "94fef751a27e"
     },
     {
       "iso": "2027-01-01",
