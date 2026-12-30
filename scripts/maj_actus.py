@@ -279,8 +279,15 @@ def lire_annonces() -> list[dict]:
     out = []
     for e in evs[:12]:
         out.append(dict(titre=e.get("titre", ""), url=e["source_url"], date=e["ajoute_le"], texte=e.get("texte", ""),
+                        source=nom_source(e["source_url"]),
                         resume_pret=e.get("texte", ""), tag_pret={"ech": THEME_ECH.get((e.get("themes") or [""])[0], "Loi")}))
     return out
+
+
+def nom_source(url: str) -> str:
+    h = re.sub(r"^https?://(www\.)?", "", url or "").split("/")[0]
+    return {"legifrance.gouv.fr": "Journal officiel", "info.gouv.fr": "info.gouv.fr",
+            "service-public.gouv.fr": "Service-Public.fr"}.get(h, h)
 
 
 def lire_unique(src: dict) -> list[dict]:
@@ -396,7 +403,7 @@ def main() -> int:
             if n >= NOUVEAUX_PAR_SOURCE and src["type"] not in ("rss", "jorf", "annonces"):
                 break
             it = dict(id=k, titre=b["titre"][:220], url=b["url"], date=b.get("date"), vu=AUJ.isoformat(),
-                      source=src["nom"], licence=src["licence"], texte=b.get("texte", ""),
+                      source=b.get("source") or src["nom"], licence=src["licence"], texte=b.get("texte", ""),
                       sites_possibles=b.get("sites_possibles") or src["sites"], sites={}, resume="",
                       specialisee=len(src["sites"]) == 1 and src["type"] in ("page", "sitemap"), tag_defaut=src.get("tag"))
             if b.get("tag_pret"):  # annonces déjà triées par le site

@@ -162,23 +162,6 @@
     },
     {
       "iso": "2026-12-01",
-      "titre": "Smic : 1,6 % d'augmentation",
-      "texte": "Le Smic augmente de 1,6 % pour les salariés à temps plein",
-      "statut": "acte",
-      "themes": [
-        "travail"
-      ],
-      "profils": [
-        "salaries"
-      ],
-      "type": "changement",
-      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
-      "origine": "ia",
-      "ajoute_le": "2026-12-29",
-      "id": "b4dc5c6b62cb"
-    },
-    {
-      "iso": "2026-12-01",
       "titre": "Smic revalorisé de 1,6%",
       "texte": "Le Smic augmente de 1,6%, son montant net mensuel atteint 1 501,94 euros",
       "statut": "acte",
@@ -416,25 +399,6 @@
       "origine": "ia",
       "ajoute_le": "2026-12-28",
       "id": "5bae602ca491"
-    },
-    {
-      "iso": "2026-12-31",
-      "titre": "Chèque énergie 2026",
-      "texte": "Dernier jour pour le réclamer si vous y avez droit (48 à 277 €).",
-      "statut": "acte",
-      "themes": [
-        "energie",
-        "aides"
-      ],
-      "profils": [
-        "tous",
-        "familles"
-      ],
-      "type": "changement",
-      "source_url": null,
-      "origine": "manuel",
-      "ajoute_le": "2026-12-19",
-      "id": "367b160e1897"
     },
     {
       "iso": "2026-12-31",
@@ -941,23 +905,6 @@
     },
     {
       "iso": "2027-01-06",
-      "titre": "Début des soldes d'hiver",
-      "texte": "Les soldes d'hiver commencent",
-      "statut": "annonce",
-      "themes": [
-        "consommation"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A19184?xtor=RSS-111",
-      "origine": "ia",
-      "ajoute_le": "2026-12-26",
-      "id": "b2f813ca1df4"
-    },
-    {
-      "iso": "2027-01-06",
       "titre": "Début des soldes d’hiver",
       "texte": "Les soldes d’hiver sont prévus du 6 janvier au 9 février 2027",
       "statut": "annonce",
@@ -970,7 +917,7 @@
       "type": "demarche",
       "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
       "origine": "ia",
-      "ajoute_le": "2026-12-28",
+      "ajoute_le": "2026-12-26",
       "id": "c6fcdedf353f"
     },
     {

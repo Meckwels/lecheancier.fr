@@ -523,7 +523,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363787",
    "date": "2026-12-29",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -539,7 +539,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055364395",
    "date": "2026-12-29",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -555,7 +555,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363893",
    "date": "2026-12-28",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -571,7 +571,7 @@
    "url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
    "date": "2026-12-28",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "info.gouv.fr",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -587,7 +587,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055347319",
    "date": "2026-12-27",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -603,7 +603,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118",
    "date": "2026-12-27",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -1327,7 +1327,7 @@
    "url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-decembre-2026",
    "date": "2026-12-29",
    "vu": "2026-12-29",
-   "source": "L'Échéancier",
+   "source": "info.gouv.fr",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -1569,7 +1569,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055378025",
    "date": "2026-12-30",
    "vu": "2026-12-30",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"
@@ -1585,7 +1585,7 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379614",
    "date": "2026-12-30",
    "vu": "2026-12-30",
-   "source": "L'Échéancier",
+   "source": "Journal officiel",
    "licence": "ouverte",
    "sites_possibles": [
     "ech"

@@ -235,7 +235,45 @@ def hors_sujet(e: dict) -> bool:
 
 
 def mots(s: str) -> set:
-    return {w for w in re.findall(r"[a-z0-9]{4,}", norm(re.sub(r"<[^>]+>", "", s)))}
+    return {w for w in re.findall(r"[a-z0-9]{4,}", norm(re.sub(r"<[^>]+>", "", s).replace("’", "'")))}
+
+
+def doublon(a: dict, b: dict) -> bool:
+    """Même changement repéré deux fois (souvent par deux sources) : date proche et titre proche,
+    ou même date, même thème, un mot clé commun et les mêmes chiffres (« Smic : 1,6 % » / « Smic revalorisé de 1,6% »)."""
+    try:
+        ecart = abs((dt.date.fromisoformat(a["iso"]) - dt.date.fromisoformat(b["iso"])).days)
+    except (KeyError, ValueError):
+        return False
+    ma_, mb = mots(a["titre"]), mots(b["titre"])
+    if a.get("type", "changement") != b.get("type", "changement"):  # même fait classé une fois en démarche
+        return ecart == 0 and bool(ma_ and mb) and len(ma_ & mb) / len(ma_ | mb) >= 0.6
+    if ecart <= 7 and ma_ and mb and len(ma_ & mb) / len(ma_ | mb) >= 0.4:
+        return True
+    na = set(nombres(a["titre"] + " " + a.get("texte", "")))
+    nb = set(nombres(b["titre"] + " " + b.get("texte", "")))
+    meme_theme = (a.get("themes") or [None])[0] == (b.get("themes") or [None])[0]
+    return ecart == 0 and meme_theme and bool(ma_ & mb) and bool(na) and bool(na & nb) and len(na & nb) >= min(len(na), len(nb)) / 2
+
+
+def rang(e: dict) -> tuple:
+    """Quelle version garder d'un doublon : la plus officielle, puis la plus détaillée."""
+    return (e.get("statut") == "acte", e.get("origine") == "manuel", "legifrance" in (e.get("source_url") or ""), len(e.get("texte") or ""))
+
+
+def dedoublonner(liste: list) -> int:
+    garde, retires = [], 0
+    for e in liste:
+        i = next((k for k, g in enumerate(garde) if doublon(g, e)), None)
+        if i is None:
+            garde.append(e)
+            continue
+        retires += 1
+        meilleur = max(garde[i], e, key=rang)
+        premiere = min(x.get("ajoute_le", "9999") for x in (garde[i], e))
+        garde[i] = {**meilleur, "ajoute_le": premiere} if premiere != "9999" else meilleur
+    liste[:] = garde
+    return retires
 
 
 def fusionner(liste: list, nouveau: dict) -> bool:
@@ -244,11 +282,9 @@ def fusionner(liste: list, nouveau: dict) -> bool:
     if hors_sujet(nouveau):
         print(f"    écarté (hors sujet) : {nouveau['titre']}")
         return False
-    d_new = dt.date.fromisoformat(nouveau["iso"])
     for i, e in enumerate(liste):
-        if abs((dt.date.fromisoformat(e["iso"]) - d_new).days) <= 7 and e.get("type", "changement") == nouveau["type"]:
-            me = mots(e["titre"])
-            if mn and me and len(mn & me) / len(mn | me) >= 0.4:
+        if mn and doublon(e, nouveau):
+            if True:
                 plus_officiel = nouveau["statut"] == "acte" and e["statut"] != "acte"
                 if not (plus_officiel or (e.get("origine") == "ia" and nouveau["statut"] == e["statut"])):
                     return False
@@ -285,6 +321,9 @@ def main() -> int:
     data = json.loads(FICHIER.read_text("utf-8")) if FICHIER.exists() else {"pages": {}, "jo_vus": [], "evenements": []}
     data.setdefault("pages", {}), data.setdefault("jo_vus", []), data.setdefault("evenements", [])
     avant = json.dumps(data, ensure_ascii=False, sort_keys=True)
+    n = dedoublonner(data["evenements"])
+    if n:
+        print(f"{n} doublons fusionnés")
     if not ia.disponible():
         print("Pas d'IA configurée (secrets CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN absents) : annonces non mises à jour.")
         return 0

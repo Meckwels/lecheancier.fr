@@ -156,6 +156,7 @@ NAV = f"""<style id="abd-net-css">.abd-net{{background:#00006b;border-bottom:1px
 <nav class="nav"><div class="in">
   <a class="logo" href="/">{LOGO}L'Échéancier</a>
   <a class="l" href="/#calendrier">Calendrier</a>
+  <a class="l" href="/actualites/">Actualités</a>
   <a class="l" href="/prix/carburants/">Carburants</a>
   <a class="l" href="/prix/gaz/">Gaz</a>
   <a class="l" href="/prix/electricite/">Électricité</a>
@@ -378,7 +379,110 @@ def section_actus() -> str:
     return ('<section class="band" id="actualites"><div class="in">\n  <h2>Les dernières actualités</h2>\n'
             '  <p class="lead">Repérées chaque matin sur les sites officiels, résumées en une phrase. Chaque titre renvoie à la source.</p>\n'
             f'  <ul class="actus">{"".join(lis)}</ul>\n'
-            f'  <p class="actus-note">Sources : {esc(sources)}. Résumés rédigés automatiquement : vérifiez sur la source.</p>\n</div></section>\n')
+            f'  <p class="actus-note">Sources : {esc(sources)}. Résumés rédigés automatiquement : vérifiez sur la source.</p>\n'
+            '  <p style="margin-top:16px"><a href="/actualites/" style="font-weight:700">Toutes les actualités, classées par date →</a></p>\n</div></section>\n')
+
+
+THEMES_ACTUS = {"logement": "Logement", "energie": "Énergie", "impots": "Impôts", "travail": "Travail", "sante": "Santé",
+                "famille": "Famille", "retraite": "Retraite", "transport": "Transport", "consommation": "Consommation",
+                "aides": "Aides", "epargne": "Épargne", "education": "Éducation", "vote": "Vote"}
+
+
+def page_actualites(annonces: dict, mois_existants: set) -> tuple[str, int]:
+    """Page /actualites/ : changements repérés ces 60 derniers jours, classés par date d'application."""
+    limite = (AUJ - dt.timedelta(days=60)).isoformat()
+    evs = [e for e in annonces.get("evenements", [])
+           if (e.get("ajoute_le") or "") >= limite and e.get("origine") != "manuel" and jour(e.get("iso", ""))]
+    if not evs:
+        return "", 0
+
+    def theme(e):
+        t = (e.get("themes") or ["autre"])[0]
+        return t, THEMES_ACTUS.get(t, t.capitalize())
+
+    def domaine(u):
+        h = re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
+        return {"legifrance.gouv.fr": "Journal officiel", "info.gouv.fr": "info.gouv.fr",
+                "service-public.gouv.fr": "Service-Public.fr"}.get(h, h)
+
+    def carte(e, avec_date):
+        t, nom = theme(e)
+        st = e.get("statut", "acte")
+        quand = f'<span class="ad">{esc(date_fr(e["iso"], annee=jour(e["iso"]).year != AUJ.year))}</span>' if avec_date else ""
+        slug = e["iso"][:7]
+        cal = f'<a href="/echeances/{slug}/">Voir dans le calendrier →</a>' if slug in mois_existants else ""
+        src = e.get("source_url") or ""
+        lien = f'<a href="{esc(src)}" rel="noopener">{"Texte officiel" if "legifrance" in src else "Source"} ↗</a>' if src.startswith("https://") else ""
+        rep_ = jour(e["ajoute_le"])
+        return (f'<article class="ac" data-t="{esc(t)}"><div class="am"><span class="at">{esc(nom)}</span>'
+                f'<span class="st {esc(st)}">{STATUTS.get(st, st)}</span>{quand}'
+                f'<span class="ar">Repéré le {rep_.day} {MOIS_COURT[rep_.month - 1]} · {esc(domaine(src))}</span></div>'
+                f'<h3>{e["titre"]}</h3><p>{e["texte"]}</p><div class="al">{cal}{lien}</div></article>')
+
+    futurs = sorted([e for e in evs if jour(e["iso"]) > AUJ], key=lambda e: e["iso"])
+    passes = sorted([e for e in evs if jour(e["iso"]) <= AUJ], key=lambda e: e["iso"], reverse=True)
+    par_date = {}
+    for e in futurs:
+        par_date.setdefault(e["iso"], []).append(e)
+    groupes = []  # (titre, sous-titre, événements, date affichée sur chaque carte ?)
+    mois_courant = None
+    for iso in sorted(par_date):
+        liste = par_date[iso]
+        j = jour(iso)
+        if len(liste) >= 4:
+            n = (j - AUJ).days
+            dans = "demain" if n == 1 else f"dans {n} jours"
+            groupes.append((f"Le {date_fr(iso)}", dans, liste, False))
+            mois_courant = None
+        else:
+            cle = f"{MOIS[j.month - 1].capitalize()} {j.year}"
+            if mois_courant and mois_courant[0] == cle:
+                mois_courant[2].extend(liste)
+            else:
+                mois_courant = [cle, "", list(liste), True]
+                groupes.append(mois_courant)
+    if passes:
+        groupes.append(("Déjà en vigueur", f"depuis le {date_fr(passes[-1]['iso'], annee=False)}", passes, True))
+
+    compte = {}
+    for e in evs:
+        t, nom = theme(e)
+        compte[(t, nom)] = compte.get((t, nom), 0) + 1
+    filtres = (f'<button type="button" class="af on" data-f="" aria-pressed="true">Tout · {len(evs)}</button>' +
+               "".join(f'<button type="button" class="af" data-f="{esc(t)}" aria-pressed="false">{esc(nom)} · {n}</button>'
+                       for (t, nom), n in sorted(compte.items(), key=lambda x: -x[1])))
+    sections = ""
+    for i, (titre, sous, liste, avec_date) in enumerate(groupes):
+        n = len(liste)
+        sous = sous or f"{n} changement{'s' if n > 1 else ''}"
+        sections += (f'<section class="ag" aria-labelledby="g{i}"><h2 id="g{i}">{esc(titre)} <span class="{"up" if "dans" in sous or sous == "demain" else "as"}">{esc(sous)}</span></h2>'
+                     + "".join(carte(e, avec_date) for e in liste) + "</section>")
+    css = ('<style>.acts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}.amain{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:26px}'
+           '.aside{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:14px}'
+           '.afs{display:flex;flex-wrap:wrap;gap:8px}.af{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}'
+           '.af.on{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}'
+           '.ag{display:flex;flex-direction:column;gap:12px}.ag h2{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}.as{font-size:15px;color:var(--mut);font-weight:600}'
+           '.ac{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}'
+           '.ac h3{margin:4px 0 0;font-size:19px;line-height:1.3}.ac p{margin:0;color:var(--mut)}'
+           '.am{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.at{background:var(--pale);color:var(--blue);border-radius:999px;padding:2px 10px;font-weight:700}'
+           '.ad{font-weight:700;color:var(--ink)}.ar{color:var(--mut);margin-left:auto}.al{display:flex;flex-wrap:wrap;gap:18px;font-weight:600;font-size:15px}'
+           '.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}.box h2{font-size:19px;margin:0 0 8px}.box ul{margin:0;padding-left:18px;color:var(--mut)}'
+           '.box.p{background:var(--pale);border:0}</style>')
+    js = ('<script>(function(){var b=document.querySelectorAll(".af");b.forEach(function(x){x.addEventListener("click",function(){'
+          'var f=x.getAttribute("data-f");b.forEach(function(y){var on=y===x;y.classList.toggle("on",on);y.setAttribute("aria-pressed",on)});'
+          'document.querySelectorAll(".ac").forEach(function(c){c.hidden=!!f&&c.getAttribute("data-t")!==f});'
+          'document.querySelectorAll(".ag").forEach(function(g){g.hidden=!g.querySelector(".ac:not([hidden])")})})})})();</script>')
+    aside = ('<aside class="aside"><div class="box"><h2>Comment lire cette page</h2><ul>'
+             '<li>Classée par <b>date d\'application</b>, pas par date de publication.</li>'
+             '<li><b>Acté</b> : le texte est paru. <b>Annoncé</b> : prévu, pas encore publié.</li>'
+             '<li>Chaque changement renvoie à sa source et à sa date dans le calendrier.</li></ul></div>'
+             '<div class="box p"><h2>Recevoir les changements</h2><p class="lead" style="margin:0 0 12px">Ajoutez le calendrier à votre agenda : chaque nouveau changement y apparaît tout seul.</p>'
+             '<a class="btn" href="/agenda/">Ajouter à mon agenda</a></div>'
+             '<p class="src">Sources : Journal officiel (Légifrance), info.gouv.fr, Service-Public.fr (Licence Ouverte). '
+             'Repérés et résumés automatiquement chaque matin : seul le texte officiel fait foi.</p></aside>')
+    corps = (css + f'<div class="acts"><div class="amain"><div class="afs" role="group" aria-label="Filtrer par thème">{filtres}</div>'
+             + sections + "</div>" + aside + "</div>" + js)
+    return corps, len(evs)
 
 def section_budgets(b) -> str:
     if not b.get("textes"):
@@ -854,6 +958,20 @@ def main() -> None:
                                       '<h1>Au Journal officiel</h1><p>Les derniers décrets, arrêtés et lois qui changent quelque chose pour les particuliers, résumés en trois lignes.</p>',
                                       corps, maj, [("Journal officiel", None)]))
     pages.append("/journal-officiel/")
+
+    # --- page Actualités ---
+    corps, n_actus = page_actualites(annonces, {sl for sl, _ in mois_slugs})
+    if corps:
+        premier = min(e.get("ajoute_le") for e in annonces["evenements"]
+                      if (e.get("ajoute_le") or "") >= (AUJ - dt.timedelta(days=60)).isoformat() and e.get("origine") != "manuel")
+        ecrire("/actualites/", page("/actualites/", "Actualités : ce qui vient de changer, et ce qui arrive",
+                                    "Les changements repérés ces 60 derniers jours au Journal officiel, sur info.gouv.fr et service-public.fr, classés par date d'application.",
+                                    '<p style="margin:0 0 8px;font:700 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffb3b3">Actualités · 60 derniers jours</p>'
+                                    '<h1>Ce qui vient de changer, et ce qui arrive</h1>'
+                                    f'<p>{n_actus} changements repérés depuis le {esc(date_fr(premier))} au Journal officiel, sur info.gouv.fr et service-public.fr. '
+                                    'Classés par date d\'application, chacun renvoie à sa source.</p>',
+                                    corps, maj, [("Actualités", None)]))
+        pages.append("/actualites/")
 
     # --- agenda ---
     (PUB / "calendrier.ics").write_text(calendrier_ics(evenements, demarches), "utf-8", newline="")
