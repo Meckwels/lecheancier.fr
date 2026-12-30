@@ -1702,6 +1702,54 @@
    ],
    "sites": {},
    "resume": ""
+  },
+  "61a7f40eca9c": {
+   "id": "61a7f40eca9c",
+   "titre": "La démission-reconversion, un dispositif qui permet de sécuriser les transitions professionnelles",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/la-demission-reconversion-un-dispositif-qui-permet-de-securiser-les-transitions-professionnelles.html",
+   "date": "2026-11-19",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Cadres"
+   },
+   "resume": ""
+  },
+  "f076f86461c7": {
+   "id": "f076f86461c7",
+   "titre": "Baromètre Apec – 4e trimestre 2026",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/barometre-apec-4e-trimestre-2026.html",
+   "date": "2026-11-17",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Cadres"
+   },
+   "resume": ""
+  },
+  "31334d53462c": {
+   "id": "31334d53462c",
+   "titre": "Baromètre 2026 de la rémunération des cadres",
+   "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/barometre-2026-de-la-remuneration-des-cadres.html",
+   "date": "2026-11-05",
+   "vu": "2026-12-30",
+   "source": "Apec",
+   "licence": "lien",
+   "sites_possibles": [
+    "abd"
+   ],
+   "sites": {
+    "abd": "Cadres"
+   },
+   "resume": ""
   }
  }
 }
