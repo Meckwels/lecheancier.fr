@@ -1750,6 +1750,121 @@
     "abd": "Cadres"
    },
    "resume": ""
+  },
+  "49c0fa572ab4": {
+   "id": "49c0fa572ab4",
+   "titre": "Décret n° 2026-1352 du 29 décembre 2026 relatif à diverses évolutions en matière de prestations familiales et de retraite applicables à Mayotte en 2026 et 2027",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055401864",
+   "date": "2026-12-31",
+   "vu": "2026-12-31",
+   "source": "Journal officiel",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "cdj"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "be9b0a31f907": {
+   "id": "be9b0a31f907",
+   "titre": "Revalorisation de l'allocation d'invalidité temporaire",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402397",
+   "date": "2026-12-31",
+   "vu": "2026-12-31",
+   "source": "Journal officiel",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "ech"
+   ],
+   "sites": {
+    "ech": "Santé"
+   },
+   "resume": "Les montants de l'allocation d'invalidité temporaire sont revalorisés"
+  },
+  "75b02f629526": {
+   "id": "75b02f629526",
+   "titre": "En milieu rural, les bourgs structurent l’accès aux services de la vie courante",
+   "url": "https://www.insee.fr/fr/statistiques/9129562",
+   "date": "2026-11-18",
+   "vu": "2026-12-31",
+   "source": "Insee",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "esn",
+    "abd"
+   ],
+   "sites": {},
+   "resume": ""
+  },
+  "fb67c01fc186": {
+   "id": "fb67c01fc186",
+   "titre": "Loi de finances pour 2027",
+   "url": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques-accueil/analyses-juridiques-2027/loi-de-finances-pour-2027/",
+   "date": "2026-12-31",
+   "vu": "2026-12-31",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "La loi de finances pour 2027 a été adoptée"
+  },
+  "0c9b50ba5218": {
+   "id": "0c9b50ba5218",
+   "titre": "Nouvelles analyses juridiques : plafonds de ressources des logements sociaux en 2027",
+   "url": "https://www.anil.org/actualites-evenements/details/nouvelles-analyses-juridiques-plafonds-de-ressources-des-logements-sociaux-en-2027/",
+   "date": "2026-12-30",
+   "vu": "2026-12-31",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "Les plafonds de ressources pour le logement social sont actualisés."
+  },
+  "879224d5a941": {
+   "id": "879224d5a941",
+   "titre": "Nouvelle analyse juridique : accession sociale PSLA , zones ANRU et BRS en 2027",
+   "url": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques-accueil/analyses-juridiques-2027/accession-sociale-psla-zones-anru-et-brs-en-2027/",
+   "date": "2026-12-30",
+   "vu": "2026-12-31",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "Les conditions pour bénéficier de l'accession sociale sont révisées."
+  },
+  "58f929a56ad3": {
+   "id": "58f929a56ad3",
+   "titre": "Nouvelle analyse juridique : réduction de loyer de solidarité (RLS) et baisse de l’aide personnalisée au logement ( APL )",
+   "url": "https://www.anil.org/aj-reduction-loyer-solidarite-rls-apl/",
+   "date": "2026-12-30",
+   "vu": "2026-12-31",
+   "source": "ANIL",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "La réduction de loyer de solidarité est appliquée aux locataires éligibles."
+  },
+  "bef87289a3b9": {
+   "id": "bef87289a3b9",
+   "titre": "Qualité de l’air : ce qui change en 2027",
+   "url": "https://www.ecologie.gouv.fr/actualites/qualite-lair-ce-qui-change-2027",
+   "date": "2026-12-30",
+   "vu": "2026-12-31",
+   "source": "Ministère du Logement",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "izy"
+   ],
+   "sites": {},
+   "resume": "La loi sur l’air et l’utilisation rationnelle de l’énergie change en 2027"
   }
  }
 }

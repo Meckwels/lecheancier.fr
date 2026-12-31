@@ -1,6 +1,6 @@
 {
   "annee": 2027,
-  "change_le": "2026-12-19",
+  "change_le": "2026-12-31",
   "textes": [
     {
       "cle": "plfss",
@@ -30,14 +30,15 @@
           "detail": "Lecture définitive à l'Assemblée (49.3)"
         },
         "conseil": {
-          "etat": "a_venir",
+          "etat": "fait",
           "date": null,
-          "detail": "Décision attendue d'ici fin décembre"
+          "detail": "Décision rendue"
         },
         "promulgation": {
-          "etat": "a_venir",
-          "date": null,
-          "detail": "Publication au Journal officiel"
+          "etat": "fait",
+          "date": "2026-12-31",
+          "detail": "Loi n° 2026-1331",
+          "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055399939"
         }
       }
     },
@@ -69,14 +70,15 @@
           "detail": "Lecture définitive à l'Assemblée (49.3)"
         },
         "conseil": {
-          "etat": "a_venir",
+          "etat": "fait",
           "date": null,
-          "detail": "Décision attendue d'ici fin décembre"
+          "detail": "Décision rendue"
         },
         "promulgation": {
-          "etat": "a_venir",
-          "date": null,
-          "detail": "Publication au Journal officiel"
+          "etat": "fait",
+          "date": "2026-12-31",
+          "detail": "Loi n° 2026-1330",
+          "lien": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055398620"
         }
       }
     }

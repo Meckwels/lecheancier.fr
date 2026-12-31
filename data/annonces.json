@@ -66,8 +66,8 @@
       "titre": "Une plateforme pour constater les conséquences du changement climatique au sein de votre territoire"
     },
     "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027": {
-      "empreinte": "585637ce1e6458d7",
-      "vu_le": "2026-12-30",
+      "empreinte": "4db900bfae31ba4b",
+      "vu_le": "2026-12-31",
       "titre": "Ce qui change en janvier 2027 (info.gouv.fr)"
     }
   },
@@ -140,7 +140,14 @@
     "JORFTEXT000055379614",
     "JORFTEXT000055379610",
     "JORFTEXT000055379210",
-    "JORFTEXT000055378092"
+    "JORFTEXT000055378092",
+    "JORFTEXT000055399939",
+    "JORFTEXT000055398620",
+    "JORFTEXT000055402981",
+    "JORFTEXT000055402397",
+    "JORFTEXT000055401864",
+    "JORFTEXT000055401065",
+    "JORFTEXT000055402472"
   ],
   "evenements": [
     {
@@ -384,23 +391,6 @@
       "id": "9763f802ac7e"
     },
     {
-      "iso": "2026-12-30",
-      "titre": "Nouvelles règles pour les demandeurs d'emploi",
-      "texte": "Nouvelles modalités de suspension du versement des allocations attribuées aux personnes à la recherche d'un emploi",
-      "statut": "acte",
-      "themes": [
-        "travail"
-      ],
-      "profils": [
-        "tous"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363893",
-      "origine": "ia",
-      "ajoute_le": "2026-12-28",
-      "id": "5bae602ca491"
-    },
-    {
       "iso": "2026-12-31",
       "titre": "Réclamer son chèque énergie 2026",
       "texte": "De 48 à 277 € pour les foyers éligibles qui ne l'ont pas encore reçu.",
@@ -625,6 +615,24 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Nouveaux plafonds de ressources pour l'éco-PTZ",
+      "texte": "Les plafonds de ressources pour bénéficier de l'éco-PTZ sont actualisés",
+      "statut": "acte",
+      "themes": [
+        "energie"
+      ],
+      "profils": [
+        "proprietaires",
+        "logement"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402981",
+      "origine": "ia",
+      "ajoute_le": "2026-12-27",
+      "id": "860225bf9470"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Nouveaux prix de vente des tabacs",
       "texte": "Les consommateurs de tabac sont concernés par les nouveaux prix de vente au détail des tabacs manufacturés en France",
       "statut": "acte",
@@ -711,6 +719,23 @@
     },
     {
       "iso": "2027-01-01",
+      "titre": "Nouvelles règles pour les loyers impayés",
+      "texte": "La dette du locataire dépasse 450 euros ou 3 mois de défaut de paiement",
+      "statut": "acte",
+      "themes": [
+        "logement"
+      ],
+      "profils": [
+        "proprietaires"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-28",
+      "id": "01b1912bc088"
+    },
+    {
+      "iso": "2027-01-01",
       "titre": "Plafond annuel Sécurité sociale",
       "texte": "Nouveau plafond annuel de la Sécurité sociale",
       "statut": "annonce",
@@ -729,24 +754,6 @@
     },
     {
       "iso": "2027-01-01",
-      "titre": "Plafonds de ressources pour logements sociaux",
-      "texte": "Relèvement des plafonds de ressources annuelles pour l'attribution de logements locatifs sociaux",
-      "statut": "acte",
-      "themes": [
-        "logement"
-      ],
-      "profils": [
-        "familles",
-        "logement"
-      ],
-      "type": "changement",
-      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118",
-      "origine": "ia",
-      "ajoute_le": "2026-12-27",
-      "id": "a9f85343a0bb"
-    },
-    {
-      "iso": "2027-01-01",
       "titre": "Recharge électrique",
       "texte": "Paiement par carte bancaire sur les bornes rapides des grands axes (règlement européen AFIR).",
       "statut": "acte",
@@ -761,6 +768,23 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-19",
       "id": "0cc7bd593e2c"
+    },
+    {
+      "iso": "2027-01-01",
+      "titre": "Revalorisation de l'allocation d'invalidité temporaire",
+      "texte": "Les montants de l'allocation d'invalidité temporaire sont revalorisés",
+      "statut": "acte",
+      "themes": [
+        "sante"
+      ],
+      "profils": [
+        "salaries"
+      ],
+      "type": "changement",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402397",
+      "origine": "ia",
+      "ajoute_le": "2026-12-31",
+      "id": "52049e1dd0c1"
     },
     {
       "iso": "2027-01-01",
@@ -904,6 +928,23 @@
       "id": "49c897d3662b"
     },
     {
+      "iso": "2027-01-01",
+      "titre": "Évolution du remboursement de certains soins",
+      "texte": "Le ticket modérateur augmente pour les soins dentaires, les dispositifs médicaux et les médicaments",
+      "statut": "acte",
+      "themes": [
+        "sante"
+      ],
+      "profils": [
+        "tous"
+      ],
+      "type": "changement",
+      "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
+      "origine": "ia",
+      "ajoute_le": "2026-12-31",
+      "id": "c2a44e7d5468"
+    },
+    {
       "iso": "2027-01-06",
       "titre": "Début des soldes d’hiver",
       "texte": "Les soldes d’hiver sont prévus du 6 janvier au 9 février 2027",
@@ -943,10 +984,10 @@
       "texte": "Les bénéficiaires du chèque énergie 2027 recevront leur chèque",
       "statut": "annonce",
       "themes": [
-        "aides"
+        "energie"
       ],
       "profils": [
-        "familles"
+        "tous"
       ],
       "type": "demarche",
       "source_url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027",
