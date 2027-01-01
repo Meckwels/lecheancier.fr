@@ -1865,6 +1865,24 @@
    ],
    "sites": {},
    "resume": "La loi sur l’air et l’utilisation rationnelle de l’énergie change en 2027"
+  },
+  "f71edfb6a7c4": {
+   "id": "f71edfb6a7c4",
+   "titre": "Simplification des formalités des entreprises : nouvelles règles",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A19206?xtor=RSS-111",
+   "date": "2026-12-31",
+   "vu": "2027-01-01",
+   "source": "Service-Public.fr",
+   "licence": "ouverte",
+   "sites_possibles": [
+    "cdj",
+    "ech",
+    "izy"
+   ],
+   "sites": {
+    "ech": "Loi"
+   },
+   "resume": "Nouvelles règles pour simplifier les formalités des entreprises"
   }
  }
 }

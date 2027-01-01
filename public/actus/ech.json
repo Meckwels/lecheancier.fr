@@ -1,6 +1,6 @@
 {
  "site": "ech",
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "items": [
   {
    "titre": "Revalorisation de l'allocation d'invalidité temporaire",
@@ -9,6 +9,15 @@
    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402397",
    "date": "2026-12-31",
    "tag": "Santé",
+   "licence": "ouverte"
+  },
+  {
+   "titre": "Simplification des formalités des entreprises : nouvelles règles",
+   "resume": "Nouvelles règles pour simplifier les formalités des entreprises",
+   "source": "Service-Public.fr",
+   "url": "https://entreprendre.service-public.gouv.fr/actualites/A19206?xtor=RSS-111",
+   "date": "2026-12-31",
+   "tag": "Loi",
    "licence": "ouverte"
   },
   {
@@ -28,18 +37,10 @@
    "date": "2026-12-30",
    "tag": "Logement",
    "licence": "ouverte"
-  },
-  {
-   "titre": "Extension de la validité du permis B",
-   "resume": "Le permis B est étendu à certains types de véhicules dont le poids total autorisé en charge (PTAC) excède 3 500 kilogrammes",
-   "source": "Journal officiel",
-   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055363787",
-   "date": "2026-12-29",
-   "tag": "Transport",
-   "licence": "ouverte"
   }
  ],
  "sources": [
-  "Journal officiel"
+  "Journal officiel",
+  "Service-Public.fr"
  ]
 }
